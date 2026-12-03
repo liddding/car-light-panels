@@ -1,0 +1,760 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>否词审核 · 品类通用（车灯总成）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',-apple-system,sans-serif;background:#eef3f8;color:#16233a;padding:0 0 50px 216px;max-width:1750px}
+.side{position:fixed;left:0;top:0;bottom:0;width:206px;background:#0F4C75;overflow-y:auto;z-index:200;padding-bottom:20px}
+.side .logo{padding:20px 16px 14px;border-bottom:1px solid rgba(255,255,255,.15);color:#fff}
+.side .logo b{font-size:14px;display:block;line-height:1.4}
+.side .logo span{font-size:10.5px;opacity:.75;display:block;margin-top:5px}
+.side a{display:block;padding:10px 16px;color:rgba(255,255,255,.88);text-decoration:none;font-size:12px;border-left:3px solid transparent}
+.side a:hover{background:rgba(255,255,255,.1);border-left-color:#C9A227;color:#fff}
+.side .grp{padding:13px 16px 5px;font-size:10px;opacity:.55;letter-spacing:1px;font-weight:700;color:#fff}
+main{padding:0 18px}
+.hd{background:linear-gradient(135deg,#0F4C75,#1B7A9E);color:#fff;border-radius:14px;padding:22px 28px;margin:16px 0 14px;box-shadow:0 6px 20px rgba(15,76,117,.22)}
+.hd h1{font-size:22px}
+.hd .mt{font-size:12.5px;opacity:.95;margin-top:8px;line-height:1.9}
+h2{font-size:16px;color:#0F4C75;margin:24px 0 10px;padding-left:11px;border-left:4px solid #1B7A9E}
+.kpis{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap}
+.kpi{background:#fff;border-radius:10px;padding:12px 15px;box-shadow:0 2px 6px rgba(0,0,0,.07);flex:1;min-width:110px;border-top:3px solid #C9A227}
+.kpi .l{font-size:10.5px;color:#64748b;font-weight:700;margin-bottom:4px}
+.kpi .v{font-size:21px;font-weight:800}
+.kpi .s{font-size:10px;color:#94a3b8;margin-top:3px}
+.cd{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 2px 6px rgba(0,0,0,.06);margin-bottom:14px;overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:12px}
+.tb th{background:#0F4C75;color:#fff;padding:8px 6px;font-size:11px;text-align:center}
+.tb td{padding:7px 8px;border-bottom:1px solid #eef2f7;text-align:center}
+.tb td:nth-child(2){text-align:left;font-weight:600;font-family:Consolas,monospace}
+.tb tbody tr:hover{background:#f8fbfe}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10.5px;font-weight:700}
+.m-exact{background:#ede9fe;color:#6d28d9}
+.m-phrase{background:#d1fae5;color:#065f46}
+.desc{font-size:11.5px;color:#64748b;margin-bottom:9px;line-height:1.75}
+.note{background:#fef3c7;border-left:4px solid #f59e0b;color:#92400e;font-size:12.5px;line-height:1.85;padding:12px 16px;border-radius:8px;margin-bottom:14px}
+.warn{background:#fee2e2;border-left:4px solid #dc2626;color:#991b1b;font-size:12.5px;line-height:1.85;padding:12px 16px;border-radius:8px;margin-bottom:14px}
+.chk{transform:scale(1.2);cursor:pointer;accent-color:#0F4C75}
+.hot{background:#fff5f5}
+.okw{display:flex;justify-content:space-between;font-size:11px;padding:4px 9px;background:#f0fdf4;border-radius:5px;font-family:Consolas,monospace;margin-bottom:3px;border-left:3px solid #16a34a}
+button{padding:11px 22px;border:none;border-radius:8px;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer}
+</style></head><body>
+<div class="side">
+<div class="logo"><b>否词审核</b><span>品类通用模式</span></div>
+
+<div class="grp">总览</div><a href="#top">数据说明</a>
+<a href="#c0">①主核心词（16）</a>
+<a href="#c1">③历史低效词（96）</a>
+<a href="#c2">④通用单词根（4）</a>
+<a href="#c3">⑥品类外词根（9）</a>
+<a href="#c-mine" style="background:rgba(201,162,39,.15);border-left-color:#C9A227">📝 我的否词表</a>
+<div class="grp">操作</div><a href="#export" style="background:rgba(201,162,39,.22);border-left-color:#C9A227;font-weight:800">📥 导出勾选结果</a>
+</div><main>
+<div class="hd" id="top">
+<h1>否词审核 · 品类通用（车灯总成）</h1>
+<div class="mt">品类：车灯总成 ｜ 活动 300 个 ｜ 搜索词 14509 个<br>
+匹配方式：<b>Exact 112 个</b> ｜ <b>Phrase 13 个</b> ｜ 合计 <b>125 个</b>
+</div></div>
+
+<h2>&#128202; 总览</h2><div class="kpis">
+<div class="kpi"><div class="l">否词总数</div><div class="v">125</div><div class="s">全部候选</div></div>
+<div class="kpi"><div class="l">Exact</div><div class="v">112</div><div class="s">精准否定</div></div>
+<div class="kpi"><div class="l">Phrase</div><div class="v">13</div><div class="s">词组否定</div></div>
+<div class="kpi"><div class="l">①主核心词</div><div class="v">16</div><div class="s">个</div></div>
+<div class="kpi"><div class="l">③历史低效词</div><div class="v">96</div><div class="s">个</div></div>
+<div class="kpi"><div class="l">④通用单词根</div><div class="v">4</div><div class="s">个</div></div>
+<div class="kpi"><div class="l">⑥品类外词根</div><div class="v">9</div><div class="s">个</div></div>
+</div>
+<div class="note">
+<b>这是「品类通用模式」</b>：<b>不含任何 make/车型词根</b>（品类内各 ASIN 适配不同车型，某车型词对别的 ASIN 是精准词，在品类层面否掉会误伤）。<br>
+<b>⚠️ ⑥ 类必须逐个看出单词证据</b> —— 有出单的词根不能无脑否。
+</div>
+<h2 id="c0">①主核心词（16 个）</h2>
+<div class="desc">核心词及复数变体，主动生成。精准否定只拦「完全等于」的搜索，不影响变体</div>
+<div class="cd"><table class="tb"><thead><tr>
+<th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
+<th style="width:340px">否词</th><th style="width:80px">匹配</th>
+<th>点击数</th><th>订单</th><th>CVR</th>
+<th>理由</th></tr></thead><tbody>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlight" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlight</td><td><span class="tag m-exact">Exact</span></td>
+<td>4</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr class="hot"><td><input type="checkbox" class="chk row-cb" checked data-w="headlights" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>548</td><td style="color:#dc2626;font-weight:700">16</td><td>2.9%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+<tr class="hot"><td><input type="checkbox" class="chk row-cb" checked data-w="headlight assembly" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlight assembly</td><td><span class="tag m-exact">Exact</span></td>
+<td>461</td><td style="color:#dc2626;font-weight:700">16</td><td>3.5%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlight assemblies" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlight assemblies</td><td><span class="tag m-exact">Exact</span></td>
+<td>3</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlamp" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlamp</td><td><span class="tag m-exact">Exact</span></td>
+<td>1</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlamps" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlamps</td><td><span class="tag m-exact">Exact</span></td>
+<td>0</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlamp assembly" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlamp assembly</td><td><span class="tag m-exact">Exact</span></td>
+<td>9</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlamp assemblies" data-c="①主核心词" data-m="negativeExact"></td>
+<td>headlamp assemblies</td><td><span class="tag m-exact">Exact</span></td>
+<td>1</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="tail light" data-c="①主核心词" data-m="negativeExact"></td>
+<td>tail light</td><td><span class="tag m-exact">Exact</span></td>
+<td>0</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="tail lights" data-c="①主核心词" data-m="negativeExact"></td>
+<td>tail lights</td><td><span class="tag m-exact">Exact</span></td>
+<td>93</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="tail lamp" data-c="①主核心词" data-m="negativeExact"></td>
+<td>tail lamp</td><td><span class="tag m-exact">Exact</span></td>
+<td>0</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="tail lamps" data-c="①主核心词" data-m="negativeExact"></td>
+<td>tail lamps</td><td><span class="tag m-exact">Exact</span></td>
+<td>0</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+<tr class="hot"><td><input type="checkbox" class="chk row-cb" checked data-w="fog light" data-c="①主核心词" data-m="negativeExact"></td>
+<td>fog light</td><td><span class="tag m-exact">Exact</span></td>
+<td>2</td><td style="color:#dc2626;font-weight:700">1</td><td>50.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="fog lights" data-c="①主核心词" data-m="negativeExact"></td>
+<td>fog lights</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="turn signal" data-c="①主核心词" data-m="negativeExact"></td>
+<td>turn signal</td><td><span class="tag m-exact">Exact</span></td>
+<td>0</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="turn signals" data-c="①主核心词" data-m="negativeExact"></td>
+<td>turn signals</td><td><span class="tag m-exact">Exact</span></td>
+<td>0</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">核心词复数裸词</td></tr>
+</tbody></table></div>
+<h2 id="c1">③历史低效词（96 个）</h2>
+<div class="desc">点击 &gt;10 零单，或点击 &gt;20 且 CVR &lt;4%</div>
+<div class="cd"><table class="tb"><thead><tr>
+<th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
+<th style="width:340px">否词</th><th style="width:80px">匹配</th>
+<th>点击数</th><th>订单</th><th>CVR</th>
+<th>理由</th></tr></thead><tbody>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2000 honda civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2000 honda civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>39</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 39 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2002 toyota tacoma headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2002 toyota tacoma headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>15</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 15 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="front grill" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>front grill</td><td><span class="tag m-exact">Exact</span></td>
+<td>41</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 41 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2016 gmc terrain accessories" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2016 gmc terrain accessories</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="ram 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>ram 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>24</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 24 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2010 ram 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2010 ram 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>17</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 17 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2003 toyota tacoma headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2003 toyota tacoma headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2004 mustang headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2004 mustang headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>18</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 18 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2012 tacoma headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2012 tacoma headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2018 ram 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2018 ram 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>18</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 18 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2010 mazda cx7 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2010 mazda cx7 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="front bumper" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>front bumper</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2015 ram 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2015 ram 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>28</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 28 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2014 gmc terrain headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2014 gmc terrain headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>29</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 29 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2013 toyota tacoma headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2013 toyota tacoma headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>17</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 17 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2009 mazda 3 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2009 mazda 3 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="mazda 3 2010" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>mazda 3 2010</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="1998 honda civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>1998 honda civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>36</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 36 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2017 gmc terrain accessories" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2017 gmc terrain accessories</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for 2015 chevy silverado" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for 2015 chevy silverado</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2001 honda civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2001 honda civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="98 civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>98 civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>27</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 27 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2019 chevy equinox accessories" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2019 chevy equinox accessories</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2011 hyundai elantra headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2011 hyundai elantra headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>34</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 34 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2015 tacoma headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2015 tacoma headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2013 tacoma headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2013 tacoma headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>23</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 23 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="1996 honda civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>1996 honda civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>27</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 27 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2002 chevy tahoe headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2002 chevy tahoe headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>15</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 15 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2005 dodge ram 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2005 dodge ram 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2017 honda civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2017 honda civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>20</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 20 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2004 honda civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2004 honda civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="mazda cx5 headlight" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>mazda cx5 headlight</td><td><span class="tag m-exact">Exact</span></td>
+<td>25</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 25 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="silverado 2015 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>silverado 2015 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>38</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 38 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for silverado 2014" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for silverado 2014</td><td><span class="tag m-exact">Exact</span></td>
+<td>23</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 23 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for silverado 2015" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for silverado 2015</td><td><span class="tag m-exact">Exact</span></td>
+<td>30</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 30 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="silverado 2014 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>silverado 2014 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>22</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 22 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="hyundai elantra 2015 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>hyundai elantra 2015 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>20</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 20 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="hyundai elantra 2016 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>hyundai elantra 2016 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>17</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 17 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2014 silverado z71 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2014 silverado z71 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2015 silverado 1500 projector headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2015 silverado 1500 projector headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2015 chevy 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2015 chevy 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2015 chevy high country headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2015 chevy high country headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>15</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 15 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2016 hyundai elantra gt headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2016 hyundai elantra gt headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2015 high country headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2015 high country headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="silverado headlights 2014" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>silverado headlights 2014</td><td><span class="tag m-exact">Exact</span></td>
+<td>19</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 19 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights hyundai elantra 2016" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights hyundai elantra 2016</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for hyundai elantra 2015" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for hyundai elantra 2015</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights hyundai elantra 2015" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights hyundai elantra 2015</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="hyundai elantra 2014 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>hyundai elantra 2014 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for 2014 chevy silverado 1500" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for 2014 chevy silverado 1500</td><td><span class="tag m-exact">Exact</span></td>
+<td>23</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 23 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="clear headlights 07-13 silverado" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>clear headlights 07-13 silverado</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for chevy silverado 2014" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for chevy silverado 2014</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2015 headlights silverado 1500" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2015 headlights silverado 1500</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="montaje de faros" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>montaje de faros</td><td><span class="tag m-exact">Exact</span></td>
+<td>26</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 26 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2009 gmc yukon headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2009 gmc yukon headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2014 mazda 6 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2014 mazda 6 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2002 silverado headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2002 silverado headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>25</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 25 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2007 honda accord headlight" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2007 honda accord headlight</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2008 toyota camry headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2008 toyota camry headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2008 malibu headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2008 malibu headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2007 toyota camry hybrid headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2007 toyota camry hybrid headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2013 yukon headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2013 yukon headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2013 sonata headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2013 sonata headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>23</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 23 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2013 nissan rogue headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2013 nissan rogue headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>25</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 25 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2006 silverado headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2006 silverado headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>24</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 24 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2008 silverado headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2008 silverado headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>15</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 15 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="trailblazer 2002 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>trailblazer 2002 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="hyundai sonata 2012 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>hyundai sonata 2012 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>19</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 19 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2003 chevy silverado headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2003 chevy silverado headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2004 chevy silverado headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2004 chevy silverado headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>17</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 17 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="sonata 2013" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>sonata 2013</td><td><span class="tag m-exact">Exact</span></td>
+<td>25</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 25 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2008 chevy silverado 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2008 chevy silverado 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2006 corolla headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2006 corolla headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2016 honda civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2016 honda civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2008 f250 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2008 f250 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2010 chevy malibu headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2010 chevy malibu headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights hyundai elantra 2013" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights hyundai elantra 2013</td><td><span class="tag m-exact">Exact</span></td>
+<td>33</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 33 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2012 hyundai elantra headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2012 hyundai elantra headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>41</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 41 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2011 sonata headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2011 sonata headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>18</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 18 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for hyundai elantra 2013" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for hyundai elantra 2013</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="hyundai elantra 2013 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>hyundai elantra 2013 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>25</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 25 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="vland headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>vland headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2013 hyundai sonata accessories" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2013 hyundai sonata accessories</td><td><span class="tag m-exact">Exact</span></td>
+<td>29</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 29 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2008 yukon denali headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2008 yukon denali headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>17</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 17 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="front lip" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>front lip</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="honda crv headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>honda crv headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>19</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 19 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2006 ford expedition headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2006 ford expedition headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2013 ram 1500 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2013 ram 1500 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="headlights for mazda 3 2010" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>headlights for mazda 3 2010</td><td><span class="tag m-exact">Exact</span></td>
+<td>25</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 25 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="toyota camry 2007 headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>toyota camry 2007 headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>16</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 16 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2014 chevy silverado 1500 accessories" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2014 chevy silverado 1500 accessories</td><td><span class="tag m-exact">Exact</span></td>
+<td>13</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 13 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="97 civic headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>97 civic headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 12 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2003 chevy malibu headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2003 chevy malibu headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>15</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 15 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2011 chevy malibu headlights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2011 chevy malibu headlights</td><td><span class="tag m-exact">Exact</span></td>
+<td>14</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 14 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="1974 vw beetle tail lights" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>1974 vw beetle tail lights</td><td><span class="tag m-exact">Exact</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 11 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="2000 honda civic" data-c="③历史低效词" data-m="negativeExact"></td>
+<td>2000 honda civic</td><td><span class="tag m-exact">Exact</span></td>
+<td>48</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击 48 零单</td></tr>
+</tbody></table></div>
+<h2 id="c2">④通用单词根（4 个）</h2>
+<div class="desc">非 make 非车型的通用词根，点击 &gt;30 且 CVR &lt;3%，词组否定</div>
+<div class="cd"><table class="tb"><thead><tr>
+<th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
+<th style="width:340px">否词</th><th style="width:80px">匹配</th>
+<th>点击数</th><th>订单</th><th>CVR</th>
+<th>理由</th></tr></thead><tbody>
+<tr class="hot"><td><input type="checkbox" class="chk row-cb" checked data-w="accessories" data-c="④通用单词根" data-m="negativePhrase"></td>
+<td>accessories</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>645</td><td style="color:#dc2626;font-weight:700">7</td><td>1.1%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击645 CVR1.1%<3%（已排除 make/车型/品牌/数字）</td></tr>
+<tr class="hot"><td><input type="checkbox" class="chk row-cb" checked data-w="sport" data-c="④通用单词根" data-m="negativePhrase"></td>
+<td>sport</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>72</td><td style="color:#dc2626;font-weight:700">2</td><td>2.8%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击72 CVR2.8%<3%（已排除 make/车型/品牌/数字）</td></tr>
+<tr class="hot"><td><input type="checkbox" class="chk row-cb" checked data-w="parts" data-c="④通用单词根" data-m="negativePhrase"></td>
+<td>parts</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>164</td><td style="color:#dc2626;font-weight:700">2</td><td>1.2%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击164 CVR1.2%<3%（已排除 make/车型/品牌/数字）</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="full" data-c="④通用单词根" data-m="negativePhrase"></td>
+<td>full</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>31</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">点击31 CVR0.0%<3%（已排除 make/车型/品牌/数字）</td></tr>
+</tbody></table></div>
+<h2 id="c3">⑥品类外词根（9 个）</h2>
+<div class="desc">产品类型错误词。⚠️ 必须看「出单词」证据，有出单的不能否</div>
+<div class="cd"><table class="tb"><thead><tr>
+<th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
+<th style="width:340px">否词</th><th style="width:80px">匹配</th>
+<th>点击数</th><th>订单</th><th>CVR</th>
+<th>理由</th></tr></thead><tbody>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="engine" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>engine</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>5</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">5 词 / 点击5 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="motor" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>motor</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>4</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">4 词 / 点击4 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="mirror" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>mirror</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>1</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">1 词 / 点击1 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="fender" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>fender</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>4</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">4 词 / 点击4 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="grille" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>grille</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>11</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">9 词 / 点击11 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="emblem" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>emblem</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>5</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">3 词 / 点击5 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="spoiler" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>spoiler</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>12</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">2 词 / 点击12 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="ballast" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>ballast</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>1</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">1 词 / 点击1 / 订单0 零单</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="gasket" data-c="⑥品类外词根" data-m="negativePhrase"></td>
+<td>gasket</td><td><span class="tag m-phrase">Phrase</span></td>
+<td>2</td><td style="color:#94a3b8;font-weight:700">0</td><td>0.0%</td>
+<td style="text-align:left;font-size:11px;color:#64748b">1 词 / 点击2 / 订单0 零单</td></tr>
+</tbody></table></div>
+<h2 id="c-mine">&#128221; 我的否词表（手动补充 · 批量导入）</h2>
+<div class="desc">把你自己的否词粘进来，<b>一行一个</b>，也可以逗号/分号分隔。想指定匹配方式就加 <code>| exact</code> 或 <code>| phrase</code>。</div>
+<div class="cd" style="border-left:5px solid #C9A227">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+<select id="mymatch" style="padding:10px 14px;border:2px solid #dbe4ee;border-radius:8px;font-size:13px;font-weight:700">
+<option value="negativeExact">默认 Exact（精准否定）</option>
+<option value="negativePhrase">默认 Phrase（词组否定）</option>
+</select>
+<button onclick="parseMine()" style="background:#C9A227;color:#1a1a1a">解析并加入清单</button>
+<button onclick="clearMine()" style="background:#64748b">清空</button>
+<span id="minestat" style="padding:10px 15px;background:#f1f5f9;border-radius:8px;font-size:12.5px;font-weight:700;color:#0F4C75">未解析</span>
+</div>
+<textarea id="myneg" style="width:100%;height:180px;padding:14px;border:2px solid #dbe4ee;border-radius:8px;font-family:Consolas,monospace;font-size:12.5px;line-height:1.8;resize:vertical"
+placeholder="一行一个否词，例如：
+engine stand
+motor mount kit
+silverado 1500 | phrase
+2018 nissan altima engine mount | exact"></textarea>
+<div id="minewrap" style="margin-top:14px;display:none">
+<div style="font-size:12px;font-weight:800;color:#0F4C75;margin-bottom:8px">解析结果（可逐个取消）</div>
+<table class="tb" id="minetbl"><thead><tr>
+<th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
+<th style="width:380px">否词</th><th style="width:80px">匹配</th><th>来源/冲突</th>
+</tr></thead><tbody></tbody></table>
+</div>
+</div>
+
+<script>
+var MINE = [];
+function parseMine(){
+  var raw = document.getElementById('myneg').value || '';
+  var def = document.getElementById('mymatch').value;
+  var exist = {};
+  document.querySelectorAll('.row-cb').forEach(function(c){
+    var cat = c.getAttribute('data-c') || '';
+    if(cat === '我的否词表') return;
+    exist[(c.getAttribute('data-w')||'').toLowerCase()] = cat;
+  });
+  var lines = raw.split(/[\r\n,;、]+/);
+  var seen = {};
+  MINE = [];
+  lines.forEach(function(l){
+    l = (l||'').trim();
+    if(!l) return;
+    var parts = l.split('|');
+    var w = (parts[0]||'').trim().toLowerCase().replace(/\s+/g,' ');
+    var hint = (parts[1]||'').trim().toLowerCase();
+    if(!w) return;
+    var mt = def;
+    if(hint.indexOf('phrase') >= 0 || hint === 'p') mt = 'negativePhrase';
+    if(hint.indexOf('exact') >= 0 || hint === 'e') mt = 'negativeExact';
+    if(seen[w]) return;
+    seen[w] = 1;
+    var dup = exist[w];
+    MINE.push({w: w, m: mt, dup: dup || ''});
+  });
+
+  var tb = document.querySelector('#minetbl tbody');
+  tb.innerHTML = '';
+  var nDup = 0;
+  MINE.forEach(function(x){
+    var tr = document.createElement('tr');
+    if(x.dup){ tr.style.background = '#fff5f5'; nDup++; }
+    var mtLabel = x.m === 'negativeExact' ? 'Exact' : 'Phrase';
+    tr.innerHTML = '<td><input type="checkbox" class="chk row-cb" checked data-w="' + x.w.replace(/"/g,'&quot;')
+      + '" data-c="我的否词表" data-m="' + x.m + '"></td>'
+      + '<td>' + x.w + '</td>'
+      + '<td><span class="tag m-' + mtLabel.toLowerCase() + '">' + mtLabel + '</span></td>'
+      + '<td style="text-align:left;font-size:11px;color:' + (x.dup ? '#dc2626' : '#16a34a') + '">'
+      + (x.dup ? '⚠️ 与「' + x.dup + '」重复' : '✅ 新增') + '</td>';
+    tb.appendChild(tr);
+  });
+
+  document.getElementById('minewrap').style.display = MINE.length ? 'block' : 'none';
+  var st = document.getElementById('minestat');
+  st.textContent = '解析 ' + MINE.length + ' 个' + (nDup ? ' · ' + nDup + ' 个重复' : ' · 全部新增');
+  st.style.background = nDup ? '#fee2e2' : '#dcfce7';
+  if(!MINE.length) alert('没有解析到否词，检查一下输入');
+}
+function clearMine(){
+  document.getElementById('myneg').value = '';
+  document.querySelector('#minetbl tbody').innerHTML = '';
+  document.getElementById('minewrap').style.display = 'none';
+  document.getElementById('minestat').textContent = '未解析';
+  document.getElementById('minestat').style.background = '#f1f5f9';
+  MINE = [];
+}
+</script>
+
+<h2 id="export">&#128229; 导出勾选结果</h2>
+<div class="cd" style="border:3px solid #0F4C75">
+<p style="font-size:13px;line-height:2;margin-bottom:14px">
+<b>1.</b> 上面取消你<b>不想否</b>的词（取消 = 保留）<br>
+<b>2.</b> 点「生成导出结果」<br>
+<b>3.</b> 点「复制到剪贴板」，粘贴发给 agent<br>
+<b style="color:#dc2626">⚠️ 勾选只在当前页面有效，刷新会重置。导出前别刷新。</b>
+</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+<button onclick="doExport()" style="background:#0F4C75">生成导出结果</button>
+<button onclick="copyOut()" style="background:#16a34a">复制到剪贴板</button>
+<button onclick="downloadOut()" style="background:#7c3aed">下载 TXT</button>
+<span id="stat" style="padding:11px 16px;background:#f1f5f9;border-radius:8px;font-size:12.5px;font-weight:700;color:#0F4C75">未生成</span>
+</div>
+<textarea id="out" style="width:100%;height:280px;padding:14px;border:2px solid #dbe4ee;border-radius:8px;font-family:Consolas,monospace;font-size:12px;line-height:1.7;resize:vertical" placeholder="点「生成导出结果」后，这里出现清单"></textarea>
+</div>
+
+<script>
+document.querySelectorAll('.cb-all').forEach(function(b){
+  b.addEventListener('change', function(){
+    var tb = this.closest('table');
+    tb.querySelectorAll('.row-cb').forEach(function(c){ c.checked = b.checked; });
+  });
+});
+function doExport(){
+  var all = Array.prototype.slice.call(document.querySelectorAll('.row-cb'));
+  var yes = all.filter(function(c){ return c.checked; });
+  var no  = all.filter(function(c){ return !c.checked; });
+  var out = '=== 否词确认清单 ===\n';
+  out += '生成时间: ' + new Date().toLocaleString('zh-CN') + '\n';
+  out += '要否: ' + yes.length + ' 个 | 保留: ' + no.length + ' 个\n';
+  out += '\n--- 要否（' + yes.length + ' 个）---\n';
+  var byCat = {};
+  yes.forEach(function(c){
+    var cat = c.getAttribute('data-c') || '其他';
+    if(!byCat[cat]) byCat[cat] = [];
+    byCat[cat].push({w: c.getAttribute('data-w'), m: c.getAttribute('data-m')});
+  });
+  var n = 0;
+  Object.keys(byCat).forEach(function(cat){
+    out += '\n[' + cat + '] ' + byCat[cat].length + ' 个\n';
+    byCat[cat].forEach(function(x){ n++; out += '  ' + n + '. ' + x.w + '  (' + x.m + ')\n'; });
+  });
+  if(no.length){
+    out += '\n--- 保留（' + no.length + ' 个，不否）---\n';
+    no.forEach(function(c,i){ out += '  ' + (i+1) + '. ' + c.getAttribute('data-w') + '  [' + c.getAttribute('data-c') + ']\n'; });
+  }
+  document.getElementById('out').value = out;
+  var st = document.getElementById('stat');
+  st.textContent = '已生成 · 要否 ' + yes.length + ' / 保留 ' + no.length;
+  st.style.background = '#dcfce7';
+}
+function copyOut(){
+  var t = document.getElementById('out');
+  if(!t.value){ alert('请先点「生成导出结果」'); return; }
+  t.select(); document.execCommand('copy');
+  alert('已复制，粘贴发给 agent');
+}
+function downloadOut(){
+  var t = document.getElementById('out');
+  if(!t.value){ alert('请先点「生成导出结果」'); return; }
+  var blob = new Blob([t.value], {type:'text/plain;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'neg_confirm.txt';
+  a.click();
+}
+</script>
+</main></body></html>
