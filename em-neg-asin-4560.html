@@ -44,6 +44,7 @@ button{padding:11px 22px;border:none;border-radius:8px;color:#fff;font-size:13.5
 <div class="grp">总览</div><a href="#top">数据说明</a>
 <a href="#c0">②适配车型+核心词（23）</a>
 <a href="#c1">②make+适配车型+核心词（23）</a>
+<a href="#c-mine" style="background:rgba(201,162,39,.15);border-left-color:#C9A227">📝 我的否词表</a>
 <div class="grp">操作</div><a href="#export" style="background:rgba(201,162,39,.22);border-left-color:#C9A227;font-weight:800">📥 导出勾选结果</a>
 </div><main>
 <div class="hd" id="top">
@@ -216,6 +217,95 @@ button{padding:11px 22px;border:none;border-radius:8px;color:#fff;font-size:13.5
 <td>nissan altima motor brackets</td><td><span class="tag m-exact">Exact</span></td>
 <td style="text-align:left;font-size:11px;color:#64748b">make+车型+核心词裸词</td></tr>
 </tbody></table></div>
+<h2 id="c-mine">&#128221; 我的否词表（手动补充 · 批量导入）</h2>
+<div class="desc">把你自己的否词粘进来，<b>一行一个</b>，也可以逗号/分号分隔。想指定匹配方式就加 <code>| exact</code> 或 <code>| phrase</code>。</div>
+<div class="cd" style="border-left:5px solid #C9A227">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+<select id="mymatch" style="padding:10px 14px;border:2px solid #dbe4ee;border-radius:8px;font-size:13px;font-weight:700">
+<option value="negativeExact">默认 Exact（精准否定）</option>
+<option value="negativePhrase">默认 Phrase（词组否定）</option>
+</select>
+<button onclick="parseMine()" style="background:#C9A227;color:#1a1a1a">解析并加入清单</button>
+<button onclick="clearMine()" style="background:#64748b">清空</button>
+<span id="minestat" style="padding:10px 15px;background:#f1f5f9;border-radius:8px;font-size:12.5px;font-weight:700;color:#0F4C75">未解析</span>
+</div>
+<textarea id="myneg" style="width:100%;height:180px;padding:14px;border:2px solid #dbe4ee;border-radius:8px;font-family:Consolas,monospace;font-size:12.5px;line-height:1.8;resize:vertical"
+placeholder="一行一个否词，例如：
+engine stand
+motor mount kit
+silverado 1500 | phrase
+2018 nissan altima engine mount | exact"></textarea>
+<div id="minewrap" style="margin-top:14px;display:none">
+<div style="font-size:12px;font-weight:800;color:#0F4C75;margin-bottom:8px">解析结果（可逐个取消）</div>
+<table class="tb" id="minetbl"><thead><tr>
+<th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
+<th style="width:380px">否词</th><th style="width:80px">匹配</th><th>来源/冲突</th>
+</tr></thead><tbody></tbody></table>
+</div>
+</div>
+
+<script>
+var MINE = [];
+function parseMine(){
+  var raw = document.getElementById('myneg').value || '';
+  var def = document.getElementById('mymatch').value;
+  var exist = {};
+  document.querySelectorAll('.row-cb').forEach(function(c){
+    var cat = c.getAttribute('data-c') || '';
+    if(cat === '我的否词表') return;
+    exist[(c.getAttribute('data-w')||'').toLowerCase()] = cat;
+  });
+  var lines = raw.split(/[\r\n,;、]+/);
+  var seen = {};
+  MINE = [];
+  lines.forEach(function(l){
+    l = (l||'').trim();
+    if(!l) return;
+    var parts = l.split('|');
+    var w = (parts[0]||'').trim().toLowerCase().replace(/\s+/g,' ');
+    var hint = (parts[1]||'').trim().toLowerCase();
+    if(!w) return;
+    var mt = def;
+    if(hint.indexOf('phrase') >= 0 || hint === 'p') mt = 'negativePhrase';
+    if(hint.indexOf('exact') >= 0 || hint === 'e') mt = 'negativeExact';
+    if(seen[w]) return;
+    seen[w] = 1;
+    var dup = exist[w];
+    MINE.push({w: w, m: mt, dup: dup || ''});
+  });
+
+  var tb = document.querySelector('#minetbl tbody');
+  tb.innerHTML = '';
+  var nDup = 0;
+  MINE.forEach(function(x){
+    var tr = document.createElement('tr');
+    if(x.dup){ tr.style.background = '#fff5f5'; nDup++; }
+    var mtLabel = x.m === 'negativeExact' ? 'Exact' : 'Phrase';
+    tr.innerHTML = '<td><input type="checkbox" class="chk row-cb" checked data-w="' + x.w.replace(/"/g,'&quot;')
+      + '" data-c="我的否词表" data-m="' + x.m + '"></td>'
+      + '<td>' + x.w + '</td>'
+      + '<td><span class="tag m-' + mtLabel.toLowerCase() + '">' + mtLabel + '</span></td>'
+      + '<td style="text-align:left;font-size:11px;color:' + (x.dup ? '#dc2626' : '#16a34a') + '">'
+      + (x.dup ? '⚠️ 与「' + x.dup + '」重复' : '✅ 新增') + '</td>';
+    tb.appendChild(tr);
+  });
+
+  document.getElementById('minewrap').style.display = MINE.length ? 'block' : 'none';
+  var st = document.getElementById('minestat');
+  st.textContent = '解析 ' + MINE.length + ' 个' + (nDup ? ' · ' + nDup + ' 个重复' : ' · 全部新增');
+  st.style.background = nDup ? '#fee2e2' : '#dcfce7';
+  if(!MINE.length) alert('没有解析到否词，检查一下输入');
+}
+function clearMine(){
+  document.getElementById('myneg').value = '';
+  document.querySelector('#minetbl tbody').innerHTML = '';
+  document.getElementById('minewrap').style.display = 'none';
+  document.getElementById('minestat').textContent = '未解析';
+  document.getElementById('minestat').style.background = '#f1f5f9';
+  MINE = [];
+}
+</script>
+
 <h2 id="export">&#128229; 导出勾选结果</h2>
 <div class="cd" style="border:3px solid #0F4C75">
 <p style="font-size:13px;line-height:2;margin-bottom:14px">

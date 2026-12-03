@@ -431,8 +431,7 @@ function parseMine(){
     if(cat === '我的否词表') return;
     exist[(c.getAttribute('data-w')||'').toLowerCase()] = cat;
   });
-  var lines = raw.split(/[
-,;、]+/);
+  var lines = raw.split(/[\r\n,;、]+/);
   var seen = {};
   MINE = [];
   lines.forEach(function(l){
