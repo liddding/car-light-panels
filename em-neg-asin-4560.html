@@ -42,30 +42,31 @@ button{padding:11px 22px;border:none;border-radius:8px;color:#fff;font-size:13.5
 <div class="logo"><b>否词审核</b><span>适配车型模式</span></div>
 
 <div class="grp">总览</div><a href="#top">数据说明</a>
-<a href="#c0">②适配车型+核心词（92）</a>
-<a href="#c1">②make+适配车型+核心词（92）</a>
+<a href="#c0">②适配车型+核心词（115）</a>
+<a href="#c1">②make+适配车型+核心词（115）</a>
+<a href="#c-fit" style="background:rgba(124,58,237,.15);border-left-color:#7c3aed">📋 适配信息表</a>
 <a href="#c-mine" style="background:rgba(201,162,39,.15);border-left-color:#C9A227">📝 我的否词表</a>
 <div class="grp">操作</div><a href="#export" style="background:rgba(201,162,39,.22);border-left-color:#C9A227;font-weight:800">📥 导出勾选结果</a>
 </div><main>
 <div class="hd" id="top">
 <h1>否词审核 · 适配车型（B0HBB7N4L9）</h1>
-<div class="mt">ASIN：B0HBB7N4L9<br><b>适配 4 个车型</b>：<br>&nbsp;&nbsp;· nissan altima（2018）<br>&nbsp;&nbsp;· nissan pathfinder（2014-2015）<br>&nbsp;&nbsp;· nissan murano（2016）<br>&nbsp;&nbsp;· infiniti qx60（2014-2015）<br>
-匹配方式：<b>Exact 184 个</b> ｜ <b>Phrase 0 个</b> ｜ 合计 <b>184 个</b>
+<div class="mt">ASIN：B0HBB7N4L9<br><b>适配 5 个车型</b>：<br>&nbsp;&nbsp;· nissan altima（2018）<br>&nbsp;&nbsp;· nissan pathfinder（2014-2015）<br>&nbsp;&nbsp;· nissan murano（2016）<br>&nbsp;&nbsp;· infiniti qx60（2014-2015）<br>&nbsp;&nbsp;· nissan maxima（2016-2020）<br>
+匹配方式：<b>Exact 230 个</b> ｜ <b>Phrase 0 个</b> ｜ 合计 <b>230 个</b>
 </div></div>
 
 <h2>&#128202; 总览</h2><div class="kpis">
-<div class="kpi"><div class="l">否词总数</div><div class="v">184</div><div class="s">全部候选</div></div>
-<div class="kpi"><div class="l">Exact</div><div class="v">184</div><div class="s">精准否定</div></div>
+<div class="kpi"><div class="l">否词总数</div><div class="v">230</div><div class="s">全部候选</div></div>
+<div class="kpi"><div class="l">Exact</div><div class="v">230</div><div class="s">精准否定</div></div>
 <div class="kpi"><div class="l">Phrase</div><div class="v">0</div><div class="s">词组否定</div></div>
-<div class="kpi"><div class="l">②适配车型+核心词</div><div class="v">92</div><div class="s">个</div></div>
-<div class="kpi"><div class="l">②make+适配车型</div><div class="v">92</div><div class="s">个</div></div>
+<div class="kpi"><div class="l">②适配车型+核心词</div><div class="v">115</div><div class="s">个</div></div>
+<div class="kpi"><div class="l">②make+适配车型</div><div class="v">115</div><div class="s">个</div></div>
 </div>
 <div class="note">
 <b>这是「适配车型模式」</b>：只输出两类否词 —— <b>适配车型+核心词</b> 和 <b>make+适配车型+核心词</b>。<br>
 <b>逻辑</b>：裸词（不带年份）转化泛、ROI 差，先否掉；带年份的精准词（如 <code>2018 nissan altima engine mount</code>）不受 Exact 影响，会自动保留。<br>
 <b>⚠️ 主动生成全部组合（含历史上没出现过的），否掉无风险但收益也有限。</b>建议优先勾选历史有点击的词。
 </div>
-<h2 id="c0">②适配车型+核心词（92 个）</h2>
+<h2 id="c0">②适配车型+核心词（115 个）</h2>
 <div class="desc">适配车型 + 核心词，不带年份。裸词转化泛，保留带年份的精准词</div>
 <div class="cd"><table class="tb"><thead><tr>
 <th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
@@ -347,8 +348,77 @@ button{padding:11px 22px;border:none;border-radius:8px;color:#fff;font-size:13.5
 <tr><td><input type="checkbox" class="chk row-cb" checked data-w="qx60 motor brackets" data-c="②适配车型+核心词" data-m="negativeExact"></td>
 <td>qx60 motor brackets</td><td><span class="tag m-exact">Exact</span></td>
 <td style="text-align:left;font-size:11px;color:#64748b">infiniti qx60 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima motor mount" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima motor mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima motor mounts" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima motor mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine mount" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine mounts" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine motor mount" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine motor mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima transmission mount" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima transmission mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima transmission mounts" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima transmission mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima torque mount" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima torque mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima torque mounts" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima torque mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima torque strut" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima torque strut</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima torque struts" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima torque struts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima torque strut mount" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima torque strut mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine base" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine base</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine bases" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine bases</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine support" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine support</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine supports" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine supports</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima motor support" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima motor support</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine strut" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine strut</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima motor strut" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima motor strut</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine bracket" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine bracket</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima engine brackets" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima engine brackets</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima motor bracket" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima motor bracket</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="maxima motor brackets" data-c="②适配车型+核心词" data-m="negativeExact"></td>
+<td>maxima motor brackets</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词，无年份</td></tr>
 </tbody></table></div>
-<h2 id="c1">②make+适配车型+核心词（92 个）</h2>
+<h2 id="c1">②make+适配车型+核心词（115 个）</h2>
 <div class="desc">make + 适配车型 + 核心词裸词</div>
 <div class="cd"><table class="tb"><thead><tr>
 <th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
@@ -630,6 +700,75 @@ button{padding:11px 22px;border:none;border-radius:8px;color:#fff;font-size:13.5
 <tr><td><input type="checkbox" class="chk row-cb" checked data-w="infiniti qx60 motor brackets" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
 <td>infiniti qx60 motor brackets</td><td><span class="tag m-exact">Exact</span></td>
 <td style="text-align:left;font-size:11px;color:#64748b">infiniti qx60 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima motor mount" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima motor mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima motor mounts" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima motor mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine mount" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine mounts" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine motor mount" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine motor mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima transmission mount" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima transmission mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima transmission mounts" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima transmission mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima torque mount" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima torque mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima torque mounts" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima torque mounts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima torque strut" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima torque strut</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima torque struts" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima torque struts</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima torque strut mount" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima torque strut mount</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine base" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine base</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine bases" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine bases</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine support" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine support</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine supports" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine supports</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima motor support" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima motor support</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine strut" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine strut</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima motor strut" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima motor strut</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine bracket" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine bracket</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima engine brackets" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima engine brackets</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima motor bracket" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima motor bracket</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
+<tr><td><input type="checkbox" class="chk row-cb" checked data-w="nissan maxima motor brackets" data-c="②make+适配车型+核心词" data-m="negativeExact"></td>
+<td>nissan maxima motor brackets</td><td><span class="tag m-exact">Exact</span></td>
+<td style="text-align:left;font-size:11px;color:#64748b">nissan maxima 裸词</td></tr>
 </tbody></table></div>
 <h2 id="c-mine">&#128221; 我的否词表（手动补充 · 批量导入）</h2>
 <div class="desc">把你自己的否词粘进来，<b>一行一个</b>，也可以逗号/分号分隔。想指定匹配方式就加 <code>| exact</code> 或 <code>| phrase</code>。</div>
@@ -719,6 +858,212 @@ function clearMine(){
   MINE = [];
 }
 </script>
+
+<h2 id="c-fit">&#128203; 适配信息表（补充/覆盖上面的适配车型）</h2>
+<div class="desc">listing 里写的适配车型常被精简，ACES 后台才是全的。<b>把完整适配表粘进来</b>，一行一个车型。支持三种写法：<code>nissan,altima,2018</code> ／ <code>nissan altima</code> ／ <code>altima</code>（只写车型会自动补品牌）</div>
+<div class="cd" style="border-left:5px solid #7c3aed">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+<select id="fitcore" style="padding:10px 14px;border:2px solid #dbe4ee;border-radius:8px;font-size:13px;font-weight:700">
+<option value="6">核心词：6 个常用（推荐）</option>
+<option value="2">核心词：仅 engine mount + motor mount</option>
+<option value="23">核心词：全部 23 个变体（否词量最大）</option>
+</select>
+<button onclick="parseFit()" style="background:#7c3aed">解析适配表并生成否词</button>
+<button onclick="clearFit()" style="background:#64748b">清空</button>
+<span id="fitstat" style="padding:10px 15px;background:#f1f5f9;border-radius:8px;font-size:12.5px;font-weight:700;color:#0F4C75">未解析</span>
+</div>
+<textarea id="fittbl" style="width:100%;height:170px;padding:14px;border:2px solid #dbe4ee;border-radius:8px;font-family:Consolas,monospace;font-size:12.5px;line-height:1.8;resize:vertical"
+placeholder="make,model,years
+nissan,altima,2018
+nissan,pathfinder,2014-2015
+infiniti,qx60,2014-2015
+
+（也可以只写车型）
+murano
+camry
+silverado 1500"></textarea>
+<div class="note" style="margin-top:12px;background:#f3e8ff;border-left-color:#7c3aed;color:#5b21b6">
+&#128161; <b>提示</b>：解析出的否词会<b>追加</b>到清单，与上面自动生成的一起导出。与已有适配车型重复的会标「重复」，不影响导出。
+</div>
+</div>
+
+<div id="fitout" style="display:none;margin-top:14px">
+<div style="font-size:12px;font-weight:800;color:#7c3aed;margin-bottom:8px">适配表解析结果（可逐个取消）</div>
+<table class="tb" id="fittblOut"><thead><tr>
+<th style="width:36px"><input type="checkbox" class="chk cb-all" checked></th>
+<th style="width:380px">否词</th><th style="width:80px">匹配</th><th>来源/冲突</th>
+</tr></thead><tbody></tbody></table>
+</div>
+
+<script>
+var FITMODEL = {};
+(function(){
+  var M = {
+    nissan:'altima,maxima,sentra,versa,rogue,murano,pathfinder,frontier,titan,armada,370z,350z,kicks,leaf,quest',
+    infiniti:'qx60,qx50,qx80,qx70,qx30,q50,q60,q70,g35,g37,g25,ex35,fx35,jx35',
+    toyota:'camry,corolla,avalon,prius,rav4,highlander,sienna,sequoia,tacoma,tundra,4runner,matrix,yaris,celica,solara,venza',
+    lexus:'rx330,rx350,es300,es330,es350,gs300,gs350,is250,is300,is350,ls430,ls460,gx460,gx470,lx570,ct200h,nx300',
+    honda:'civic,accord,cr-v,pilot,odyssey,ridgeline,element,fit,insight,passport,hr-v,s2000',
+    acura:'tsx,tl,tlx,mdx,rdx,zdx,rsx,ilx,integra,legend',
+    ford:'f-150,f-250,f-350,escape,explorer,expedition,edge,fusion,focus,fiesta,mustang,ranger,econoline,transit,bronco,ecosport,maverick,flex,taurus',
+    lincoln:'navigator,aviator,mkx,mkz,mkc,mkt,continental,corsair,nautilus',
+    chevrolet:'silverado,silverado 1500,silverado 2500,silverado 3500,suburban,tahoe,equinox,traverse,impala,malibu,cruze,sonic,spark,colorado,camaro,corvette,express,captiva,trax,trailblazer,blazer,cobalt,hhr',
+    gmc:'sierra,sierra 1500,sierra 2500,sierra 3500,yukon,acadia,terrain,canyon,savana,envoy,jimmy,sonoma',
+    buick:'enclave,encore,envision,lacrosse,regal,verano,lesabre,lucerne,rendezvous',
+    cadillac:'escalade,srx,xt5,xt4,xt6,cts,ats,xts,dts,sts',
+    dodge:'ram,ram 1500,ram 2500,ram 3500,charger,challenger,durango,journey,caravan,dart,avenger,caliber,nitro,magnum,dakota',
+    chrysler:'pacifica,300,200,sebring,aspen,voyager',
+    jeep:'wrangler,grand cherokee,cherokee,compass,patriot,liberty,renegade,commander,gladiator',
+    hyundai:'elantra,sonata,tucson,santa fe,accent,veloster,genesis,kona,ioniq,veracruz,azera,venue',
+    kia:'sorento,soul,sportage,optima,forte,rio,sedona,carnival,niro,stinger,telluride,seltos,cadenza,k5,rondo',
+    mazda:'mazda3,mazda5,mazda6,mazda2,cx-3,cx-5,cx-7,cx-9,cx-30,mx-5,tribute,protege',
+    subaru:'outback,forester,impreza,legacy,crosstrek,ascent,brz,wrx,baja,tribeca',
+    volkswagen:'jetta,passat,golf,gti,tiguan,atlas,beetle,cc,touareg,routan,eos,arteon,rabbit,taos',
+    audi:'a3,a4,a5,a6,a7,a8,q3,q5,q7,q8,tt,r8,allroad,sq5,s4,s5',
+    bmw:'x1,x2,x3,x4,x5,x6,x7,320i,328i,330i,335i,340i,528i,535i,550i,740i,750i,m3,m5,z4,i3,i8',
+    volvo:'s60,s80,s90,v60,v70,xc40,xc60,xc70,xc90,c30',
+    mitsubishi:'lancer,outlander,eclipse,mirage,montero,endeavor,galant,raider',
+    tesla:'model 3,model s,model x,model y',
+    scion:'xb,xd,tc,fr-s'
+  };
+  Object.keys(M).forEach(function(mk){
+    M[mk].split(',').forEach(function(md){ FITMODEL[md.trim()] = mk; });
+  });
+})();
+
+var CORES = {
+  2:  ['engine mount','motor mount'],
+  6:  ['engine mount','engine mounts','motor mount','motor mounts','transmission mount','torque strut'],
+  23: ['motor mount','motor mounts','engine mount','engine mounts','engine motor mount',
+       'transmission mount','transmission mounts','torque mount','torque mounts','torque strut',
+       'torque struts','torque strut mount','engine base','engine bases','engine support',
+       'engine supports','motor support','engine strut','motor strut','engine bracket',
+       'engine brackets','motor bracket','motor brackets']
+};
+
+// 从文本里找最长匹配的车型（不用正则，逐词比对 + 双词组合）
+function findModel(text){
+  var words = text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean);
+  var best = '';
+  for(var i = 0; i < words.length; i++){
+    if(FITMODEL[words[i]] && words[i].length > best.length) best = words[i];
+    if(i + 1 < words.length){
+      var two = words[i] + ' ' + words[i+1];
+      if(FITMODEL[two] && two.length > best.length) best = two;
+    }
+  }
+  return best;
+}
+
+function parseFit(){
+  var raw = document.getElementById('fittbl').value || '';
+  var nCore = parseInt(document.getElementById('fitcore').value, 10);
+  var cores = CORES[nCore] || CORES[6];
+
+  var exist = {};
+  document.querySelectorAll('.row-cb').forEach(function(c){
+    exist[(c.getAttribute('data-w')||'').toLowerCase()] = c.getAttribute('data-c') || '其他';
+  });
+
+  var lines = raw.split(/[\r\n]+/);
+  var veh = [], seenV = {};
+
+  lines.forEach(function(line){
+    line = (line||'').trim();
+    if(!line) return;
+    if(/^make/i.test(line) || line.indexOf('品牌') === 0) return;
+
+    var parts = line.split(/[,;	]+/).map(function(x){ return (x||'').trim(); });
+    var make = '', model = '', years = '';
+
+    if(parts.length >= 3){
+      make = parts[0].toLowerCase();
+      model = parts[1].toLowerCase();
+      years = parts[2];
+    } else if(parts.length === 2){
+      if(/^\d{4}/.test(parts[1])){ model = parts[0].toLowerCase(); years = parts[1]; }
+      else { make = parts[0].toLowerCase(); model = parts[1].toLowerCase(); }
+    } else {
+      model = parts[0].toLowerCase();
+    }
+
+    var blob = (make + ' ' + model);
+    // 提年份
+    if(!years){
+      var ym = blob.match(/(19|20)\d{2}(\s*-\s*(19|20)\d{2})?/);
+      if(ym) years = ym[0];
+    }
+    // 去年份/排量
+    blob = blob.replace(/(19|20)\d{2}(\s*-\s*(19|20)\d{2})?/g, ' ').replace(/\d\.\d\s*l/g, ' ');
+
+    // 找车型
+    var found = findModel(blob);
+    if(found){
+      // 保留带数字后缀的车型（silverado 1500 / sierra 2500 / model 3）
+      var keep = model && model.indexOf(found) === 0 && /^[\s\d]*$/.test(model.slice(found.length));
+      if(!keep) model = found;
+    }
+
+    // 补品牌
+    if(!FITMODEL[make] || FITMODEL[make] === undefined){
+      if(!make || make === model || !/^[a-z][a-z-]*$/.test(make)) make = '';
+    }
+    // make 必须是已知品牌
+    var knownMakes = {};
+    Object.keys(FITMODEL).forEach(function(md){ knownMakes[FITMODEL[md]] = 1; });
+    if(!knownMakes[make]) make = FITMODEL[model] || '';
+
+    if(!make && !model) return;
+    var key = make + '|' + model;
+    if(seenV[key]) return;
+    seenV[key] = 1;
+    veh.push({make: make, model: model, years: years});
+  });
+
+  var tb = document.querySelector('#fittblOut tbody');
+  tb.innerHTML = '';
+  var nNew = 0, nDup = 0;
+
+  veh.forEach(function(v){
+    cores.forEach(function(c){
+      var cands = [];
+      if(v.model) cands.push(v.model + ' ' + c);
+      if(v.make && v.model) cands.push(v.make + ' ' + v.model + ' ' + c);
+      cands.forEach(function(w){
+        w = w.toLowerCase().replace(/\s+/g, ' ').trim();
+        if(!w) return;
+        var dup = exist[w] || '';
+        if(dup) nDup++; else { nNew++; exist[w] = '适配表'; }
+        var tr = document.createElement('tr');
+        if(dup) tr.style.background = '#fff5f5';
+        tr.innerHTML = '<td><input type="checkbox" class="chk row-cb" checked data-w="' + w
+          + '" data-c="适配表" data-m="negativeExact"></td>'
+          + '<td>' + w + '</td>'
+          + '<td><span class="tag m-exact">Exact</span></td>'
+          + '<td style="text-align:left;font-size:11px;color:' + (dup ? '#dc2626' : '#16a34a') + '">'
+          + (dup ? '⚠️ 与「' + dup + '」重复' : '✅ 新增') + '</td>';
+        tb.appendChild(tr);
+      });
+    });
+  });
+
+  document.getElementById('fitout').style.display = veh.length ? 'block' : 'none';
+  var st = document.getElementById('fitstat');
+  st.textContent = '解析 ' + veh.length + ' 个车型 → ' + (nNew + nDup) + ' 个否词（新增 ' + nNew + ' / 重复 ' + nDup + '）';
+  st.style.background = veh.length ? '#dcfce7' : '#fee2e2';
+  if(!veh.length) alert('没解析到车型。格式：make,model,years 或 nissan altima');
+}
+
+function clearFit(){
+  document.getElementById('fittbl').value = '';
+  document.querySelector('#fittblOut tbody').innerHTML = '';
+  document.getElementById('fitout').style.display = 'none';
+  var st = document.getElementById('fitstat');
+  st.textContent = '未解析';
+  st.style.background = '#f1f5f9';
+}
+</script>
+
 
 <h2 id="export">&#128229; 导出勾选结果</h2>
 <div class="cd" style="border:3px solid #0F4C75">
