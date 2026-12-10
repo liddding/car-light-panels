@@ -157,10 +157,23 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
 （也可以只粘两列：活动名称 + 活动ID）"></textarea>
       <div class="row">
         <button class="btn-p" onclick="parseCamp()">解析活动表</button>
-        <button class="btn-o" onclick="autoSelect()">只选有花费的</button>
-        <button class="btn-o" onclick="selectAll()">全选</button>
-        <button class="btn-o" onclick="selectNone()">全不选</button>
-        <input type="text" id="campFilter" placeholder="筛选活动名…" style="flex:1;min-width:180px" oninput="renderCamp()">
+        <input type="text" id="campFilter" placeholder="筛选活动名…" style="flex:1;min-width:160px" oninput="renderCamp()">
+      </div>
+
+      <div class="row" style="align-items:center;gap:8px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px">
+        <b style="font-size:12.5px;color:#475569">只选花费 TOP：</b>
+        <button class="btn-o btn-s" onclick="selectTop(10)">TOP 10</button>
+        <button class="btn-o btn-s" onclick="selectTop(15)">TOP 15</button>
+        <button class="btn-o btn-s" onclick="selectTop(30)" style="border-color:#0F4C75;color:#0F4C75;font-weight:700">TOP 30</button>
+        <button class="btn-o btn-s" onclick="selectTop(50)">TOP 50</button>
+        <button class="btn-o btn-s" onclick="selectTop(100)">TOP 100</button>
+        <span style="color:#cbd5e1">|</span>
+        <input type="number" id="topN" min="1" max="1188" placeholder="自定义" style="width:76px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;font-family:inherit">
+        <button class="btn-o btn-s" onclick="selectTopCustom()">确定</button>
+        <span style="color:#cbd5e1">|</span>
+        <button class="btn-o btn-s" onclick="autoSelect()">只选有花费的</button>
+        <button class="btn-o btn-s" onclick="selectAll()">全选</button>
+        <button class="btn-o btn-s" onclick="selectNone()">全不选</button>
       </div>
       <div id="campMsg" style="margin-top:10px;font-size:13px"></div>
       <div class="stats" id="campStats">
@@ -303,6 +316,10 @@ function parseCamp() {
   var lines = raw.split(/[\r\n]+/);
   var out = [], header = null, skipped = 0, rawFirst = [];
 
+  // 记住上一次的勾选状态（按活动 ID），重新解析时不丢
+  var prevSel = {};
+  CAMPS.forEach(function (c) { if (c.id) prevSel[c.id] = c.sel; });
+
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i];
     if (!line.trim()) continue;
@@ -355,7 +372,14 @@ function parseCamp() {
     if (!name && !id) { skipped++; continue; }
     var exists = out.some(function (x) { return x.id && x.id === id; });
     if (exists) { skipped++; continue; }
-    out.push({ name: name, id: id, spend: spend, orders: orders, sel: true });
+    // 勾选规则：① 上次勾过的保留原状态 ② 新活动默认「有花费才勾」
+    var sel;
+    if (id && (id in prevSel)) {
+      sel = prevSel[id];
+    } else {
+      sel = spend > 0;
+    }
+    out.push({ name: name, id: id, spend: spend, orders: orders, sel: sel });
   }
 
   CAMPS = out;
@@ -381,13 +405,16 @@ function parseCamp() {
 
   // 活动太多时提示精简
   if (out.length > 50) {
-    var top30 = out.slice().sort(function (a, b) { return b.spend - a.spend; }).slice(0, 30);
-    var top30Sp = top30.reduce(function (s, x) { return s + x.spend; }, 0);
+    var sortedAll = out.slice().sort(function (a, b) { return b.spend - a.spend; });
+    var t30 = sortedAll.slice(0, 30);
+    var t30Sp = t30.reduce(function (s, x) { return s + x.spend; }, 0);
+    var t50 = sortedAll.slice(0, 50);
+    var t50Sp = t50.reduce(function (s, x) { return s + x.spend; }, 0);
     msg += '<div class="info-box"><b>💡 ' + out.length + ' 个活动偏多</b>：' +
       '全选会让总条目 = 否词数 × ' + out.length + '，可能上万条。<br>' +
-      '建议只选 <b>花费 TOP30</b>（$' + top30Sp.toFixed(2) + '，占 ' +
-      (TOTAL_SPEND > 0 ? (top30Sp / TOTAL_SPEND * 100).toFixed(1) : 0) + '% 花费）—— ' +
-      '点「全不选」后按花费排序勾前 30 个。</div>';
+      '<b>直接点上方的 TOP 按钮</b>：' +
+      'TOP30 = $' + t30Sp.toFixed(2) + '（' + (TOTAL_SPEND > 0 ? (t30Sp / TOTAL_SPEND * 100).toFixed(1) : 0) + '% 花费）· ' +
+      'TOP50 = $' + t50Sp.toFixed(2) + '（' + (TOTAL_SPEND > 0 ? (t50Sp / TOTAL_SPEND * 100).toFixed(1) : 0) + '% 花费）</div>';
   }
 
   campMsg(msg);
@@ -397,7 +424,9 @@ function parseCamp() {
     calc();
     var next;
     if (!NEGS.length) {
-      next = '<div class="warn-box" style="margin-top:0"><b>👉 下一步：还缺否词</b> —— 往上滚到「① 我的否定词」，一行一个填进去（如 <code>engine mount</code>），填完这里会自动算。</div>';
+      next = '<div class="warn-box" style="margin-top:0"><b>👉 下一步：还缺否词</b><br>' +
+        '<b>最快方式</b>：往上滚到「① 我的否定词」→ 点紫色的「🤖 生成否词建议」，20 秒自动出清单。<br>' +
+        '<b>或者</b>：直接在那个框里手工填。</div>';
     } else {
       next = '<div class="ok-box" style="margin-top:0;background:#ecfdf5"><b>👉 下一步</b>：往下滚到「③ 组合预览」看条数，再去「④ 导出」点「复制命令」。</div>';
     }
@@ -451,6 +480,39 @@ function selectNone() { CAMPS.forEach(function (x) { x.sel = false; }); renderCa
 function autoSelect() {
   CAMPS.forEach(function (x) { x.sel = x.spend > 0; });
   renderCamp();
+}
+
+/* 只选花费 TOP N（按花费降序，且必须有花费） */
+function selectTop(n) {
+  if (!CAMPS.length) {
+    campMsg('<div class="warn-box" style="margin-top:0">还没有活动表，先粘贴或「拉取活动」。</div>');
+    return;
+  }
+  n = parseInt(n, 10);
+  if (!n || n < 1) { return; }
+
+  var sorted = CAMPS.slice().sort(function (a, b) { return b.spend - a.spend; });
+  var picked = sorted.slice(0, n);
+  var ids = {};
+  picked.forEach(function (c) { ids[c.id] = true; });
+
+  CAMPS.forEach(function (c) { c.sel = !!ids[c.id]; });
+  renderCamp();
+
+  var sp = picked.reduce(function (s, x) { return s + x.spend; }, 0);
+  var pct = TOTAL_SPEND > 0 ? (sp / TOTAL_SPEND * 100) : 0;
+  campMsg('<div class="ok-box" style="margin-top:0"><b>已选花费 TOP' + n + '</b>：' +
+    picked.length + ' 个活动 · $' + sp.toFixed(2) + ' · 占 ' + pct.toFixed(1) + '% 花费' +
+    (picked.length < n ? ' <span class="muted">（有花费的只有 ' + picked.length + ' 个）</span>' : '') +
+    '</div>');
+
+  setTimeout(function () { if (NEGS.length) calc(); }, 60);
+}
+
+function selectTopCustom() {
+  var v = document.getElementById('topN').value;
+  if (!v) { campMsg('<div class="warn-box" style="margin-top:0">先在输入框里填一个数字</div>'); return; }
+  selectTop(v);
 }
 
 /* ================= 组合计算 ================= */
