@@ -222,6 +222,7 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
       <div class="row" style="margin:0">
         <button class="btn-g" onclick="copyCmd()">复制命令</button>
         <button class="btn-p" onclick="downloadTxt()">下载否词 TXT</button>
+        <button class="btn-p" onclick="downloadCampaigns()" style="background:#7c3aed">下载活动 ID</button>
         <button class="btn-p" onclick="downloadCsv()">下载 CSV</button>
       </div>
     </div>
@@ -613,18 +614,26 @@ function renderExport(sel) {
   }
   var negLines = NEGS.map(function (x) { return x.kw + ' | ' + x.match; }).join('\n');
   var idLines = sel.map(function (x) { return x.id; }).join(',');
-  var cmd = 'python create_neg_kw_v2.py --txt neg_confirm.txt --profile US22 \\\n' +
-    '  --campaigns "' + idLines.slice(0, 400) + (idLines.length > 400 ? '...（共 ' + sel.length + ' 个）' : '') + '" \\\n' +
+
+  // 主命令：用文件传活动（不截断，多少活动都能带上）
+  var cmdFile = 'python create_neg_kw_v2.py --txt neg_confirm.txt --profile US22 \\\n' +
+    '  --campaigns-file campaigns.txt \\\n' +
     '  --dry-run';
 
   var html = '<div class="split">' +
     '<div><h3 style="font-size:13px;color:#475569;margin-bottom:8px">否词 TXT（neg_confirm.txt）</h3>' +
     '<pre id="negTxt">' + esc(negLines) + '</pre></div>' +
     '<div><h3 style="font-size:13px;color:#475569;margin-bottom:8px">执行命令（先 dry-run）</h3>' +
-    '<div class="cmd" id="cmdTxt">' + esc(cmd) + '</div>' +
-    '<p class="muted" style="margin-top:10px">确认预览无误后，删掉 <code>--dry-run</code> 再跑一次才会真写入领星。</p></div>' +
+    '<div class="cmd" id="cmdTxt">' + esc(cmdFile) + '</div>' +
+    '<p class="muted" style="margin-top:10px">需要同时下载第 2 个文件 <code>campaigns.txt</code> 放在同一目录。<br>' +
+    '确认预览无误后，删掉 <code>--dry-run</code> 再跑一次才会真写入领星。</p></div>' +
     '</div>' +
-    '<div class="info-box"><b>活动 ID 清单</b>（' + sel.length + ' 个）<br><code style="word-break:break-all;font-size:12px">' + esc(idLines) + '</code></div>';
+    '<div class="info-box"><b>活动 ID 清单</b>（' + sel.length + ' 个，会写入 campaigns.txt）<br>' +
+    '<code style="word-break:break-all;font-size:11px;line-height:1.7">' + esc(idLines) + '</code></div>' +
+    '<div class="info-box" style="background:#f8fafc;border-left-color:#64748b">' +
+    '<b>备选：不用文件，直接逗号传（单个命令）</b><br>' +
+    '<div class="cmd" id="cmdInline" style="color:#fbbf24">python create_neg_kw_v2.py --txt neg_confirm.txt --profile US22 --campaigns "' +
+    esc(idLines) + '" --dry-run</div></div>';
   document.getElementById('exportArea').innerHTML = html;
 }
 
@@ -670,8 +679,16 @@ function downloadCsv() {
   });
   dl(rows.join('\n'), 'neg_matrix.csv');
 }
-function dl(content, filename) {
-  var blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+
+/* 下载活动 ID（给 --campaigns-file 用，一行一个） */
+function downloadCampaigns() {
+  var sel = CAMPS.filter(function (x) { return x.sel && x.id; });
+  if (!sel.length) { alert('还没有选中的活动（且必须有活动 ID）'); return; }
+  var txt = sel.map(function (x) { return x.id; }).join('\n');
+  dl(txt, 'campaigns.txt', true);   // 不要 BOM，否则第一个 ID 会被吃掉
+}
+function dl(content, filename, noBom) {
+  var blob = new Blob([(noBom ? '' : '\ufeff') + content], { type: 'text/plain;charset=utf-8' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = filename;
