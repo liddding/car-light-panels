@@ -78,6 +78,23 @@ label.ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:po
       </div>
     </div>
     <div class="card-b">
+      <div id="sugBox" class="hide" style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:9px;padding:16px 18px;margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <b style="color:#6d28d9;font-size:14px">🤖 自动生成否词建议</b>
+          <span class="muted">用「② 我的广告活动」里的品类 + 时间，分析搜索词报告，自动给出否词清单</span>
+        </div>
+        <div class="row" style="margin-top:0">
+          <label style="font-size:13px;color:#475569">分析活动数</label>
+          <select id="sugTop" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:inherit">
+            <option value="15">花费 TOP15（快，约 30 秒）</option>
+            <option value="30" selected>花费 TOP30（推荐，约 1 分钟）</option>
+            <option value="50">花费 TOP50（约 2 分钟）</option>
+          </select>
+          <button class="btn-p" id="sugBtn" onclick="autoSuggest()" style="background:#7c3aed">生成否词建议</button>
+          <span id="sugMsg" style="font-size:13px"></span>
+        </div>
+      </div>
+
       <textarea id="negIn" placeholder="engine mount
 motor mount | phrase
 2018 nissan altima engine mount | exact
@@ -580,6 +597,7 @@ function checkServer() {
       if (j && j.ok) {
         HAS_SERVER = true;
         document.getElementById('autoBox').classList.remove('hide');
+        document.getElementById('sugBox').classList.remove('hide');
         setRange(30);
         document.getElementById('acMsg').innerHTML = '<span style="color:#16a34a">✓ 已连接本地服务，可以直接拉取</span>';
       }
@@ -663,6 +681,91 @@ function autoPull() {
     .catch(function (e) {
       btn.disabled = false;
       btn.textContent = '拉取活动';
+      msg.innerHTML = '<span style="color:#dc2626">❌ 请求失败：' + esc(String(e)) + '</span>';
+    });
+}
+
+/* ================= 自动生成否词建议 ================= */
+function autoSuggest() {
+  var cat = (document.getElementById('acCat').value || '').trim();
+  var d1 = document.getElementById('acFrom').value;
+  var d2 = document.getElementById('acTo').value;
+  var prof = document.getElementById('acProf').value;
+  var top = document.getElementById('sugTop').value;
+  var btn = document.getElementById('sugBtn');
+  var msg = document.getElementById('sugMsg');
+
+  if (!cat) { msg.innerHTML = '<span style="color:#dc2626">先在「② 我的广告活动」填品类名</span>'; return; }
+  if (!d1 || !d2) { msg.innerHTML = '<span style="color:#dc2626">先在「② 我的广告活动」选时间范围</span>'; return; }
+
+  btn.disabled = true;
+  btn.textContent = '分析中…';
+  msg.innerHTML = '<span style="color:#7c3aed">⏳ 正在拉 ' + esc(cat) + ' 花费 TOP' + top +
+    ' 活动的搜索词并分类，约 30-120 秒，请不要关页面…</span>';
+
+  var url = '/api/suggest?category=' + encodeURIComponent(cat) +
+    '&from=' + encodeURIComponent(d1) + '&to=' + encodeURIComponent(d2) +
+    '&profile=' + encodeURIComponent(prof) + '&top=' + encodeURIComponent(top);
+
+  fetch(url, { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      btn.disabled = false;
+      btn.textContent = '生成否词建议';
+      if (!j.ok) {
+        msg.innerHTML = '<span style="color:#dc2626">❌ ' + esc(j.error || '分析失败') + '</span>';
+        return;
+      }
+      var d = j.data || j;
+      var cats = d.cats, st = d.stats, meta = d.meta;
+
+      // 拼成文本，按 ①③④⑥ 顺序，带回注释
+      var lines = [];
+      var order = [
+        ['①', '① 主核心词（主动生成）'],
+        ['③', '③ 历史零单词（点击>10 且 0 单）'],
+        ['④', '④ 通用单词根（点击>30 且 CVR<3%）'],
+        ['⑥', '⑥ 品类外词根（零单）']
+      ];
+      order.forEach(function (o) {
+        var arr = cats[o[0]] || [];
+        if (!arr.length) return;
+        lines.push('# ' + o[1] + ' — ' + arr.length + ' 个');
+        arr.forEach(function (x) {
+          lines.push(x.kw + ' | ' + x.match);
+        });
+        lines.push('');
+      });
+
+      document.getElementById('negIn').value = lines.join('\n').trim();
+      parseNegs();
+
+      var warnHtml = '';
+      if (d.warn && d.warn.length) {
+        warnHtml = '<div class="info-box" style="margin-top:8px"><b>ℹ️ 已自动排除 ' + d.warn.length +
+          ' 个「有出单」的词</b>（避免误否）：<br>' +
+          d.warn.slice(0, 6).map(function (w) {
+            return '· <code>' + esc(w.kw) + '</code>（' + w.orders + ' 单，词根 ' + esc(w.root) + '）';
+          }).join('<br>') + '</div>';
+      }
+
+      msg.innerHTML = '<div class="ok-box" style="margin-top:8px"><b>✅ 生成 ' + st.total + ' 个否词建议</b>' +
+        '（①' + st.n1 + ' + ③' + st.n3 + ' + ④' + st.n4 + ' + ⑥' + st.n6 + '）<br>' +
+        '分析范围：花费 TOP' + meta.camps_analyzed + ' 活动（占 ' + meta.spend_cover_pct + '% 花费）· ' +
+        st.terms + ' 个搜索词 · ' + st.clicks + ' 点击 · ' + st.orders + ' 单 · 品类 CVR ' + st.cvr + '%' +
+        (j.cached ? ' · <span class="muted">缓存</span>' : '') +
+        '<br><b>👉 已填入上方否定词框，你可以删改后继续</b></div>' +
+        '<div class="info-box" style="margin-top:8px"><b>已按规则跳过（避免误否）</b>：' +
+        '车型词 ' + (st.skip_vehicle || 0) + ' 个 · ' +
+        '品牌词 ' + (st.skip_brand || 0) + ' 个 · ' +
+        '意图词(kit/set/pair…) ' + (st.skip_intent || 0) + ' 个 · ' +
+        '有出单的品类外词 ' + (st.skip_hasorder || 0) + ' 个</div>' + warnHtml;
+
+      setTimeout(function () { if (CAMPS.length) calc(); }, 80);
+    })
+    .catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = '生成否词建议';
       msg.innerHTML = '<span style="color:#dc2626">❌ 请求失败：' + esc(String(e)) + '</span>';
     });
 }
