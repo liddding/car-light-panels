@@ -145,6 +145,7 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
         <button class="btn-o" onclick="selectNone()">全不选</button>
         <input type="text" id="campFilter" placeholder="筛选活动名…" style="flex:1;min-width:180px" oninput="renderCamp()">
       </div>
+      <div id="campMsg" style="margin-top:10px;font-size:13px"></div>
       <div class="stats" id="campStats">
         <div class="st"><div class="l">活动总数</div><div class="v" id="cTotal">0</div></div>
         <div class="st"><div class="l">已选</div><div class="v" id="cSel">0</div></div>
@@ -266,23 +267,45 @@ function renderNegStats(dup) {
 }
 
 /* ================= 活动解析 ================= */
+function campMsg(html) {
+  var el = document.getElementById('campMsg');
+  if (el) el.innerHTML = html;
+}
+
 function parseCamp() {
   var raw = document.getElementById('campIn').value || '';
+
+  if (!raw.trim()) {
+    campMsg('<div class="warn-box" style="margin-top:0"><b>⚠️ 文本框是空的</b>：先粘贴活动表，或点上方「🚀 拉取活动」自动拉。</div>');
+    CAMPS = []; TOTAL_SPEND = 0;
+    document.getElementById('campTable').innerHTML = '';
+    updateCampStats();
+    return [];
+  }
+
   var lines = raw.split(/[\r\n]+/);
-  var out = [], header = null;
+  var out = [], header = null, skipped = 0, rawFirst = [];
 
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i];
     if (!line.trim()) continue;
+    if (rawFirst.length < 3) rawFirst.push(line);
     var sep = line.indexOf('\t') > -1 ? '\t' : (line.indexOf(',') > -1 ? ',' : (line.indexOf(';') > -1 ? ';' : '\t'));
-    var cells = line.split(sep).map(function (s) { return s.trim().replace(/^"|"$/g, ''); });
+    var cells = line.split(sep).map(function (s) { return s.trim().replace(/^"|"$/g, '').replace(/^'+|'+$/g, ''); });
 
-    // 识别表头：必须是「纯文字行」（不含 10 位以上数字）+ 含表头关键词
+    // 识别表头：不含长数字 + 至少 2 个单元格是「表头词」（精确些，避免数据行被吞）
     if (!header && i === 0) {
       var hasLongNum = false;
       for (var q = 0; q < cells.length; q++) { if (/^\d{10,}$/.test(cells[q])) { hasLongNum = true; break; } }
-      var looksHeader = /活动名称|活动id|campaign|名称|花费|订单|spend|order|cost/i.test(cells.join(''));
-      if (!hasLongNum && looksHeader && cells.length >= 2) {
+
+      var hitCount = 0;
+      for (var q2 = 0; q2 < cells.length; q2++) {
+        var hc = (cells[q2] || '').trim().toLowerCase();
+        if (!hc || hc.length > 12) continue;
+        if (/名称|编号|花费|订单|预算|状态|点击|曝光|销售额|活动|campaign|name|spend|order|cost|click|sales|budget|state/.test(hc)) hitCount++;
+      }
+
+      if (!hasLongNum && hitCount >= 2 && cells.length >= 2) {
         header = cells.map(function (c) { return c.toLowerCase(); });
         continue;
       }
@@ -293,39 +316,52 @@ function parseCamp() {
       for (var j = 0; j < cells.length; j++) {
         var h = header[j] || '';
         var v = cells[j];
-        if (h.indexOf('名称') > -1 || h.indexOf('name') > -1 || h.indexOf('活动') > -1 && h.indexOf('id') < 0) name = name || v;
+        if (h.indexOf('名称') > -1 || h.indexOf('name') > -1 || (h.indexOf('活动') > -1 && h.indexOf('id') < 0)) name = name || v;
         else if (h.indexOf('id') > -1 || h.indexOf('编号') > -1) id = id || v.replace(/\D/g, '');
-        else if (h.indexOf('花费') > -1 || h.indexOf('spend') > -1 || h.indexOf('cost') > -1) spend = parseFloat(v) || 0;
-        else if (h.indexOf('订单') > -1 || h.indexOf('order') > -1) orders = parseFloat(v) || 0;
+        else if (h.indexOf('花费') > -1 || h.indexOf('spend') > -1 || h.indexOf('cost') > -1) spend = parseFloat(String(v).replace(/[^\d.\-]/g, '')) || 0;
+        else if (h.indexOf('订单') > -1 || h.indexOf('order') > -1) orders = parseFloat(String(v).replace(/[^\d.\-]/g, '')) || 0;
       }
     } else {
-      // 无表头：猜测
       var bigNum = null, txt = [];
       for (var k = 0; k < cells.length; k++) {
         var c = cells[k];
         if (/^\d{10,}$/.test(c)) { bigNum = c; }
         else if (c && isNaN(parseFloat(c))) { txt.push(c); }
       }
+      // 单列纯文字无法确认是活动 → 跳过（否则粘一段废话也显示"解析到 1 条"）
+      if (!bigNum && cells.length < 2) { skipped++; continue; }
       name = txt[0] || '';
       id = bigNum || '';
-      if (cells.length >= 3) spend = parseFloat(cells[2]) || 0;
+      if (cells.length >= 3) spend = parseFloat(String(cells[2]).replace(/[^\d.\-]/g, '')) || 0;
     }
 
-    if (!name && !id) continue;
-    // 去重
+    if (!name && !id) { skipped++; continue; }
     var exists = out.some(function (x) { return x.id && x.id === id; });
-    if (exists) continue;
+    if (exists) { skipped++; continue; }
     out.push({ name: name, id: id, spend: spend, orders: orders, sel: true });
   }
 
   CAMPS = out;
   TOTAL_SPEND = out.reduce(function (s, x) { return s + x.spend; }, 0);
   renderCamp();
-  var noId = out.filter(function (x) { return !x.id; });
-  if (noId.length) {
-    document.getElementById('campTable').insertAdjacentHTML('beforeend',
-      '<div class="warn-box"><b>⚠️ ' + noId.length + ' 个活动没有 ID</b>：这些行没法写进领星，请确认导出的表格是否包含「活动 ID」列。</div>');
+
+  if (!out.length) {
+    campMsg('<div class="warn-box" style="margin-top:0"><b>❌ 解析到 0 条活动</b><br>' +
+      '常见原因：① 表里没有「活动名称」和「活动ID」列 ② 列之间不是 Tab／逗号分隔（Excel 复制一般是 Tab）<br>' +
+      '<b>你粘进来的前 3 行原始内容：</b><br>' +
+      rawFirst.map(function (x) { return '<code style="font-size:11px">' + esc(x.slice(0, 160)) + '</code>'; }).join('<br>') +
+      '</div>');
+    return out;
   }
+
+  var noId = out.filter(function (x) { return !x.id; });
+  var msg = '<div class="ok-box" style="margin-top:0"><b>✅ 解析到 ' + out.length + ' 条活动</b>' +
+    (TOTAL_SPEND > 0 ? '，合计 $' + TOTAL_SPEND.toFixed(2) : '') +
+    (skipped ? ' <span class="muted">（跳过 ' + skipped + ' 行：空行/重复/无法识别）</span>' : '') + '</div>';
+  if (noId.length) {
+    msg += '<div class="warn-box"><b>⚠️ ' + noId.length + ' 条没有活动 ID</b>：这些行没法写进领星，请确认导出的表格是否包含「活动 ID」列。</div>';
+  }
+  campMsg(msg);
   return out;
 }
 
