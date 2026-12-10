@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>否定关键词规划器 · 通用版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.65;font-size:14px}
+header{background:linear-gradient(135deg,#0F4C75,#1e6fa8);color:#fff;padding:22px 28px}
+header h1{font-size:20px;font-weight:700;margin-bottom:6px}
+header p{font-size:13px;opacity:.9}
+.wrap{max-width:1280px;margin:0 auto;padding:22px}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(15,23,42,.08);margin-bottom:18px;overflow:hidden}
+.card-h{padding:14px 20px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#f8fafc}
+.card-h h2{font-size:15px;font-weight:700;color:#0F4C75}
+.card-h .hint{font-size:12px;color:#64748b;font-weight:400}
+.card-b{padding:18px 20px}
+textarea{width:100%;min-height:170px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-family:Consolas,Monaco,monospace;font-size:13px;line-height:1.7;resize:vertical;outline:none}
+textarea:focus{border-color:#0F4C75;box-shadow:0 0 0 3px rgba(15,76,117,.1)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button{padding:8px 16px;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit}
+.btn-p{background:#0F4C75;color:#fff}
+.btn-p:hover{background:#0d3d5f}
+.btn-g{background:#16a34a;color:#fff}
+.btn-g:hover{background:#15803d}
+.btn-o{background:#fff;color:#0F4C75;border:1px solid #cbd5e1}
+.btn-o:hover{background:#f1f5f9}
+.btn-r{background:#dc2626;color:#fff}
+.btn-r:hover{background:#b91c1c}
+.btn-s{padding:5px 11px;font-size:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.st{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 16px;min-width:96px}
+.st .l{font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.st .v{font-size:20px;font-weight:700;color:#0F4C75;margin-top:2px}
+.st.warn .v{color:#dc2626}
+.st.ok .v{color:#16a34a}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;text-align:center;border-bottom:1px solid #e2e8f0}
+th{background:#f8fafc;font-weight:700;color:#475569;font-size:12px;position:sticky;top:0;z-index:2}
+tbody tr:hover{background:#f8fafc}
+tbody tr.sel{background:#eff6ff}
+td.name{text-align:left;font-family:Consolas,monospace;font-size:12px;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scroll{max-height:420px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;margin-top:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:700}
+.tag-e{background:#dbeafe;color:#1d4ed8}
+.tag-p{background:#fef3c7;color:#b45309}
+.warn-box{background:#fef2f2;border-left:4px solid #dc2626;padding:12px 16px;border-radius:0 8px 8px 0;margin-top:14px;font-size:13px;color:#991b1b}
+.info-box{background:#f0f9ff;border-left:4px solid #0284c7;padding:12px 16px;border-radius:0 8px 8px 0;margin-top:14px;font-size:13px;color:#075985}
+.ok-box{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px 16px;border-radius:0 8px 8px 0;margin-top:14px;font-size:13px;color:#166534}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:Consolas,monospace;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all}
+.cmd{background:#0f172a;color:#86efac;padding:14px 16px;border-radius:8px;font-family:Consolas,monospace;font-size:12.5px;line-height:1.8;white-space:pre-wrap;word-break:break-all;position:relative}
+input[type=text]{padding:7px 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;outline:none;font-family:inherit}
+input[type=text]:focus{border-color:#0F4C75}
+label.ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;color:#475569}
+.muted{color:#94a3b8;font-size:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.badge{background:#dc2626;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 否定关键词规划器 · 通用版</h1>
+  <p>三步：粘贴否词 → 粘贴活动表 → 导出清单。不依赖任何软件，勾选完直接拷命令跑。</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ========== 板块 1：否词 ========== -->
+  <div class="card">
+    <div class="card-h">
+      <h2>① 我的否定词<span class="hint">一行一个；想指定匹配方式就加 <code>| exact</code> 或 <code>| phrase</code>（默认 exact）</span></h2>
+      <div class="row" style="margin:0">
+        <button class="btn-o btn-s" onclick="loadSampleNeg()">载入示例</button>
+        <button class="btn-o btn-s" onclick="clearNeg()">清空</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <textarea id="negIn" placeholder="engine mount
+motor mount | phrase
+2018 nissan altima engine mount | exact
+altima engine mount
+qx60 motor mount"></textarea>
+      <div class="stats" id="negStats">
+        <div class="st"><div class="l">否词总数</div><div class="v" id="nTotal">0</div></div>
+        <div class="st"><div class="l">Exact</div><div class="v" id="nExact">0</div></div>
+        <div class="st"><div class="l">Phrase</div><div class="v" id="nPhrase">0</div></div>
+        <div class="st warn"><div class="l">重复项</div><div class="v" id="nDup">0</div></div>
+      </div>
+      <div id="negWarn"></div>
+    </div>
+  </div>
+
+  <!-- ========== 板块 2：活动 ========== -->
+  <div class="card">
+    <div class="card-h">
+      <h2>② 我的广告活动<span class="hint">从领星「广告活动」页导出 CSV／Excel，直接粘贴（需含活动名称、活动 ID、花费）</span></h2>
+      <div class="row" style="margin:0">
+        <button class="btn-o btn-s" onclick="loadSampleCamp()">载入示例</button>
+        <button class="btn-o btn-s" onclick="clearCamp()">清空</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <textarea id="campIn" placeholder="活动名称	活动ID	花费	订单
+SP-发动机支架-B0HB9ZK2ZK-自动-李鼎	88420673563828	12.34	2
+SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
+（也可以只粘两列：活动名称 + 活动ID）"></textarea>
+      <div class="row">
+        <button class="btn-p" onclick="parseCamp()">解析活动表</button>
+        <button class="btn-o" onclick="autoSelect()">只选有花费的</button>
+        <button class="btn-o" onclick="selectAll()">全选</button>
+        <button class="btn-o" onclick="selectNone()">全不选</button>
+        <input type="text" id="campFilter" placeholder="筛选活动名…" style="flex:1;min-width:180px" oninput="renderCamp()">
+      </div>
+      <div class="stats" id="campStats">
+        <div class="st"><div class="l">活动总数</div><div class="v" id="cTotal">0</div></div>
+        <div class="st"><div class="l">已选</div><div class="v" id="cSel">0</div></div>
+        <div class="st"><div class="l">覆盖花费</div><div class="v" id="cSpend">$0</div></div>
+        <div class="st ok"><div class="l">覆盖占比</div><div class="v" id="cPct">0%</div></div>
+      </div>
+      <div id="campTable"></div>
+    </div>
+  </div>
+
+  <!-- ========== 板块 3：组合预览 ========== -->
+  <div class="card">
+    <div class="card-h">
+      <h2>③ 组合预览</h2>
+      <button class="btn-p" onclick="calc()">重新计算</button>
+    </div>
+    <div class="card-b">
+      <div class="stats">
+        <div class="st"><div class="l">否词数</div><div class="v" id="mNeg">0</div></div>
+        <div class="st"><div class="l">活动数</div><div class="v" id="mCamp">0</div></div>
+        <div class="st ok"><div class="l">总条目</div><div class="v" id="mTotal">0</div></div>
+        <div class="st"><div class="l">预计耗时</div><div class="v" id="mTime">0 分</div></div>
+      </div>
+      <div id="mWarn"></div>
+      <div id="mPreview"></div>
+    </div>
+  </div>
+
+  <!-- ========== 板块 4：导出 ========== -->
+  <div class="card">
+    <div class="card-h">
+      <h2>④ 导出</h2>
+      <div class="row" style="margin:0">
+        <button class="btn-g" onclick="copyCmd()">复制命令</button>
+        <button class="btn-p" onclick="downloadTxt()">下载否词 TXT</button>
+        <button class="btn-p" onclick="downloadCsv()">下载 CSV</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <div id="exportArea">
+        <p class="muted">填完上面两块，点左侧「重新计算」生成导出内容。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>📖 使用说明</h2></div>
+    <div class="card-b" style="font-size:13px;line-height:2">
+      <p><b>第 1 步｜粘贴否词。</b>一行一个。想控制匹配方式就加 <code>| exact</code>（完全匹配）或 <code>| phrase</code>（词组匹配）。不加默认 exact。</p>
+      <p><b>第 2 步｜粘贴活动表。</b>领星 ERP → 广告 → 活动 → 右上角「导出」，选 CSV，打开后全选复制，粘进来。必须含「活动名称」「活动 ID」两列；有「花费」「订单」更好，能算覆盖比例。</p>
+      <p><b>第 3 步｜勾选活动。</b>点「解析活动表」后表格出现，勾你要投的活动。建议点「只选有花费的」，然后按花费排序取前 30 个 —— 30 个活动通常覆盖 50%+ 花费。</p>
+      <p><b>第 4 步｜复制命令。</b>点「复制命令」，粘到能跑 Python 的机器执行（先加 <code>--dry-run</code> 预览，确认后去掉再真写）。</p>
+      <div class="warn-box">
+        <b>⚠️ 三个必须注意</b><br>
+        1. <b>没有活动 ID 就没法写领星</b>——ID 是唯一标识，活动名可能重名。<br>
+        2. <b>先 dry-run 再真写</b>——命令里已带 <code>--dry-run</code>，看完预览删掉它才是真创建。<br>
+        3. <b>本网页不回传勾选状态</b>——必须点「复制命令」或「下载 TXT」，否则你勾的东西留不下来。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ================= 状态 ================= */
+var NEGS = [];      // [{kw, match}]
+var CAMPS = [];     // [{name, id, spend, orders, sel}]
+var TOTAL_SPEND = 0;
+
+/* ================= 否词解析 ================= */
+function parseNegs() {
+  var raw = document.getElementById('negIn').value || '';
+  var lines = raw.split(/[\r\n]+/);
+  var out = [], seen = {}, dup = 0;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (!line) continue;
+    if (line.charAt(0) === '#') continue;
+
+    var match = 'exact';
+    var kw = line;
+    var p = line.lastIndexOf('|');
+    if (p > -1) {
+      var tail = line.slice(p + 1).trim().toLowerCase();
+      if (tail === 'phrase' || tail === 'p' || tail === '词组') { match = 'phrase'; kw = line.slice(0, p).trim(); }
+      else if (tail === 'exact' || tail === 'e' || tail === '精确') { match = 'exact'; kw = line.slice(0, p).trim(); }
+    }
+    kw = kw.replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!kw) continue;
+    var key = kw + '||' + match;
+    if (seen[key]) { dup++; continue; }
+    seen[key] = 1;
+    out.push({ kw: kw, match: match });
+  }
+  NEGS = out;
+  renderNegStats(dup);
+  return out;
+}
+
+function renderNegStats(dup) {
+  var e = 0, p = 0;
+  for (var i = 0; i < NEGS.length; i++) { if (NEGS[i].match === 'exact') e++; else p++; }
+  document.getElementById('nTotal').textContent = NEGS.length;
+  document.getElementById('nExact').textContent = e;
+  document.getElementById('nPhrase').textContent = p;
+  document.getElementById('nDup').textContent = dup || 0;
+
+  // 提醒
+  var warn = '';
+  if (NEGS.length > 300) {
+    warn = '<div class="warn-box"><b>⚠️ 否词 ' + NEGS.length + ' 个偏多</b>：每个活动都要建这么多条，写库会很慢。建议按核心词精简到 50-100 个。</div>';
+  }
+  var tooLong = NEGS.filter(function (x) { return x.kw.split(' ').length > 6; });
+  if (tooLong.length) {
+    warn += '<div class="info-box"><b>ℹ️ 有 ' + tooLong.length + ' 个否词超过 6 个单词</b>：否定词组太长会几乎匹配不到任何搜索词，建议检查：' +
+      tooLong.slice(0, 5).map(function (x) { return '<code>' + esc(x.kw) + '</code>'; }).join('、') + '</div>';
+  }
+  document.getElementById('negWarn').innerHTML = warn;
+}
+
+/* ================= 活动解析 ================= */
+function parseCamp() {
+  var raw = document.getElementById('campIn').value || '';
+  var lines = raw.split(/[\r\n]+/);
+  var out = [], header = null;
+
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    if (!line.trim()) continue;
+    var sep = line.indexOf('\t') > -1 ? '\t' : (line.indexOf(',') > -1 ? ',' : (line.indexOf(';') > -1 ? ';' : '\t'));
+    var cells = line.split(sep).map(function (s) { return s.trim().replace(/^"|"$/g, ''); });
+
+    // 识别表头：必须是「纯文字行」（不含 10 位以上数字）+ 含表头关键词
+    if (!header && i === 0) {
+      var hasLongNum = false;
+      for (var q = 0; q < cells.length; q++) { if (/^\d{10,}$/.test(cells[q])) { hasLongNum = true; break; } }
+      var looksHeader = /活动名称|活动id|campaign|名称|花费|订单|spend|order|cost/i.test(cells.join(''));
+      if (!hasLongNum && looksHeader && cells.length >= 2) {
+        header = cells.map(function (c) { return c.toLowerCase(); });
+        continue;
+      }
+    }
+
+    var name = '', id = '', spend = 0, orders = 0;
+    if (header) {
+      for (var j = 0; j < cells.length; j++) {
+        var h = header[j] || '';
+        var v = cells[j];
+        if (h.indexOf('名称') > -1 || h.indexOf('name') > -1 || h.indexOf('活动') > -1 && h.indexOf('id') < 0) name = name || v;
+        else if (h.indexOf('id') > -1 || h.indexOf('编号') > -1) id = id || v.replace(/\D/g, '');
+        else if (h.indexOf('花费') > -1 || h.indexOf('spend') > -1 || h.indexOf('cost') > -1) spend = parseFloat(v) || 0;
+        else if (h.indexOf('订单') > -1 || h.indexOf('order') > -1) orders = parseFloat(v) || 0;
+      }
+    } else {
+      // 无表头：猜测
+      var bigNum = null, txt = [];
+      for (var k = 0; k < cells.length; k++) {
+        var c = cells[k];
+        if (/^\d{10,}$/.test(c)) { bigNum = c; }
+        else if (c && isNaN(parseFloat(c))) { txt.push(c); }
+      }
+      name = txt[0] || '';
+      id = bigNum || '';
+      if (cells.length >= 3) spend = parseFloat(cells[2]) || 0;
+    }
+
+    if (!name && !id) continue;
+    // 去重
+    var exists = out.some(function (x) { return x.id && x.id === id; });
+    if (exists) continue;
+    out.push({ name: name, id: id, spend: spend, orders: orders, sel: true });
+  }
+
+  CAMPS = out;
+  TOTAL_SPEND = out.reduce(function (s, x) { return s + x.spend; }, 0);
+  renderCamp();
+  var noId = out.filter(function (x) { return !x.id; });
+  if (noId.length) {
+    document.getElementById('campTable').insertAdjacentHTML('beforeend',
+      '<div class="warn-box"><b>⚠️ ' + noId.length + ' 个活动没有 ID</b>：这些行没法写进领星，请确认导出的表格是否包含「活动 ID」列。</div>');
+  }
+  return out;
+}
+
+function renderCamp() {
+  var box = document.getElementById('campTable');
+  if (!CAMPS.length) { box.innerHTML = ''; updateCampStats(); return; }
+
+  var f = (document.getElementById('campFilter').value || '').toLowerCase();
+  var rows = '', shown = 0;
+  var idx = CAMPS.map(function (x, i) { return i; });
+  idx.sort(function (a, b) { return CAMPS[b].spend - CAMPS[a].spend; });
+
+  for (var n = 0; n < idx.length; n++) {
+    var i = idx[n], c = CAMPS[i];
+    if (f && c.name.toLowerCase().indexOf(f) < 0 && c.id.indexOf(f) < 0) continue;
+    shown++;
+    rows += '<tr class="' + (c.sel ? 'sel' : '') + '">' +
+      '<td><input type="checkbox" ' + (c.sel ? 'checked' : '') + ' onchange="toggleCamp(' + i + ',this.checked)"></td>' +
+      '<td class="name" title="' + esc(c.name) + '">' + esc(c.name) + '</td>' +
+      '<td style="font-family:Consolas;font-size:12px;color:' + (c.id ? '#334155' : '#dc2626') + '">' + (c.id || '缺失') + '</td>' +
+      '<td>$' + c.spend.toFixed(2) + '</td>' +
+      '<td>' + c.orders + '</td></tr>';
+  }
+  if (!shown) rows = '<tr><td colspan="5" class="muted" style="padding:20px">没有匹配的活动</td></tr>';
+
+  box.innerHTML = '<div class="scroll"><table><thead><tr>' +
+    '<th style="width:44px">选</th><th style="text-align:left">活动名称</th><th>活动 ID</th><th>花费</th><th>订单</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  updateCampStats();
+}
+
+function toggleCamp(i, v) { CAMPS[i].sel = v; updateCampStats(); renderCamp(); }
+
+function updateCampStats() {
+  var sel = CAMPS.filter(function (x) { return x.sel; });
+  var sp = sel.reduce(function (s, x) { return s + x.spend; }, 0);
+  document.getElementById('cTotal').textContent = CAMPS.length;
+  document.getElementById('cSel').textContent = sel.length;
+  document.getElementById('cSpend').textContent = '$' + sp.toFixed(2);
+  document.getElementById('cPct').textContent = TOTAL_SPEND > 0 ? (sp / TOTAL_SPEND * 100).toFixed(1) + '%' : '—';
+}
+
+function selectAll() { CAMPS.forEach(function (x) { x.sel = true; }); renderCamp(); }
+function selectNone() { CAMPS.forEach(function (x) { x.sel = false; }); renderCamp(); }
+function autoSelect() {
+  CAMPS.forEach(function (x) { x.sel = x.spend > 0; });
+  renderCamp();
+}
+
+/* ================= 组合计算 ================= */
+function calc() {
+  parseNegs();
+  if (!CAMPS.length) parseCamp();
+
+  var sel = CAMPS.filter(function (x) { return x.sel && x.id; });
+  document.getElementById('mNeg').textContent = NEGS.length;
+  document.getElementById('mCamp').textContent = sel.length;
+  var total = NEGS.length * sel.length;
+  document.getElementById('mTotal').textContent = total;
+  document.getElementById('mTime').textContent = Math.max(1, Math.round(total / 400)) + ' 分';
+
+  var warn = '';
+  if (!NEGS.length) warn += '<div class="warn-box">还没填否词。</div>';
+  if (!sel.length) warn += '<div class="warn-box">还没选活动（或选的活动没有 ID）。</div>';
+  if (total > 20000) warn += '<div class="warn-box"><b>⚠️ 总条目 ' + total.toLocaleString() + ' 条，太多</b>：建议减少活动数（控制在 30 个左右）或精简否词。</div>';
+  else if (total > 5000) warn += '<div class="info-box"><b>ℹ️ 总条目 ' + total.toLocaleString() + ' 条</b>：约 ' + Math.round(total / 400) + ' 分钟，可以接受但要耐心等。</div>';
+  else if (total > 0) warn += '<div class="ok-box"><b>✅ ' + total.toLocaleString() + ' 条</b>，规模合适，预计 ' + Math.max(1, Math.round(total / 400)) + ' 分钟。</div>';
+
+  // 冲突检测：否词含车型词，且活动名也含该车型
+  var MODEL_HINT = ['altima', 'pathfinder', 'murano', 'qx60', 'camry', 'silverado', 'crv', 'malibu', 'sonata', 'accord', 'tacoma', 'terrain', 'mazda', 'colorado', 'canyon', 'jetta', 'elantra', 'yukon', 'f150', 'f-150'];
+  var conflicts = [];
+  NEGS.forEach(function (ng) {
+    MODEL_HINT.forEach(function (m) {
+      if (ng.kw.indexOf(m) > -1) {
+        sel.forEach(function (c) {
+          if (c.name.toLowerCase().indexOf(m) > -1) conflicts.push({ kw: ng.kw, camp: c.name, model: m });
+        });
+      }
+    });
+  });
+  if (conflicts.length) {
+    var uniq = {}, list = [];
+    conflicts.forEach(function (x) { var k = x.kw + '|' + x.model; if (!uniq[k]) { uniq[k] = 1; list.push(x); } });
+    warn += '<div class="warn-box"><b>⚠️ 疑似冲突 ' + list.length + ' 处</b>：否词里带车型词，但选中的活动名也含该车型 —— 可能把这个车型的精准流量否掉：<br>' +
+      list.slice(0, 6).map(function (x) { return '· <code>' + esc(x.kw) + '</code> ← 活动 <code>' + esc(x.camp.slice(0, 50)) + '</code>'; }).join('<br>') + '</div>';
+  }
+
+  document.getElementById('mWarn').innerHTML = warn;
+
+  // 预览
+  if (total > 0) {
+    var prev = '<div class="info-box"><b>前 15 条预览</b></div><div class="scroll" style="max-height:260px"><table><thead><tr><th>活动 ID</th><th>否词</th><th>匹配方式</th></tr></thead><tbody>';
+    var n = 0;
+    for (var i = 0; i < sel.length && n < 15; i++) {
+      for (var j = 0; j < NEGS.length && n < 15; j++) {
+        prev += '<tr><td style="font-family:Consolas;font-size:12px">' + sel[i].id + '</td><td style="text-align:left;font-family:Consolas;font-size:12px">' + esc(NEGS[j].kw) + '</td><td><span class="tag ' + (NEGS[j].match === 'exact' ? 'tag-e' : 'tag-p') + '">' + NEGS[j].match + '</span></td></tr>';
+        n++;
+      }
+    }
+    prev += '</tbody></table></div>';
+    document.getElementById('mPreview').innerHTML = prev;
+  } else {
+    document.getElementById('mPreview').innerHTML = '';
+  }
+
+  renderExport(sel);
+}
+
+/* ================= 导出 ================= */
+function renderExport(sel) {
+  if (!NEGS.length || !sel.length) {
+    document.getElementById('exportArea').innerHTML = '<p class="muted">填完否词和活动、点「重新计算」后这里会出现导出内容。</p>';
+    return;
+  }
+  var negLines = NEGS.map(function (x) { return x.kw + ' | ' + x.match; }).join('\n');
+  var idLines = sel.map(function (x) { return x.id; }).join(',');
+  var cmd = 'python create_neg_kw_v2.py --txt neg_confirm.txt --profile US22 \\\n' +
+    '  --campaigns "' + idLines.slice(0, 400) + (idLines.length > 400 ? '...（共 ' + sel.length + ' 个）' : '') + '" \\\n' +
+    '  --dry-run';
+
+  var html = '<div class="split">' +
+    '<div><h3 style="font-size:13px;color:#475569;margin-bottom:8px">否词 TXT（neg_confirm.txt）</h3>' +
+    '<pre id="negTxt">' + esc(negLines) + '</pre></div>' +
+    '<div><h3 style="font-size:13px;color:#475569;margin-bottom:8px">执行命令（先 dry-run）</h3>' +
+    '<div class="cmd" id="cmdTxt">' + esc(cmd) + '</div>' +
+    '<p class="muted" style="margin-top:10px">确认预览无误后，删掉 <code>--dry-run</code> 再跑一次才会真写入领星。</p></div>' +
+    '</div>' +
+    '<div class="info-box"><b>活动 ID 清单</b>（' + sel.length + ' 个）<br><code style="word-break:break-all;font-size:12px">' + esc(idLines) + '</code></div>';
+  document.getElementById('exportArea').innerHTML = html;
+}
+
+function copyCmd() {
+  var el = document.getElementById('cmdTxt');
+  if (!el) { alert('先点「重新计算」'); return; }
+  copyText(el.textContent);
+}
+function copyText(t) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(t).then(function () { toast('✅ 已复制'); }, function () { fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
+function fallbackCopy(t) {
+  var ta = document.createElement('textarea');
+  ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('✅ 已复制'); } catch (e) { alert('复制失败，请手动选中'); }
+  document.body.removeChild(ta);
+}
+function toast(msg) {
+  var d = document.createElement('div');
+  d.textContent = msg;
+  d.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:11px 22px;border-radius:8px;font-weight:600;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.2)';
+  document.body.appendChild(d);
+  setTimeout(function () { d.remove(); }, 1800);
+}
+
+function downloadTxt() {
+  parseNegs();
+  if (!NEGS.length) { alert('还没填否词'); return; }
+  var txt = NEGS.map(function (x) { return x.kw + ' | ' + x.match; }).join('\n');
+  dl(txt, 'neg_confirm.txt');
+}
+function downloadCsv() {
+  parseNegs();
+  var sel = CAMPS.filter(function (x) { return x.sel && x.id; });
+  if (!NEGS.length || !sel.length) { alert('否词和活动都要有'); return; }
+  var rows = ['活动ID,活动名称,否词,匹配方式'];
+  sel.forEach(function (c) {
+    NEGS.forEach(function (ng) {
+      rows.push(c.id + ',"' + c.name.replace(/"/g, '""') + '","' + ng.kw + '",' + ng.match);
+    });
+  });
+  dl(rows.join('\n'), 'neg_matrix.csv');
+}
+function dl(content, filename) {
+  var blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('✅ 已下载 ' + filename);
+}
+
+/* ================= 工具 ================= */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function loadSampleNeg() {
+  document.getElementById('negIn').value = 'engine mount\nmotor mount | phrase\ntransmission mount\n2018 nissan altima engine mount | exact\naltima engine mount\nqx60 motor mount';
+  parseNegs();
+}
+function clearNeg() { document.getElementById('negIn').value = ''; parseNegs(); }
+function loadSampleCamp() {
+  document.getElementById('campIn').value = '活动名称\t活动ID\t花费\t订单\nSP-发动机支架-B0HB9ZK2ZK-自动-smartcreat-李鼎-批量:26110305-AUTO\t88420673563828\t12.34\t2\nSP-发动机支架-B0GVMMVYX4-手动KW-李鼎\t88420673563829\t8.90\t0\nSP-发动机支架-通用-广泛BR-李鼎\t88420673563830\t45.20\t6\nSP-发动机支架-词组PH-李鼎\t88420673563831\t18.70\t1';
+  parseCamp();
+}
+function clearCamp() { document.getElementById('campIn').value = ''; CAMPS = []; TOTAL_SPEND = 0; document.getElementById('campTable').innerHTML = ''; updateCampStats(); }
+
+/* ================= 初始化 ================= */
+document.getElementById('negIn').addEventListener('input', function () { parseNegs(); });
+parseNegs();
+updateCampStats();
+</script>
+</body>
+</html>
