@@ -204,6 +204,14 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
       </div>
       <div id="mWarn"></div>
       <div id="mPreview"></div>
+      <div id="quickSuggest" class="hide" style="margin-top:14px;padding:14px 16px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:9px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <b style="color:#6d28d9;font-size:13px">还没生成否词？</b>
+          <button class="btn-p" onclick="jumpSuggest()" style="background:#7c3aed;padding:7px 18px">🤖 立即生成否词建议</button>
+          <span class="muted">用上面的品类+时间，20-60 秒自动出一份清单</span>
+        </div>
+        <div id="quickMsg" style="margin-top:10px;font-size:13px"></div>
+      </div>
     </div>
   </div>
 
@@ -569,6 +577,13 @@ function calc() {
       list.slice(0, 6).map(function (x) { return '· <code>' + esc(x.kw) + '</code> ← 活动 <code>' + esc(x.camp.slice(0, 50)) + '</code>'; }).join('<br>') + '</div>';
   }
 
+  // 显示/隐藏「立即生成」按钮：没否词 + 有本地服务时才显示
+  var qs = document.getElementById('quickSuggest');
+  if (qs) {
+    if (!NEGS.length && HAS_SERVER) qs.classList.remove('hide');
+    else qs.classList.add('hide');
+  }
+
   document.getElementById('mWarn').innerHTML = warn;
 
   // 预览
@@ -685,6 +700,25 @@ function checkServer() {
 
 function setCat(c) { document.getElementById('acCat').value = c; }
 
+/* 从「③ 组合预览」直接触发否词生成 */
+function jumpSuggest() {
+  var cat = (document.getElementById('acCat').value || '').trim();
+  var d1 = document.getElementById('acFrom').value;
+  var d2 = document.getElementById('acTo').value;
+  var qm = document.getElementById('quickMsg');
+
+  if (!cat) {
+    qm.innerHTML = '<span style="color:#dc2626">请先在上面「② 我的广告活动」里填品类名（如「发动机支架」）</span>';
+    return;
+  }
+  if (!d1 || !d2) {
+    qm.innerHTML = '<span style="color:#dc2626">请先在上面「② 我的广告活动」里选时间范围</span>';
+    return;
+  }
+  qm.innerHTML = '<span style="color:#7c3aed">⏳ 正在分析「' + esc(cat) + '」的搜索词，约 20-60 秒，请不要关页面…</span>';
+  autoSuggest();
+}
+
 function setRange(days) {
   var to = new Date(), from = new Date();
   from.setDate(from.getDate() - days);
@@ -771,7 +805,12 @@ function autoSuggest() {
   var prof = document.getElementById('acProf').value;
   var top = document.getElementById('sugTop').value;
   var btn = document.getElementById('sugBtn');
-  var msg = document.getElementById('sugMsg');
+  var msg = {
+    set innerHTML(v) {
+      var a = document.getElementById('sugMsg'); if (a) a.innerHTML = v;
+      var b = document.getElementById('quickMsg'); if (b) b.innerHTML = v;
+    }
+  };
 
   if (!cat) { msg.innerHTML = '<span style="color:#dc2626">先在「② 我的广告活动」填品类名</span>'; return; }
   if (!d1 || !d2) { msg.innerHTML = '<span style="color:#dc2626">先在「② 我的广告活动」选时间范围</span>'; return; }
