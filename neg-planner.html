@@ -171,6 +171,9 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
         <input type="number" id="topN" min="1" max="1188" placeholder="自定义" style="width:76px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;font-family:inherit">
         <button class="btn-o btn-s" onclick="selectTopCustom()">确定</button>
         <span style="color:#cbd5e1">|</span>
+        <label class="ck" style="font-weight:600;color:#0F4C75">
+          <input type="checkbox" id="onlySel" onchange="renderCamp()"> 只显示已选
+        </label>
         <button class="btn-o btn-s" onclick="autoSelect()">只选有花费的</button>
         <button class="btn-o btn-s" onclick="selectAll()">全选</button>
         <button class="btn-o btn-s" onclick="selectNone()">全不选</button>
@@ -441,12 +444,16 @@ function renderCamp() {
   if (!CAMPS.length) { box.innerHTML = ''; updateCampStats(); return; }
 
   var f = (document.getElementById('campFilter').value || '').toLowerCase();
+  var onlySelEl = document.getElementById('onlySel');
+  var onlySel = onlySelEl && onlySelEl.checked;
+
   var rows = '', shown = 0;
   var idx = CAMPS.map(function (x, i) { return i; });
   idx.sort(function (a, b) { return CAMPS[b].spend - CAMPS[a].spend; });
 
   for (var n = 0; n < idx.length; n++) {
     var i = idx[n], c = CAMPS[i];
+    if (onlySel && !c.sel) continue;
     if (f && c.name.toLowerCase().indexOf(f) < 0 && c.id.indexOf(f) < 0) continue;
     shown++;
     rows += '<tr class="' + (c.sel ? 'sel' : '') + '">' +
@@ -456,9 +463,13 @@ function renderCamp() {
       '<td>$' + c.spend.toFixed(2) + '</td>' +
       '<td>' + c.orders + '</td></tr>';
   }
-  if (!shown) rows = '<tr><td colspan="5" class="muted" style="padding:20px">没有匹配的活动</td></tr>';
+  if (!shown) {
+    rows = '<tr><td colspan="5" class="muted" style="padding:20px">' +
+      (onlySel ? '没有已选的活动（取消勾选「只显示已选」可看全部）' : '没有匹配的活动') + '</td></tr>';
+  }
 
-  box.innerHTML = '<div class="scroll"><table><thead><tr>' +
+  var tip = onlySel ? '<div style="font-size:12px;color:#64748b;padding:6px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc">只显示已选 ' + shown + ' / 共 ' + CAMPS.length + ' 个</div>' : '';
+  box.innerHTML = tip + '<div class="scroll"><table><thead><tr>' +
     '<th style="width:44px">选</th><th style="text-align:left">活动名称</th><th>活动 ID</th><th>花费</th><th>订单</th>' +
     '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   updateCampStats();
@@ -497,6 +508,11 @@ function selectTop(n) {
   picked.forEach(function (c) { ids[c.id] = true; });
 
   CAMPS.forEach(function (c) { c.sel = !!ids[c.id]; });
+
+  // 选了 TOP N 就自动切到「只显示已选」，避免表格还是满屏
+  var onlySelEl = document.getElementById('onlySel');
+  if (onlySelEl) onlySelEl.checked = true;
+
   renderCamp();
 
   var sp = picked.reduce(function (s, x) { return s + x.spend; }, 0);
