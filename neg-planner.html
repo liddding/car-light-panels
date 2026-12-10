@@ -103,7 +103,38 @@ qx60 motor mount"></textarea>
       </div>
     </div>
     <div class="card-b">
-      <textarea id="campIn" placeholder="活动名称	活动ID	花费	订单
+      <div id="autoBox" class="hide" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:16px 18px;margin-bottom:18px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <b style="color:#075985;font-size:14px">🚀 自动拉取（已连接领星）</b>
+          <span class="muted">输入品类名和时间，直接从领星拉活动，不用手动粘贴</span>
+        </div>
+        <div class="row" style="margin-top:0">
+          <input type="text" id="acCat" placeholder="品类名，如 发动机支架" style="flex:2;min-width:200px">
+          <button class="btn-o btn-s" onclick="setCat('发动机支架')">发动机支架</button>
+          <button class="btn-o btn-s" onclick="setCat('车灯总成')">车灯总成</button>
+        </div>
+        <div class="row">
+          <label style="font-size:13px;color:#475569">时间</label>
+          <input type="date" id="acFrom" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:inherit">
+          <span style="color:#94a3b8">~</span>
+          <input type="date" id="acTo" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:inherit">
+          <button class="btn-o btn-s" onclick="setRange(30)">近 30 天</button>
+          <button class="btn-o btn-s" onclick="setRange(90)">近 90 天</button>
+          <button class="btn-o btn-s" onclick="setRange(365)">近 1 年</button>
+          <label style="font-size:13px;color:#475569;margin-left:8px">店铺</label>
+          <select id="acProf" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:inherit">
+            <option value="US22">US22（FBA 主店）</option>
+            <option value="VC1">VC1</option>
+            <option value="US6">US6</option>
+            <option value="US19">US19</option>
+            <option value="US37">US37</option>
+          </select>
+          <button class="btn-p" id="acBtn" onclick="autoPull()">拉取活动</button>
+        </div>
+        <div id="acMsg" style="margin-top:10px;font-size:13px"></div>
+      </div>
+
+      <textarea id="campIn" placeholder="（手动粘贴模式）活动名称	活动ID	花费	订单
 SP-发动机支架-B0HB9ZK2ZK-自动-李鼎	88420673563828	12.34	2
 SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
 （也可以只粘两列：活动名称 + 活动ID）"></textarea>
@@ -478,6 +509,100 @@ function dl(content, filename) {
   toast('✅ 已下载 ' + filename);
 }
 
+/* ================= 自动拉取（本地服务模式） ================= */
+var HAS_SERVER = false;
+
+function checkServer() {
+  fetch('/api/ping', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && j.ok) {
+        HAS_SERVER = true;
+        document.getElementById('autoBox').classList.remove('hide');
+        setRange(30);
+        document.getElementById('acMsg').innerHTML = '<span style="color:#16a34a">✓ 已连接本地服务，可以直接拉取</span>';
+      }
+    })
+    .catch(function () { /* 纯静态模式，隐藏自动拉取 */ });
+}
+
+function setCat(c) { document.getElementById('acCat').value = c; }
+
+function setRange(days) {
+  var to = new Date(), from = new Date();
+  from.setDate(from.getDate() - days);
+  document.getElementById('acTo').value = ymd(to);
+  document.getElementById('acFrom').value = ymd(from);
+}
+
+function ymd(d) {
+  var m = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+}
+
+function autoPull() {
+  var cat = (document.getElementById('acCat').value || '').trim();
+  var d1 = document.getElementById('acFrom').value;
+  var d2 = document.getElementById('acTo').value;
+  var prof = document.getElementById('acProf').value;
+  var msg = document.getElementById('acMsg');
+  var btn = document.getElementById('acBtn');
+
+  if (!cat) { msg.innerHTML = '<span style="color:#dc2626">请先填品类名</span>'; return; }
+  if (!d1 || !d2) { msg.innerHTML = '<span style="color:#dc2626">请选时间范围</span>'; return; }
+  if (d1 > d2) { msg.innerHTML = '<span style="color:#dc2626">开始日期不能晚于结束日期</span>'; return; }
+
+  btn.disabled = true;
+  btn.textContent = '拉取中…';
+  msg.innerHTML = '<span style="color:#0284c7">⏳ 正在从领星拉「' + esc(cat) + '」的活动（' + d1 + ' ~ ' + d2 + '），首次可能要 10-60 秒…</span>';
+
+  var url = '/api/campaigns?category=' + encodeURIComponent(cat) +
+    '&from=' + encodeURIComponent(d1) + '&to=' + encodeURIComponent(d2) +
+    '&profile=' + encodeURIComponent(prof);
+
+  fetch(url, { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      btn.disabled = false;
+      btn.textContent = '拉取活动';
+      if (!j.ok) {
+        msg.innerHTML = '<span style="color:#dc2626">❌ ' + esc(j.error || '未知错误') + '</span>';
+        return;
+      }
+      var d = j.data;
+      if (!d.camps.length) {
+        msg.innerHTML = '<span style="color:#dc2626">⚠️ 没拉到活动。检查：品类名是否和活动名一致（活动名里要含「' + esc(cat) + '」）</span>';
+        return;
+      }
+
+      // 填充 CAMPS
+      CAMPS = d.camps.map(function (x) {
+        return { name: x.name, id: x.id, spend: x.spend, orders: x.orders, sel: x.spend > 0 };
+      });
+      TOTAL_SPEND = CAMPS.reduce(function (s, x) { return s + x.spend; }, 0);
+
+      // 回填到文本框（方便用户看到原始数据 / 二次编辑）
+      var lines = ['活动名称\t活动ID\t花费\t订单'];
+      CAMPS.forEach(function (c) {
+        lines.push(c.name + '\t' + c.id + '\t' + c.spend.toFixed(2) + '\t' + c.orders);
+      });
+      document.getElementById('campIn').value = lines.join('\n');
+
+      renderCamp();
+      var selN = CAMPS.filter(function (x) { return x.sel; }).length;
+      var selSp = CAMPS.filter(function (x) { return x.sel; }).reduce(function (s, x) { return s + x.spend; }, 0);
+      msg.innerHTML = '<div class="ok-box" style="margin-top:0"><b>✅ 拉到 ' + d.total + ' 个活动</b>（共 $' + d.total_spend.toFixed(2) +
+        ' 花费）' + (j.cached ? ' <span class="muted">· 缓存命中</span>' : '') +
+        '<br>已自动勾选有花费的 <b>' + selN + '</b> 个（$' + selSp.toFixed(2) + '，占 ' +
+        (TOTAL_SPEND > 0 ? (selSp / TOTAL_SPEND * 100).toFixed(1) : 0) + '%）</div>';
+    })
+    .catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = '拉取活动';
+      msg.innerHTML = '<span style="color:#dc2626">❌ 请求失败：' + esc(String(e)) + '</span>';
+    });
+}
+
 /* ================= 工具 ================= */
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
@@ -496,6 +621,7 @@ function clearCamp() { document.getElementById('campIn').value = ''; CAMPS = [];
 document.getElementById('negIn').addEventListener('input', function () { parseNegs(); });
 parseNegs();
 updateCampStats();
+checkServer();   // 在本地服务下会自动显示「自动拉取」区块
 </script>
 </body>
 </html>
