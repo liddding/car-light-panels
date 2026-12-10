@@ -361,7 +361,32 @@ function parseCamp() {
   if (noId.length) {
     msg += '<div class="warn-box"><b>⚠️ ' + noId.length + ' 条没有活动 ID</b>：这些行没法写进领星，请确认导出的表格是否包含「活动 ID」列。</div>';
   }
+
+  // 活动太多时提示精简
+  if (out.length > 50) {
+    var top30 = out.slice().sort(function (a, b) { return b.spend - a.spend; }).slice(0, 30);
+    var top30Sp = top30.reduce(function (s, x) { return s + x.spend; }, 0);
+    msg += '<div class="info-box"><b>💡 ' + out.length + ' 个活动偏多</b>：' +
+      '全选会让总条目 = 否词数 × ' + out.length + '，可能上万条。<br>' +
+      '建议只选 <b>花费 TOP30</b>（$' + top30Sp.toFixed(2) + '，占 ' +
+      (TOTAL_SPEND > 0 ? (top30Sp / TOTAL_SPEND * 100).toFixed(1) : 0) + '% 花费）—— ' +
+      '点「全不选」后按花费排序勾前 30 个。</div>';
+  }
+
   campMsg(msg);
+
+  // ✅ 自动算一次，并提示下一步（区分「否词还没填」的情况）
+  setTimeout(function () {
+    calc();
+    var next;
+    if (!NEGS.length) {
+      next = '<div class="warn-box" style="margin-top:0"><b>👉 下一步：还缺否词</b> —— 往上滚到「① 我的否定词」，一行一个填进去（如 <code>engine mount</code>），填完这里会自动算。</div>';
+    } else {
+      next = '<div class="ok-box" style="margin-top:0;background:#ecfdf5"><b>👉 下一步</b>：往下滚到「③ 组合预览」看条数，再去「④ 导出」点「复制命令」。</div>';
+    }
+    campMsg(msg + next);
+  }, 60);
+
   return out;
 }
 
@@ -630,7 +655,10 @@ function autoPull() {
       msg.innerHTML = '<div class="ok-box" style="margin-top:0"><b>✅ 拉到 ' + d.total + ' 个活动</b>（共 $' + d.total_spend.toFixed(2) +
         ' 花费）' + (j.cached ? ' <span class="muted">· 缓存命中</span>' : '') +
         '<br>已自动勾选有花费的 <b>' + selN + '</b> 个（$' + selSp.toFixed(2) + '，占 ' +
-        (TOTAL_SPEND > 0 ? (selSp / TOTAL_SPEND * 100).toFixed(1) : 0) + '%）</div>';
+        (TOTAL_SPEND > 0 ? (selSp / TOTAL_SPEND * 100).toFixed(1) : 0) + '%）' +
+        (NEGS.length ? '<br><b>👉 下一步</b>：往下滚到「③ 组合预览」看条数' :
+          '<br><b>👉 下一步</b>：往上滚到「① 我的否定词」填否词') + '</div>';
+      setTimeout(calc, 60);
     })
     .catch(function (e) {
       btn.disabled = false;
@@ -654,7 +682,14 @@ function loadSampleCamp() {
 function clearCamp() { document.getElementById('campIn').value = ''; CAMPS = []; TOTAL_SPEND = 0; document.getElementById('campTable').innerHTML = ''; updateCampStats(); }
 
 /* ================= 初始化 ================= */
-document.getElementById('negIn').addEventListener('input', function () { parseNegs(); });
+var _calcTimer = null;
+document.getElementById('negIn').addEventListener('input', function () {
+  parseNegs();
+  clearTimeout(_calcTimer);
+  _calcTimer = setTimeout(function () {
+    if (CAMPS.length) calc();     // 活动已就绪时，填否词自动重算
+  }, 500);
+});
 parseNegs();
 updateCampStats();
 checkServer();   // 在本地服务下会自动显示「自动拉取」区块
