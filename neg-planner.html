@@ -883,12 +883,24 @@ function autoSuggest() {
 
   btn.disabled = true;
   btn.textContent = '分析中…';
-  msg.innerHTML = '<span style="color:#7c3aed">⏳ 正在拉 ' + esc(cat) + ' 花费 TOP' + top +
-    ' 活动的搜索词并分类，约 30-120 秒，请不要关页面…</span>';
+
+  // ---- 优先用「② 已勾选的活动」；没勾才用 TOP N ----
+  var selIds = (typeof CAMPS !== 'undefined' && CAMPS.length)
+    ? CAMPS.filter(function (c) { return c.sel; }).map(function (c) { return c.id; })
+    : [];
+  var useIds = selIds.length > 0;
+
+  msg.innerHTML = '<span style="color:#7c3aed">⏳ 正在拉 ' + esc(cat) + ' ' +
+    (useIds ? ('已选 <b>' + selIds.length + '</b> 个活动')
+            : ('花费 TOP' + top + ' 活动')) +
+    ' 的搜索词并分类，约 30-120 秒，请不要关页面…</span>';
 
   var url = '/api/suggest?category=' + encodeURIComponent(cat) +
     '&from=' + encodeURIComponent(d1) + '&to=' + encodeURIComponent(d2) +
     '&profile=' + encodeURIComponent(prof) + '&top=' + encodeURIComponent(top);
+  if (useIds) {
+    url += '&ids=' + encodeURIComponent(selIds.join(','));
+  }
 
   fetch(url, { cache: 'no-store' })
     .then(function (r) { return r.json(); })
