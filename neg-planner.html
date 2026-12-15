@@ -95,6 +95,13 @@ label.ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:po
         </div>
       </div>
 
+      <!-- 否词建议明细表（带数据） -->
+      <div id="sugTable"></div>
+      <div id="sugExport" style="display:none;margin:8px 0 14px">
+        <button class="btn" onclick="dlSugCsv()">⬇️ 下载建议表 CSV</button>
+        <span style="font-size:12px;color:#64748b;margin-left:8px">含点击/订单/CVR/花费/销售额/ACOS，可直接在 Excel 里筛选</span>
+      </div>
+
       <textarea id="negIn" placeholder="engine mount
 motor mount | phrase
 2018 nissan altima engine mount | exact
@@ -223,7 +230,9 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
         <button class="btn-g" onclick="copyCmd()">复制命令</button>
         <button class="btn-p" onclick="downloadTxt()">下载否词 TXT</button>
         <button class="btn-p" onclick="downloadCampaigns()" style="background:#7c3aed">下载活动 ID</button>
-        <button class="btn-p" onclick="downloadCsv()">下载 CSV</button>
+        <button class="btn-p" onclick="dlSugCsv()" style="background:#16a34a"
+                title="带点击/订单/CVR/花费/ACOS + 否词决定列">⬇️ 下载否词建议表</button>
+        <button class="btn-p" onclick="downloadCsv()" title="活动 × 否词的完整矩阵（笛卡尔积）">下载矩阵 CSV</button>
       </div>
     </div>
     <div class="card-b">
@@ -815,6 +824,46 @@ function autoPull() {
 }
 
 /* ================= 自动生成否词建议 ================= */
+var LAST_SUG = null;
+
+var DEC_MAP = {};
+
+function applyDec(sel) {
+  // 只是记录选择，不改 negIn —— 导出 CSV 时会带上
+  var tr = sel.closest('tr');
+  if (!tr) return;
+  tr.setAttribute('data-dec', sel.value);
+  var tds = tr.querySelectorAll('td');
+  var kw = tds[1] ? tds[1].textContent.trim() : '';
+  var cls = tds[0] ? tds[0].textContent.trim() : '';
+  DEC_MAP[cls + '|' + kw] = sel.value;
+}
+
+function dlSugCsv() {
+  if (!LAST_SUG) {
+    alert('还没有生成建议表。\n\n请先在第 ③ 区点「🤖 生成否词建议」，\n生成完再点这个按钮下载（会带点击/订单/CVR/花费/ACOS + 否词决定列）。');
+    return;
+  }
+  var d = LAST_SUG;
+  var cls = [['①','主核心词'],['③','历史零单词'],['④','通用单词根'],['⑥','品类外词根']];
+  var rows = [['类别','词/词根','匹配','点击','订单','CVR%','花费$','销售额$','ACOS%','覆盖词数','依据','否词决定']];
+  cls.forEach(function (c) {
+    (d.cats[c[0]] || []).forEach(function (x) {
+      rows.push([c[1], x.kw, x.match, x.clicks || 0, x.orders || 0,
+                 x.cvr !== undefined ? x.cvr : '', x.spend || 0, x.sales || 0,
+                 x.acos !== undefined ? x.acos : '', x.terms || '', x.reason || '',
+                 DEC_MAP[c[0] + '|' + x.kw] || '']);
+    });
+  });
+  var csv = rows.map(function (r) {
+    return r.map(function (v) {
+      v = String(v === null || v === undefined ? '' : v);
+      return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    }).join(',');
+  }).join('\r\n');
+  dl('\ufeff' + csv, '否词建议表_' + (d.meta ? d.meta.category : '品类') + '.csv');
+}
+
 function autoSuggest() {
   var cat = (document.getElementById('acCat').value || '').trim();
   var d1 = document.getElementById('acFrom').value;
@@ -853,6 +902,27 @@ function autoSuggest() {
       var d = j.data || j;
       var cats = d.cats, st = d.stats, meta = d.meta;
 
+      // ---- 关键安全兜底：品类没配置时，结果不可靠 ----
+      if (d.reliable === false) {
+        msg.innerHTML =
+          '<div style="background:#fef2f2;border:2px solid #dc2626;border-radius:10px;' +
+          'padding:14px 16px;margin-top:8px">' +
+          '<div style="color:#dc2626;font-weight:700;font-size:15px;margin-bottom:8px">' +
+          '🚫 这个品类还没有配置，结果不可用！</div>' +
+          '<div style="color:#7f1d1d;font-size:13px;line-height:1.7">' +
+          esc(d.warning || '') +
+          '</div>' +
+          '<div style="margin-top:10px;padding:10px;background:#fff;border-radius:6px;' +
+          'font-family:Consolas,monospace;font-size:12px;color:#374151">' +
+          'copy categories/_template.json categories/' + esc(meta.category) + '.json<br>' +
+          'python neg_classify.py --check-config ' + esc(meta.category) +
+          '</div>' +
+          '<div style="margin-top:8px;font-size:12px;color:#991b1b">' +
+          '⚠️ 已阻止自动填入否定词框（避免把核心词否掉）' +
+          '</div></div>';
+        return;
+      }
+
       // 拼成文本，按 ①③④⑥ 顺序，带回注释
       var lines = [];
       var order = [
@@ -874,6 +944,62 @@ function autoSuggest() {
       document.getElementById('negIn').value = lines.join('\n').trim();
       parseNegs();
 
+      // ---- 明细表（带数据，由人工判断要不要否）----
+      (function renderTable() {
+        var tgt = document.getElementById('sugTable');
+        if (!tgt) return;
+        var cls = [
+          ['①', '主核心词', '#dbeafe'],
+          ['③', '历史零单词', '#fef3c7'],
+          ['④', '通用单词根', '#ede9fe'],
+          ['⑥', '品类外词根', '#fee2e2']
+        ];
+        var h = '<div style="margin-top:12px;font-size:13px;font-weight:700;color:#0f172a">' +
+          '📋 否词建议明细（' + st.total + ' 条）</div>' +
+          '<div style="font-size:12px;color:#64748b;margin:4px 0 8px">' +
+          '数据来自搜索词报告。是否否词请你按这些数据自行判断。</div>' +
+          '<div style="max-height:420px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12px">' +
+          '<thead><tr style="background:#f1f5f9;position:sticky;top:0">' +
+          '<th style="padding:6px;text-align:left">类别</th>' +
+          '<th style="padding:6px;text-align:left">词/词根</th>' +
+          '<th style="padding:6px">匹配</th>' +
+          '<th style="padding:6px;text-align:right">点击</th>' +
+          '<th style="padding:6px;text-align:right">订单</th>' +
+          '<th style="padding:6px;text-align:right">CVR</th>' +
+          '<th style="padding:6px;text-align:right">花费$</th>' +
+          '<th style="padding:6px;text-align:right">销售额$</th>' +
+          '<th style="padding:6px;text-align:right">ACOS</th>' +
+          '<th style="padding:6px;text-align:right">词数</th>' +
+          '<th style="padding:6px;text-align:center">否词决定</th>' +
+          '</tr></thead><tbody>';
+        cls.forEach(function (c) {
+          var arr = cats[c[0]] || [];
+          arr.forEach(function (x) {
+            var cvr = (x.cvr !== undefined) ? (x.cvr + '%') : '—';
+            var acos = (x.acos !== undefined && x.acos) ? (x.acos + '%') : '—';
+            h += '<tr style="border-top:1px solid #eef2f7">' +
+              '<td style="padding:5px 6px;background:' + c[2] + '">' + c[1] + '</td>' +
+              '<td style="padding:5px 6px;font-family:Consolas,monospace">' + esc(x.kw) + '</td>' +
+              '<td style="padding:5px 6px;text-align:center">' + x.match + '</td>' +
+              '<td style="padding:5px 6px;text-align:right">' + (x.clicks || 0) + '</td>' +
+              '<td style="padding:5px 6px;text-align:right">' + (x.orders || 0) + '</td>' +
+              '<td style="padding:5px 6px;text-align:right">' + cvr + '</td>' +
+              '<td style="padding:5px 6px;text-align:right">' + (x.spend || 0).toFixed(2) + '</td>' +
+              '<td style="padding:5px 6px;text-align:right">' + (x.sales || 0).toFixed(2) + '</td>' +
+              '<td style="padding:5px 6px;text-align:right">' + acos + '</td>' +
+              '<td style="padding:5px 6px;text-align:right">' + (x.terms || '') + '</td>' +
+              '<td style="padding:5px 6px;text-align:center">' +
+              '<select class="neg-dec" onchange="applyDec(this)" style="font-size:12px">' +
+              '<option value=""></option><option value="YES">YES</option>' +
+              '<option value="NO">NO</option></select></td>' +
+              '</tr>';
+          });
+        });
+        h += '</tbody></table></div>';
+        tgt.innerHTML = h;
+      })();
+
       var warnHtml = '';
       if (d.warn && d.warn.length) {
         warnHtml = '<div class="info-box" style="margin-top:8px"><b>ℹ️ 已自动排除 ' + d.warn.length +
@@ -882,6 +1008,10 @@ function autoSuggest() {
             return '· <code>' + esc(w.kw) + '</code>（' + w.orders + ' 单，词根 ' + esc(w.root) + '）';
           }).join('<br>') + '</div>';
       }
+
+      LAST_SUG = d;
+      var _sx = document.getElementById('sugExport');
+      if (_sx) _sx.style.display = 'block';
 
       msg.innerHTML = '<div class="ok-box" style="margin-top:8px"><b>✅ 生成 ' + st.total + ' 个否词建议</b>' +
         '（①' + st.n1 + ' + ③' + st.n3 + ' + ④' + st.n4 + ' + ⑥' + st.n6 + '）<br>' +
