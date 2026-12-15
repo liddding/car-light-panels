@@ -134,8 +134,6 @@ qx60 motor mount"></textarea>
         </div>
         <div class="row" style="margin-top:0">
           <input type="text" id="acCat" placeholder="品类名，如 发动机支架" style="flex:2;min-width:200px">
-          <button class="btn-o btn-s" onclick="setCat('发动机支架')">发动机支架</button>
-          <button class="btn-o btn-s" onclick="setCat('车灯总成')">车灯总成</button>
         </div>
         <div class="row">
           <label style="font-size:13px;color:#475569">时间</label>
@@ -786,8 +784,6 @@ function checkServer() {
     })
     .catch(function () { /* 纯静态模式，隐藏自动拉取 */ });
 }
-
-function setCat(c) { document.getElementById('acCat').value = c; }
 
 /* 从「③ 组合预览」直接触发否词生成 */
 function jumpSuggest() {
