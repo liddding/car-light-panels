@@ -862,7 +862,7 @@ function dlSugCsv() {
     return;
   }
   var d = LAST_SUG;
-  var cls = [['①','主核心词'],['③','历史零单词'],['④','通用单词根'],['⑥','品类外词根']];
+  var cls = [['①','主核心词'],['③','历史零单词'],['④','通用单词根'],['⑤','低于品类CVR词根'],['⑥','品类外词根']];
   var rows = [['类别','词/词根','匹配','点击','订单','CVR%','花费$','销售额$','ACOS%','覆盖词数','依据','否词决定']];
   cls.forEach(function (c) {
     (d.cats[c[0]] || []).forEach(function (x) {
@@ -965,6 +965,7 @@ function autoSuggest() {
         ['①', '① 主核心词（主动生成）'],
         ['③', '③ 历史零单词（点击>10 且 0 单）'],
         ['④', '④ 通用单词根（点击>30 且 CVR<3%）'],
+        ['⑤', '⑤ 低于品类CVR的词根'],
         ['⑥', '⑥ 品类外词根（零单）']
       ];
       order.forEach(function (o) {
@@ -988,6 +989,7 @@ function autoSuggest() {
           ['①', '主核心词', '#dbeafe'],
           ['③', '历史零单词', '#fef3c7'],
           ['④', '通用单词根', '#ede9fe'],
+          ['⑤', '低于品类CVR词根', '#fce7f3'],
           ['⑥', '品类外词根', '#fee2e2']
         ];
         var h = '<div style="margin-top:12px;font-size:13px;font-weight:700;color:#0f172a">' +
@@ -1051,7 +1053,7 @@ function autoSuggest() {
       if (_sx) _sx.style.display = 'block';
 
       msg.innerHTML = '<div class="ok-box" style="margin-top:8px"><b>✅ 生成 ' + st.total + ' 个否词建议</b>' +
-        '（①' + st.n1 + ' + ③' + st.n3 + ' + ④' + st.n4 + ' + ⑥' + st.n6 + '）<br>' +
+        '（①' + st.n1 + ' + ③' + st.n3 + ' + ④' + st.n4 + ' + ⑤' + (st.n5 || 0) + ' + ⑥' + st.n6 + '）<br>' +
         '分析范围：花费 TOP' + meta.camps_analyzed + ' 活动（占 ' + meta.spend_cover_pct + '% 花费）· ' +
         st.terms + ' 个搜索词 · ' + st.clicks + ' 点击 · ' + st.orders + ' 单 · 品类 CVR ' + st.cvr + '%' +
         (j.cached ? ' · <span class="muted">缓存</span>' : '') +
