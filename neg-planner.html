@@ -1002,8 +1002,9 @@ function dlSugCsv(withMyNegs) {
   if (myAdd.length) {
     myAdd.forEach(function (ln) {
       var p = ln.split('|');
-      rows.push(['我的否词库', p[0].trim(), (p[1] || 'exact').trim(), '', '', '', '', '', '', '', '来自「🏷️ 我的否词库」', '']);
+      rows.push(['我的否词库', p[0].trim(), (p[1] || 'exact').trim(), '', '', '', '', '', '', '', '来自「🏷️ 我的否词库」', 'YES']);
     });
+    nYes += myAdd.length;
     csv = rows.map(function (r) {
       return r.map(function (v) {
         v = String(v === null || v === undefined ? '' : v);
