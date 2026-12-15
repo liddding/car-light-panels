@@ -63,7 +63,7 @@ label.ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:po
 <body>
 <header>
   <h1>🎯 否定关键词规划器 · 通用版</h1>
-  <p>三步：粘贴否词 → 粘贴活动表 → 导出清单。不依赖任何软件，勾选完直接拷命令跑。</p>
+  <p>选品类 → 自动生成否词建议 → 勾活动 → 勾 YES/NO → 导出（CSV + 活动ID）。不依赖任何软件，整个流程都在这一页。</p>
 </header>
 
 <div class="wrap">
@@ -86,9 +86,9 @@ label.ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:po
         <div class="row" style="margin-top:0">
           <label style="font-size:13px;color:#475569">分析活动数</label>
           <select id="sugTop" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:inherit">
-            <option value="15">花费 TOP15（快，约 30 秒）</option>
-            <option value="30" selected>花费 TOP30（推荐，约 1 分钟）</option>
-            <option value="50">花费 TOP50（约 2 分钟）</option>
+            <option value="15">花费 TOP15（不勾活动时生效，约 30 秒）</option>
+            <option value="30" selected>花费 TOP30（不勾活动时生效·推荐，约 1 分钟）</option>
+            <option value="50">花费 TOP50（不勾活动时生效，约 2 分钟）</option>
           </select>
           <button class="btn-p" id="sugBtn" onclick="autoSuggest()" style="background:#7c3aed">生成否词建议</button>
           <span id="sugMsg" style="font-size:13px"></span>
@@ -282,18 +282,44 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
   <div class="card">
     <div class="card-h"><h2>📖 使用说明</h2></div>
     <div class="card-b" style="font-size:13px;line-height:2">
-      <p><b>第 1 步｜粘贴否词。</b>一行一个。想控制匹配方式就加 <code>| exact</code>（完全匹配）或 <code>| phrase</code>（词组匹配）。不加默认 exact。</p>
-      <p><b>第 2 步｜粘贴活动表。</b>领星 ERP → 广告 → 活动 → 右上角「导出」，选 CSV，打开后全选复制，粘进来。必须含「活动名称」「活动 ID」两列；有「花费」「订单」更好，能算覆盖比例。</p>
-      <p><b>第 3 步｜勾选活动。</b>点「解析活动表」后表格出现，勾你要投的活动。建议点「只选有花费的」，然后按花费排序取前 30 个 —— 30 个活动通常覆盖 50%+ 花费。</p>
-      <p><b>第 4 步｜复制命令。</b>点「复制命令」，粘到能跑 Python 的机器执行（先加 <code>--dry-run</code> 预览，确认后去掉再真写）。</p>
+
+      <p><b>① 生成否词建议（自动）。</b>顶部选<b>品类</b>+<b>时间范围</b>（默认近一年）→ 点「🤖 生成否词建议」。会自动拉花费 TOP N 活动的搜索词，拆词根分五类输出明细表：<br>
+      <span style="color:#1d4ed8">① 主核心词</span>（Exact，防跑偏）·
+      <span style="color:#b45309">③ 历史零单词</span>（点击&gt;10 且 0 单，Exact）·
+      <span style="color:#6d28d9">④ 通用单词根</span>（点击&gt;阈值 且 CVR&lt;阈值，Phrase）·
+      <span style="color:#be185d">⑤ 低于品类CVR词根</span>（CVR &lt; 品类整体 CVR，Phrase）·
+      <span style="color:#b91c1c">⑥ 品类外词根</span>（Phrase）<br>
+      每条都带<span style="font-weight:600">点击 / 订单 / CVR / 花费 / 销售额 / ACOS / 覆盖词数</span>。</p>
+
+      <p><b>② 勾选活动（你的范围）。</b>在「② 我的广告活动」里勾要否的活动。⚠️ <b>勾了就只分析/只否这些</b>，会覆盖上面的 TOP 下拉；一个都不勾才用 TOP N。<br>
+      建议点「只选有花费的」，再按花费排序取前 30-100 个。</p>
+
+      <p><b>③ 🏷️ 我的否词库（可选）。</b>自己积累的否词直接粘进去，分成
+      <b>精准否定（exact）</b> 和 <b>词组否定（phrase）</b> 两块，一行一个。<br>
+      点「➕ 合并到否词框」进入组合；导出时也会自动追加到 CSV（类别列显示「我的否词库」）。</p>
+
+      <p><b>④ 选 YES / NO。</b>明细表最后一列「<b>否词决定</b>」每行点一下选 <code>YES</code> 或 <code>NO</code>，留空 = 不否。<br>
+      ← <b>是否否由你定，工具只给数据</b>；只有 YES 的才会写进领星。</p>
+
+      <p><b>⑤ 导出 → 发给我。</b>「④ 导出」区有三个按钮：</p>
+      <div style="margin:0 0 8px 18px;line-height:1.9">
+        <b>⬇️ 下载活动</b> —— 已勾选的活动 ID（<code>campaigns.txt</code>）<br>
+        <b>⬇️ 下载否词</b> —— 有建议表时给<b>带「否词决定」列的 CSV</b>（含点击/订单/CVR/花费/ACOS + 我的否词库）；没有建议表则给否词文本<br>
+        <b>⬇️ 下载命令</b> —— 命令文本（含 <code>--dry-run</code>）
+      </div>
+      <p>把 <b>CSV + 活动 ID</b> 发给我（Hermes），我读 YES 的 → 生成 <code>neg_confirm.txt</code> → 先跑 <code>--dry-run</code> 给你看条数 → 你说「写」我才写领星。</p>
+
       <div class="warn-box">
-        <b>⚠️ 三个必须注意</b><br>
+        <b>⚠️ 五个必须注意</b><br>
         1. <b>没有活动 ID 就没法写领星</b>——ID 是唯一标识，活动名可能重名。<br>
         2. <b>先 dry-run 再真写</b>——命令里已带 <code>--dry-run</code>，看完预览删掉它才是真创建。<br>
-        3. <b>本网页不回传勾选状态</b>——必须点「复制命令」或「下载 TXT」，否则你勾的东西留不下来。
+        3. <b>勾选的活动优先于 TOP 下拉</b>——勾了 5 个就只分析 5 个，勾了 100 个就分析 100 个。<br>
+        4. <b>品类没配置会红字拦截</b>——找不到 <code>categories/&lt;品类&gt;.json</code> 时不给结果，避免把核心词误否。先加品类配置再跑。<br>
+        5. <b>否词决定只有点「下载否词」才带得走</b>——不导出发我，你的 YES/NO 就只在当前页面里。
       </div>
     </div>
   </div>
+v>
 
 </div>
 
