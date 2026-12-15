@@ -228,11 +228,12 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
       <h2>④ 导出</h2>
       <div class="row" style="margin:0">
         <button class="btn-g" onclick="copyCmd()">复制命令</button>
-        <button class="btn-p" onclick="downloadTxt()">下载否词 TXT</button>
-        <button class="btn-p" onclick="downloadCampaigns()" style="background:#7c3aed">下载活动 ID</button>
-        <button class="btn-p" onclick="dlSugCsv()" style="background:#16a34a"
-                title="带点击/订单/CVR/花费/ACOS + 否词决定列">⬇️ 下载否词建议表</button>
-        <button class="btn-p" onclick="downloadCsv()" title="活动 × 否词的完整矩阵（笛卡尔积）">下载矩阵 CSV</button>
+        <button class="btn-p" onclick="downloadCampaigns()" style="background:#7c3aed"
+                title="下载已勾选的活动 ID（campaigns.txt）">⬇️ 下载活动</button>
+        <button class="btn-p" onclick="dlNeg()" style="background:#16a34a"
+                title="有建议表时下载建议表(带点击/订单/CVR/ACOS + 否词决定列)；没有则下载当前否词文本">⬇️ 下载否词</button>
+        <button class="btn-p" onclick="dlCmd()" style="background:#0369a1"
+                title="下载命令文本（含 --dry-run）">⬇️ 下载命令</button>
       </div>
     </div>
     <div class="card-b">
@@ -839,6 +840,22 @@ function applyDec(sel) {
   DEC_MAP[cls + '|' + kw] = sel.value;
 }
 
+function dlNeg() {
+  // 有建议表 → 下载建议表 CSV（带否词决定列）
+  // 没有 → 下载当前否词文本
+  if (LAST_SUG) { dlSugCsv(); return; }
+  downloadTxt();
+}
+
+function dlCmd() {
+  var el = document.getElementById('cmdTxt');
+  if (!el || !el.textContent || !el.textContent.trim()) {
+    alert('还没有命令。\n\n先点「③ 组合预览」→「重新计算」生成命令。');
+    return;
+  }
+  dl(el.textContent, 'neg_cmd.txt');
+}
+
 function dlSugCsv() {
   if (!LAST_SUG) {
     alert('还没有生成建议表。\n\n请先在第 ③ 区点「🤖 生成否词建议」，\n生成完再点这个按钮下载（会带点击/订单/CVR/花费/ACOS + 否词决定列）。');
@@ -852,7 +869,7 @@ function dlSugCsv() {
       rows.push([c[1], x.kw, x.match, x.clicks || 0, x.orders || 0,
                  x.cvr !== undefined ? x.cvr : '', x.spend || 0, x.sales || 0,
                  x.acos !== undefined ? x.acos : '', x.terms || '', x.reason || '',
-                 DEC_MAP[c[0] + '|' + x.kw] || '']);
+                 DEC_MAP[c[1] + '|' + x.kw] || '']);
     });
   });
   var csv = rows.map(function (r) {
@@ -861,7 +878,14 @@ function dlSugCsv() {
       return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
     }).join(',');
   }).join('\r\n');
+  var nYes = 0, nNo = 0, nBlank = 0;
+  Object.keys(DEC_MAP).forEach(function (k) {
+    if (DEC_MAP[k] === 'YES') nYes++;
+    else if (DEC_MAP[k] === 'NO') nNo++;
+    else nBlank++;
+  });
   dl('\ufeff' + csv, '否词建议表_' + (d.meta ? d.meta.category : '品类') + '.csv');
+  toast('✅ 已导出（YES ' + nYes + ' / NO ' + nNo + ' / 未选 ' + (rows.length - 1 - nYes - nNo) + '）');
 }
 
 function autoSuggest() {
@@ -1022,6 +1046,7 @@ function autoSuggest() {
       }
 
       LAST_SUG = d;
+      DEC_MAP = {};
       var _sx = document.getElementById('sugExport');
       if (_sx) _sx.style.display = 'block';
 
