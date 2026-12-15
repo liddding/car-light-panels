@@ -196,6 +196,42 @@ SP-发动机支架-B0GVMMVYX4-手动KW-李鼎	88420673563829	8.90	0
     </div>
   </div>
 
+  <!-- ========== 板块：我的否词库 ========== -->
+  <div class="card" id="myNegCard">
+    <div class="card-h">
+      <h2>🏷️ 我的否词库</h2>
+      <span class="muted" style="font-size:12px">自己积累的否词，导出时自动带上</span>
+    </div>
+    <div class="card-b">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:5px">
+            🎯 精准否定（exact）
+            <span id="myExactCnt" style="color:#64748b;font-weight:400">0 条</span>
+          </div>
+          <textarea id="myExact" oninput="myNegCnt()"
+            placeholder="一行一个,只否完全一样的词&#10;headlight assembly&#10;headlights"
+            style="height:150px;font-family:Consolas,monospace;font-size:12px"></textarea>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:5px">
+            🔁 词组否定（phrase）
+            <span id="myPhraseCnt" style="color:#64748b;font-weight:400">0 条</span>
+          </div>
+          <textarea id="myPhrase" oninput="myNegCnt()"
+            placeholder="一行一个,包含这个词组的都不投&#10;stand&#10;support"
+            style="height:150px;font-family:Consolas,monospace;font-size:12px"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn-g" onclick="applyMyNegs()">➕ 合并到否词框</button>
+        <button class="btn-p" onclick="dlMyNegs()" style="background:#16a34a">⬇️ 下载我的否词库</button>
+        <button class="btn-o" onclick="mergeMyNegsToCsv()" style="background:#7c3aed;color:#fff">⬇️ 下载(含建议表词库)</button>
+        <span id="myNegMsg" style="font-size:12px;color:#64748b"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- ========== 板块 3：组合预览 ========== -->
   <div class="card">
     <div class="card-h">
@@ -856,7 +892,62 @@ function dlCmd() {
   dl(el.textContent, 'neg_cmd.txt');
 }
 
-function dlSugCsv() {
+
+/* ============ 我的否词库 ============ */
+function myNegsLines() {
+  var ex = (document.getElementById('myExact').value || '')
+    .split(/[\r\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  var ph = (document.getElementById('myPhrase').value || '')
+    .split(/[\r\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  return { exact: ex, phrase: ph };
+}
+
+function myNegCnt() {
+  var m = myNegsLines();
+  var a = document.getElementById('myExactCnt'), b = document.getElementById('myPhraseCnt');
+  if (a) a.textContent = m.exact.length + ' 条';
+  if (b) b.textContent = m.phrase.length + ' 条';
+}
+
+function myNegAll() {
+  var m = myNegsLines();
+  return m.exact.map(function (w) { return w + ' | exact'; })
+    .concat(m.phrase.map(function (w) { return w + ' | phrase'; }));
+}
+
+function applyMyNegs() {
+  var add = myNegAll();
+  if (!add.length) { alert('词库是空的'); return; }
+  var el = document.getElementById('negIn');
+  var cur = (el.value || '').trim();
+  el.value = (cur ? cur + '\n' : '') + add.join('\n');
+  parseNegs();
+  calc();
+  var msg = document.getElementById('myNegMsg');
+  if (msg) msg.textContent = '✅ 已合并 ' + add.length + ' 条到否词框';
+  toast('✅ 已合并 ' + add.length + ' 条');
+}
+
+function dlMyNegs() {
+  var add = myNegAll();
+  if (!add.length) { alert('词库是空的'); return; }
+  dl(add.join('\n') + '\n', '我的否词库.txt');
+  toast('✅ 已下载 ' + add.length + ' 条');
+}
+
+function mergeMyNegsToCsv() {
+  if (!LAST_SUG) { alert('先点「生成否词建议」，再用这个按钮'); return; }
+  dlSugCsv(true);
+}
+
+function clearMyNegs() {
+  if (!confirm('清空我的否词库？')) return;
+  document.getElementById('myExact').value = '';
+  document.getElementById('myPhrase').value = '';
+  myNegCnt();
+}
+
+function dlSugCsv(withMyNegs) {
   if (!LAST_SUG) {
     alert('还没有生成建议表。\n\n请先在第 ③ 区点「🤖 生成否词建议」，\n生成完再点这个按钮下载（会带点击/订单/CVR/花费/ACOS + 否词决定列）。');
     return;
@@ -884,6 +975,21 @@ function dlSugCsv() {
     else if (DEC_MAP[k] === 'NO') nNo++;
     else nBlank++;
   });
+  // 合并「我的否词库」—— 始终带上（如果非空）
+  var myAdd = myNegAll ? myNegAll() : [];
+  if (myAdd.length) {
+    myAdd.forEach(function (ln) {
+      var p = ln.split('|');
+      rows.push(['我的否词库', p[0].trim(), (p[1] || 'exact').trim(), '', '', '', '', '', '', '', '来自「🏷️ 我的否词库」', '']);
+    });
+    csv = rows.map(function (r) {
+      return r.map(function (v) {
+        v = String(v === null || v === undefined ? '' : v);
+        return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }).join(',');
+    }).join('\r\n');
+  }
+
   dl('\ufeff' + csv, '否词建议表_' + (d.meta ? d.meta.category : '品类') + '.csv');
   toast('✅ 已导出（YES ' + nYes + ' / NO ' + nNo + ' / 未选 ' + (rows.length - 1 - nYes - nNo) + '）');
 }
