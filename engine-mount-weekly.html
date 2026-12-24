@@ -49,7 +49,7 @@ tr.grp td{background:#f4f8fc;font-weight:800;color:#0F4C75;text-align:left}
 <body>
 <nav class="nav"><span class="nt">&#128204; 快捷导航</span>
 <a href="#wr">周报分析</a><a href="#trend">周趋势</a><a href="#cmp">环比明细</a><a href="#dim">三维度环比</a>
-<a href="#inv">库存健康</a><a href="#adx">广告组类型</a><a href="#pos">广告位转化</a><a href="#ado">活动出单</a><a href="#vc">VC1 店铺</a><a href="#ana">分析总结</a>
+<a href="#inv">库存健康</a><a href="#adx">广告组类型</a><a href="#adiag">广告诊断</a><a href="#pos">广告位转化</a><a href="#ado">活动出单</a><a href="#vc">VC1 店铺</a><a href="#ana">分析总结</a>
 </nav>
 
 <div class="hd">
@@ -165,6 +165,88 @@ tr.grp td{background:#f4f8fc;font-weight:800;color:#0F4C75;text-align:left}
 <b>自动·其他 活动数腰斩</b>：116→61 个、$99.15→$47.50、订单 10→4、ACOS 18.15%→25.55%。<br>
 手动·KW：7→2 单、ACOS 8.27%→22.18%；自动·MIXS：3→2 单、ACOS 10.43%→57.82%。<br>
 <b>全组 ACOS 从 11.55% 升到 27.50%</b>（订单 37→15、花费 $255.31→$193.59）—— 不是某一组的问题，是<b>整体转化下滑</b>。</div>
+
+
+<!-- ADD:addiag -->
+<div class="cd" id="adiag" style="border-left:5px solid #dc2626">
+<h3>&#128269; 广告诊断 · W51 为什么变差（领星活动级 + 搜索词 + 全量活动状态）</h3>
+<p class="sub" style="margin:0 0 10px">数据源：领星 ERP（W50 12-06~12-12 vs W51 12-13~12-19，1188 个活动全量 + TOP7 活动搜索词）｜金额 $ 原币（¥ 按 7.1）</p>
+
+<div class="kpis">
+<div class="kpi"><div class="kpi-l">有花费活动</div><div class="kpi-v" style="color:#dc2626">118</div><div class="kpi-d" style="color:#dc2626">-55</div><div class="kpi-s">W50 173</div></div>
+<div class="kpi"><div class="kpi-l">展示</div><div class="kpi-v" style="color:#dc2626">27,959</div><div class="kpi-d" style="color:#dc2626">-34.4%</div><div class="kpi-s">W50 42,636</div></div>
+<div class="kpi"><div class="kpi-l">广告 CVR</div><div class="kpi-v" style="color:#dc2626">4.81%</div><div class="kpi-d" style="color:#dc2626">-3.58pp</div><div class="kpi-s">W50 8.39%</div></div>
+<div class="kpi"><div class="kpi-l">广告单</div><div class="kpi-v" style="color:#dc2626">15</div><div class="kpi-d" style="color:#dc2626">-22</div><div class="kpi-s">W50 37</div></div>
+<div class="kpi"><div class="kpi-l">ACOS</div><div class="kpi-v" style="color:#dc2626">27.50%</div><div class="kpi-d" style="color:#dc2626">+15.94pp</div><div class="kpi-s">W50 11.55%</div></div>
+<div class="kpi"><div class="kpi-l">CPC</div><div class="kpi-v" style="color:#dc2626">$0.62</div><div class="kpi-d" style="color:#dc2626">+6.9%</div><div class="kpi-s">W50 $0.58</div></div>
+</div>
+
+<h3>① 订单 -22 单的分解（谁造成的）</h3>
+<table class="tb"><thead><tr><th>组成</th><th>活动数</th><th>W50 花费 / 单</th><th>W51 花费 / 单</th><th>单量影响</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>停投</b>（W50 有花费→W51 零）</td><td><b>111</b></td><td>$87.55 / 4 单</td><td>$0 / 0</td>
+<td style="color:#dc2626;font-weight:700">-4</td><td>100 个是 smartcreat 批量活动（创建 2026-11-03）；W51 状态 <b>62 个 paused / 49 个 enabled 但零花费</b>；W50 ACOS 37%（本身低效）</td></tr>
+<tr><td><b>持续在投</b>（两周都有花费）</td><td>62</td><td>$167.76 / 33 单</td><td>$151.39 / 14 单</td>
+<td style="color:#dc2626;font-weight:700">-19</td><td><b>CVR 12.50%→6.14%、ACOS 8.5%→23.3%</b>（点击只少 14%，订单少 58%）→ <b>主因是转化崩塌</b></td></tr>
+<tr><td><b>新开始投</b></td><td>56</td><td>—</td><td>$42.20 / 1 单</td>
+<td style="color:#16a34a;font-weight:700">+1</td><td>47 个 smartcreat + 9 个 AUTO；$42.20 只出 1 单（ACOS 77%）</td></tr>
+<tr><td><b>合计</b></td><td>173 → 118</td><td>$255.31 / 37 单</td><td>$193.59 / 15 单</td>
+<td style="color:#dc2626;font-weight:700">-22</td><td>ACOS 11.55% → <b>27.50%</b></td></tr>
+</tbody></table>
+<div class="insight">&#128269; <b>结论</b>：<b>不是预算/竞价调坏</b> —— 三大活动（老品-宽泛 预算 $20、新品2-广泛 $15、新品-主词-广泛 $35）的 <b>日预算 / 竞价 / 动态竞价类型 / 位置溢价（25-10-10、20-5-10）两周完全一致</b>。<br>
+问题在<b>「盘子被切走一半 + 剩下在投的转化腰斩 + 广匹配撞到不匹配车型词」</b>：展示 -34.4%（活动 173→118）、CVR 8.39%→4.81%、订单 -59.5%。</div>
+
+<h3>② 掉得最狠的活动（两周年都在投，按花费排）</h3>
+<table class="tb"><thead><tr><th>活动</th><th>花费</th><th>订单</th><th>销售</th><th>ACOS</th></tr></thead><tbody>
+<tr><td style="text-align:left">SP-KW-BR-发动机支架-李鼎-老品-宽泛-10.13</td><td>$46.72→$40.14</td><td>9→<b>2</b></td><td>$595→$84</td><td style="color:#dc2626;font-weight:700">7.8%→47.5%</td></tr><tr><td style="text-align:left">SP-KW-BR-发动机支架-李鼎-新品-主词-广泛-10.13</td><td>$26.47→$13.68</td><td>4→<b>2</b></td><td>$206→$154</td><td style="color:#16a34a;font-weight:700">12.8%→8.9%</td></tr><tr><td style="text-align:left">SP-KW-BR-发动机支架-李鼎-新品2-广泛</td><td>$22.55→$34.83</td><td>3→<b>1</b></td><td>$222→$28</td><td style="color:#dc2626;font-weight:700">10.2%→122.3%</td></tr><tr><td style="text-align:left">SP-KW-BR-发动机支架-李鼎-新品-10.10全</td><td>$8.37→$3.44</td><td>1→<b>1</b></td><td>$79→$18</td><td style="color:#dc2626;font-weight:700">10.6%→18.6%</td></tr><tr><td style="text-align:left">SP-KW-MIXS-发动机支架-新品-李鼎-主词-8</td><td>$4.01→$4.89</td><td>2→<b>0</b></td><td>$79→$0</td><td style="color:#dc2626;font-weight:700">5.0%→999.0%</td></tr><tr><td style="text-align:left">SP-AUTO-MIXS-发动机支架-新品-李鼎-降低-B0HBBFLMPX</td><td>$3.57→$0.62</td><td>1→<b>0</b></td><td>$140→$0</td><td style="color:#dc2626;font-weight:700">2.6%→999.0%</td></tr>
+</tbody></table>
+<p class="hint">两个广匹配活动合计丢 9 单：<b>老品-宽泛 9→2 单（ACOS 7.8%→47.5%）</b>、<b>新品2-广泛 3→1 单（花费 +54%、ACOS 10.2%→122.3%）</b>。</p>
+
+<h3>③ 词漂移证据：W50 出单词几乎全是「1 击 1 单」，W51 一个都没再出现</h3>
+<div class="g2">
+<div class="cd"><h3>W50 出单搜索词（20 个，其中 19 个是「1 击 1 单」）</h3>
+<table class="tb"><thead><tr><th>搜索词</th><th>点击</th><th>单</th><th>花费</th><th>W51</th></tr></thead><tbody>
+<tr><td style="text-align:left">2000 crv engine mounts</td><td>1</td><td>1</td><td>$0.69</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">2008 honda accord motor mounts</td><td>1</td><td>1</td><td>$0.61</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">2010 honda odyssey engine mount</td><td>1</td><td>1</td><td>$0.63</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">2020 chrysler 300 motor mounts 3.6 touring</td><td>1</td><td>1</td><td>$0.61</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">front passenger right engine torque strut mo</td><td>1</td><td>1</td><td>$0.75</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">honda fit 2007 engine mount manual</td><td>1</td><td>1</td><td>$0.69</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">jeep compass latitude 2018 motor mount</td><td>1</td><td>1</td><td>$0.61</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">jeep engine motor mount kit 6 speed fwd</td><td>1</td><td>1</td><td>$0.75</td><td style="color:#64748b">未出现</td></tr><tr><td style="text-align:left">philtop engine mounts and torque strut mount</td><td>1</td><td>1</td><td>$0.72</td><td style="color:#64748b">未出现</td></tr>
+</tbody></table>
+<p class="hint">共 20 个出单词，W51 仍出现的只有 <b>1 个</b>；广匹配每周几乎全换词（老品-宽泛 67 词→55 词，其中 54 个是新词）。</p></div>
+<div class="cd"><h3>W51 零单烧钱词 TOP8（共 $100.37）</h3>
+<table class="tb"><thead><tr><th>搜索词</th><th>花费</th><th>点击</th><th>单</th></tr></thead><tbody>
+<tr><td style="text-align:left">2021 trailhawk 2.4 l 586aa 9 speed transmission mo</td><td style="color:#dc2626;font-weight:700">$5.11</td><td>7</td><td>0</td></tr><tr><td style="text-align:left">2021 trailhawk motor mounts p68253034ac</td><td style="color:#dc2626;font-weight:700">$2.19</td><td>3</td><td>0</td></tr><tr><td style="text-align:left">jeep compass 2020 motor mount</td><td style="color:#dc2626;font-weight:700">$2.10</td><td>3</td><td>0</td></tr><tr><td style="text-align:left">top right motor mount</td><td style="color:#dc2626;font-weight:700">$2.10</td><td>3</td><td>0</td></tr><tr><td style="text-align:left">2010 toyota raw4engine mount. 4x2. 2.5 engine</td><td style="color:#dc2626;font-weight:700">$1.50</td><td>2</td><td>0</td></tr><tr><td style="text-align:left">2018 nissan altima 2.5 motor mounts</td><td style="color:#dc2626;font-weight:700">$1.46</td><td>2</td><td>0</td></tr><tr><td style="text-align:left">2021 trailhawk 2.4 l 9 speed transmission motor mo</td><td style="color:#dc2626;font-weight:700">$1.46</td><td>2</td><td>0</td></tr><tr><td style="text-align:left">2000 honda civic motor mounts premium</td><td style="color:#dc2626;font-weight:700">$1.46</td><td>2</td><td>0</td></tr>
+</tbody></table>
+<p class="hint">零单词按品牌：toyota $12.5、honda $12.1、jeep $10.0、mazda $6.4、kia $5.3、chevy $5.1 —— <b>trailhawk / compass / altima / civic / rav4 / charger 均非适配车型</b>。</p></div>
+</div>
+
+<h3>④ 日维度（官方 74 号逐日）：12-14~12-17 连续 4 天爆表</h3>
+<table class="tb"><thead><tr><th>日期</th><th>广告花费</th><th>广告单</th><th>广告额</th><th>ACOS</th></tr></thead><tbody><tr><td>12-13</td><td>¥241</td><td>3</td><td>¥1380</td><td style="color:#16a34a">17.5%</td></tr><tr><td>12-14</td><td>¥161</td><td>2</td><td>¥555</td><td style=" color:#dc2626;font-weight:700">29.0%</td></tr><tr><td>12-15</td><td>¥178</td><td>1</td><td>¥131</td><td style=" color:#dc2626;font-weight:700">135.3%</td></tr><tr><td>12-16</td><td>¥223</td><td>2</td><td>¥321</td><td style=" color:#dc2626;font-weight:700">69.5%</td></tr><tr><td>12-17</td><td>¥149</td><td>1</td><td>¥375</td><td style=" color:#dc2626;font-weight:700">39.6%</td></tr><tr><td>12-18</td><td>¥173</td><td>3</td><td>¥1421</td><td style="color:#16a34a">12.2%</td></tr><tr><td>12-19</td><td>¥189</td><td>4</td><td>¥1245</td><td style="color:#16a34a">15.2%</td></tr></tbody></table>
+<p class="hint">W50 同期 ACOS 6.1%~20.7%（无一天 &gt;21%）；W51 的 12-15 单日 ACOS 135%、12-16 69%、12-17 40% —— 失血集中在中周 4 天，建议按这 4 天回溯活动/词。</p>
+
+<h3>⑤ 已排除 / 未证实</h3>
+<table class="tb"><thead><tr><th>假设</th><th>结论</th><th>依据</th></tr></thead><tbody>
+<tr><td>预算被砍</td><td style="color:#16a34a;font-weight:700">已排除</td><td style="text-align:left">三大活动日预算 $20 / $15 / $35 与 W50 完全一致；总花费降是 111 个活动停投所致</td></tr>
+<tr><td>竞价 / 竞价策略改了</td><td style="color:#16a34a;font-weight:700">已排除</td><td style="text-align:left">bid 未单独设，bidding_type 两周相同（动态竞价-只降低 / 固定竞价）</td></tr>
+<tr><td>位置溢价改了</td><td style="color:#16a34a;font-weight:700">已排除</td><td style="text-align:left">溢价 顶部25/商品10/其余10、20/5/10 两周一致</td></tr>
+<tr><td>断货导致</td><td style="color:#f59e0b;font-weight:700">部分成立</td><td style="text-align:left">10 个 ASIN W51 流量归零（W50 合计 9 件）；新品 B0HBB97HM6 / B0HBBDG7TV / B0HBB7R99T 自 12-11 起流量为 0 → 需查断货</td></tr>
+<tr><td>抽样噪声</td><td style="color:#16a34a;font-weight:700">已排除</td><td style="text-align:left">点击 264→228（-14%）但订单 33→14（-58%），在同批活动的 12.5% 基准下属显著下跌</td></tr>
+<tr><td>大盘/竞品</td><td style="color:#64748b;font-weight:700">未证实</td><td style="text-align:left">广告 API 无大盘数据；同店自然单只跌 7~17%，广告单 -60%，不像纯大盘</td></tr>
+</tbody></table>
+
+<h3>⑥ 广告诊断建议动作</h3>
+<table class="tb risk-tb"><thead><tr><th style="width:52px">优先级</th><th style="width:190px">动作</th><th>具体做法</th></tr></thead><tbody>
+<tr><td style="text-align:center"><b style="color:#dc2626">P0</b></td><td><b>查老品-宽泛 / 新品2-广泛 落地 ASIN</b></td>
+<td style="text-align:left">转化 13%→3.4%、9.4%→2.1%，先查价格/评分/库存/竞品 —— 不要直接砍预算（W50 ACOS 只有 7.8% / 10.2%）</td></tr>
+<tr><td style="text-align:center"><b style="color:#dc2626">P0</b></td><td><b>确认 62 个 paused 的 smartcreat 是谁暂停的</b></td>
+<td style="text-align:left">11-03 批量的 100 个活动：62 个 paused、49 个 enabled 零花费；它们 W50 ACOS 37% <b>本身不赚钱，不建议全恢复</b>，但要知道谁在动</td></tr>
+<tr><td style="text-align:center"><b style="color:#dc2626">P0</b></td><td><b>回溯 12-14~12-17</b></td>
+<td style="text-align:left">4 天 ACOS 29%/135%/69%/40%，按活动+词回溯这两周差异（面板有逐日表）</td></tr>
+<tr><td style="text-align:center"><b style="color:#f59e0b">P1</b></td><td><b>不匹配车型词清单</b></td>
+<td style="text-align:left">trailhawk / compass / altima / civic / rav4 / charger（零单花费 $100.37）→ 按你的标准出「否词决定 YES/NO」表，<b>否不否由你定</b></td></tr>
+<tr><td style="text-align:center"><b style="color:#f59e0b">P1</b></td><td><b>新品2-广泛 单独查词</b></td>
+<td style="text-align:left">花费 +54% 却 1 单（ACOS 122%）→ 看是词漂移还是 ASIN 出问题</td></tr>
+<tr><td style="text-align:center"><b style="color:#0F4C75">P2</b></td><td><b>长尾出单词转精准/词组</b></td>
+<td style="text-align:left">W50 那 12 个「1 击 1 单」长尾词转精准承接，别只靠广匹配撞词</td></tr>
+</tbody></table>
+</div>
+<!-- /ADD:addiag -->
+
 </section>
 
 <section id="pos">
