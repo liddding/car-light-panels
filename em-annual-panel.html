@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发动机支架 · 2024-2026 年度分析 &amp; 2027 增长预测</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',-apple-system,sans-serif;background:#eef3f8;color:#16233a;padding:0 16px 16px;max-width:1620px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:999;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:2px solid #0F4C75;display:flex;gap:6px;padding:10px 16px;margin:0 -16px 14px;flex-wrap:wrap;align-items:center;box-shadow:0 3px 14px rgba(15,76,117,.13)}
+.nav .nt{font-size:12.5px;font-weight:700;color:#0F4C75;margin-right:6px}
+.nav a{padding:6px 13px;border-radius:16px;background:#eef3f8;color:#0F4C75;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+.nav a:hover{background:#0F4C75;color:#fff}
+section[id]{scroll-margin-top:74px}
+.hd{background:linear-gradient(135deg,#0F4C75,#1B7A9E);color:#fff;border-radius:14px;padding:22px 28px;margin-bottom:13px;box-shadow:0 6px 20px rgba(15,76,117,.22)}
+.hd h1{font-size:25px}
+.hd .mt{font-size:12.5px;opacity:.95;margin-top:9px;line-height:1.9}
+.note-box{background:#eff6ff;border-left:4px solid #3b82f6;color:#1e40af;font-size:12.5px;line-height:1.85;padding:12px 15px;border-radius:8px;margin-bottom:13px}
+.note-box b{color:#1e3a8a}
+.kr{display:flex;flex-wrap:nowrap;gap:8px;margin-bottom:13px;overflow-x:auto}
+.kp{background:#fff;border-radius:10px;padding:11px 13px;box-shadow:0 2px 6px rgba(0,0,0,.07);flex:1 1 0;min-width:124px;border-top:3px solid #0F4C75}
+.kl{font-size:11px;color:#64748b;font-weight:700;white-space:nowrap}
+.kv{font-size:18.5px;font-weight:800;color:#16233a;margin:4px 0;line-height:1.15;white-space:nowrap}
+.kv.good{color:#16a34a}.kv.bad{color:#dc2626}.kv.warn{color:#E67E22}
+.kd{font-size:12px;font-weight:800;color:#0F4C75}
+.ks{font-size:10px;color:#94a3b8;margin-top:4px;line-height:1.45}
+.cd{background:#fff;border-radius:12px;padding:16px 19px;box-shadow:0 2px 6px rgba(0,0,0,.07);margin-bottom:13px}
+.ct{font-size:15.5px;font-weight:800;color:#0F4C75;margin-bottom:4px}
+.cs{font-size:11.5px;color:#8494a5;margin-bottom:11px;line-height:1.7}
+.ch{width:100%;height:360px}
+.ch4{width:100%;height:430px}
+.ch2{width:100%;height:310px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:1100px){.row2{grid-template-columns:1fr}}
+.twr{margin:0 auto;max-width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:0 auto}
+th{background:#0F4C75;color:#fff;font-weight:600;padding:8px 7px;text-align:center;font-size:11.5px;white-space:nowrap}
+td{padding:6px 7px;text-align:center;border-bottom:1px solid #eef2f6;white-space:nowrap}
+tbody tr:nth-child(even){background:#f8fbfd}
+tbody tr:hover{background:#e8f4fc}
+.neg{color:#dc2626;font-weight:700}.pos{color:#16a34a;font-weight:700}
+.tag{display:inline-block;padding:2px 8px;border-radius:9px;font-size:10.5px;font-weight:700;background:#e3f2fd;color:#1565c0}
+.tag.r{background:#fdecea;color:#C0392B}.tag.g{background:#e8f8ec;color:#16a34a}.tag.o{background:#fff3e0;color:#E67E22}
+.insight{background:#f8fbfd;border-left:3px solid #1B9AAA;border-radius:6px;padding:12px 15px;margin:11px 0 3px;font-size:12.5px;line-height:1.9}
+.insight.warm{background:#fffaf5;border-left-color:#E67E22}
+.insight.good{background:#f5fbf7;border-left-color:#16a34a}
+.insight .h{font-weight:800;color:#0F4C75;margin-bottom:4px}
+.insight b{color:#0F4C75}
+.insight ol,.insight ul{margin:0;padding-left:19px}
+.insight li{margin:3px 0}
+.ft{text-align:center;color:#8494a5;font-size:11px;padding:16px 0;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="nav"><span class="nt">发动机支架 · 年度分析</span>
+<a href="#s1">年度对比</a><a href="#s2">月度趋势</a><a href="#s3">店铺/品牌/新品</a>
+<a href="#s4">成本结构</a><a href="#s5">市场与份额</a><a href="#s6">2027 预测</a>
+<a href="#s7">归因与结论</a><a href="#s8">ASIN</a></div>
+
+<div class="hd"><h1>发动机支架 · 2024 → 2026 年度分析 &amp; 2027 增长预测</h1>
+<div class="mt">数据源：BI (bi-company) ｜ operation_classification=发动机支架 ｜ <b>全店铺合计</b>（2026 年 US22 76.6% / VC1 22.7%）｜ 月度 2024-01 ~ 2026-12<br>
+大盘：market-forecast-sales node 15725951（Engine Mounts，仅月度）｜ 口径：<b>出库销量</b>（BI sales_qty_m，与周报"前台销量"不同）<br>
+2026-12 数据截至 12-22（BI T+1），2026 全年数字 = 1-11 月实际 + 12 月按日均×31 外推</div></div>
+
+<div class="note-box"><b>⚠ 口径提示</b>：①本面板为<b>全店铺口径</b>（含 VC1 1P），与周报"US22 单店"数字不可直接对比；
+②销量为出库口径；③大盘为美元、我们为人民币，份额按 1 USD = 7.1 RMB 粗算，看方向别看小数点；
+④2027 预测的月度拆分沿用 2026 各月占比（含爬坡节奏，非典型季节性），增幅档位由你拍。</div>
+
+<section id="s1"><div class="kr">
+  <div class="kp"><div class="kl">2026 出库销量</div><div class="kv">4,516 件</div><div class="kd">同比 +124.4%</div><div class="ks">2025 2,012 件</div></div>
+  <div class="kp"><div class="kl">2026 销售额</div><div class="kv good">¥1,857,732</div><div class="kd">同比 +124.7%</div><div class="ks">2024 ¥966,126 → 2025 ¥826,885</div></div>
+  <div class="kp"><div class="kl">毛利润</div><div class="kv good">¥284,735</div><div class="kd">同比 +138.1%</div><div class="ks">2025 ¥119,590</div></div>
+  <div class="kp"><div class="kl">毛利率</div><div class="kv good">15.3%</div><div class="kd">+0.9pp</div><div class="ks">2024 1.7% → 2025 14.5%</div></div>
+  <div class="kp"><div class="kl">客单价</div><div class="kv">¥411.4</div><div class="kd">+0.1%</div><div class="ks">2024 ¥485.7</div></div>
+  <div class="kp"><div class="kl">广告费</div><div class="kv">¥54,675</div><div class="kd">占额 3.1%</div><div class="ks">2025 占额 7.6%</div></div>
+  <div class="kp"><div class="kl">ACOS</div><div class="kv warn">14.6%</div><div class="kd">+4.1pp</div><div class="ks">2025 10.5%</div></div>
+  <div class="kp"><div class="kl">转化率</div><div class="kv good">7.20%</div><div class="kd">+3.85pp</div><div class="ks">流量 59,948（2025 60,132）</div></div>
+  <div class="kp"><div class="kl">有销 ASIN</div><div class="kv">385 个</div><div class="kd">新品 260 个</div><div class="ks">新品贡献额 80.9%</div></div>
+</div>
+
+<div class="cd"><div class="ct">📋 三年关键指标对照</div>
+<div class="cs">2026 为全年估算（12 月按 1-22 日日均外推）；25 vs 24 与 26 vs 25 两列直接读增速。</div>
+<div class="twr"><table><thead><tr><th>指标</th><th>2024</th><th>2025</th><th>2026（估算）</th><th>25 vs 24</th><th>26 vs 25</th></tr></thead><tbody><tr><td style="text-align:left;font-weight:700">出库销量（件）</td><td>1,989</td><td>2,012</td><td style="font-weight:800">4,516</td><td>+1.2%</td><td>+124.4%</td></tr><tr><td style="text-align:left;font-weight:700">销售额（¥）</td><td>966,126</td><td>826,885</td><td style="font-weight:800">1,857,732</td><td>-14.4%</td><td>+124.7%</td></tr><tr><td style="text-align:left;font-weight:700">客单价（¥）</td><td>485.7</td><td>411.0</td><td style="font-weight:800">411.4</td><td>-15.4%</td><td>+0.1%</td></tr><tr><td style="text-align:left;font-weight:700">毛利润（¥）</td><td>16,410</td><td>119,590</td><td style="font-weight:800">284,735</td><td>+628.8%</td><td>+138.1%</td></tr><tr><td style="text-align:left;font-weight:700">毛利率</td><td>1.7%</td><td>14.5%</td><td style="font-weight:800">15.3%</td><td>+12.8pp</td><td>+0.9pp</td></tr><tr><td style="text-align:left;font-weight:700">广告费（¥）</td><td>52,861</td><td>62,798</td><td style="font-weight:800">54,675</td><td>+18.8%</td><td>-12.9%</td></tr><tr><td style="text-align:left;font-weight:700">广告占销售额</td><td>5.5%</td><td>7.6%</td><td style="font-weight:800">3.1%</td><td>+2.1pp</td><td>-4.5pp</td></tr><tr><td style="text-align:left;font-weight:700">ACOS</td><td>10.5%</td><td>10.5%</td><td style="font-weight:800">14.6%</td><td>+0.0pp</td><td>+4.1pp</td></tr><tr><td style="text-align:left;font-weight:700">流量</td><td>49,154</td><td>60,132</td><td style="font-weight:800">59,948</td><td>+22.3%</td><td>-0.3%</td></tr><tr><td style="text-align:left;font-weight:700">转化率 CVR</td><td>4.05%</td><td>3.35%</td><td style="font-weight:800">7.20%</td><td>-0.70pp</td><td>+3.85pp</td></tr><tr><td style="text-align:left;font-weight:700">有销 ASIN</td><td>185</td><td>314</td><td style="font-weight:800">385</td><td>+129</td><td>+71</td></tr></tbody></table></div>
+</div>
+
+<div class="cd"><div class="ct">📊 年度规模与毛利率</div>
+<div class="cs">柱=销售额（¥），金线=毛利率，绿线=有销 ASIN 数。</div>
+<div class="ch" id="chYear"></div>
+</div>
+</section>
+
+<section id="s2"><div class="cd">
+  <div class="ct">📈 月度趋势（2024-01 ~ 2026-12，36 个月）</div>
+  <div class="cs">柱=销售额（¥），金线=毛利率，浅蓝线=有销 ASIN 数。2026 年 6 月起连续 6 个月环比增长，10-11 月见顶。</div>
+  <div class="ch4" id="chMonth"></div>
+</div></section>
+
+<section id="s3"><div class="row2">
+  <div class="cd"><div class="ct">🏬 店铺结构（销售额，按年）</div>
+    <div class="cs">2025 年 VC1 占 78.8%（1P 渠道），2026 年回到 US22 76.6%。</div>
+    <div class="ch2" id="chShop"></div></div>
+  <div class="cd"><div class="ct">🏷️ 品牌结构（销售额，按年）</div>
+    <div class="cs">PHILTOP 主导，Torchbeam / KAX / ZonCar 跟随。</div>
+    <div class="ch2" id="chBrand"></div></div>
+</div>
+<div class="cd"><div class="ct">🆕 2026 增长来源：新品 vs 老品</div>
+<div class="cs">新品 = 2026 年首次产生销量的 ASIN（此前两年无销量）。</div>
+<div class="row2">
+  <div class="ch2" id="chNew"></div>
+  <div>
+    <div class="twr"><table><thead><tr><th>2026 有销 ASIN</th><th>数量</th><th>销售额</th><th>占比</th></tr></thead><tbody>
+      <tr><td>2026 新上（首销）</td><td>260</td><td>¥1,435,724</td><td><b>80.9%</b></td></tr>
+      <tr><td>2026 前已在售</td><td>125</td><td>¥338,058</td><td>19.1%</td></tr>
+      <tr style="font-weight:800;background:#f4f8fc"><td>合计</td><td>385</td><td>¥1,773,782</td><td>100%</td></tr>
+    </tbody></table></div>
+    <div class="insight" style="margin-top:12px"><div class="h">🔍 读法</div>
+    2026 年 <b>80.9%</b> 的销售额来自 260 个当年新上 ASIN ——
+    增长本质是"新品铺量"，不是老链接自然增长。这条决定了 2027 预测的脆弱点在<b>上新节奏</b>。</div>
+  </div>
+</div>
+</div></section>
+
+<section id="s4"><div class="row2">
+  <div class="cd"><div class="ct">💰 成本结构演进（占销售额 %）</div>
+    <div class="cs">材料 45.8%→38.2%、仓储 7.3%→2.2%、广告 5.5%→3.1% 是毛利率从 1.7% 提到 15.3% 的三个来源。</div>
+    <div class="ch2" id="chCost"></div></div>
+  <div class="cd"><div class="ct">📋 成本占比明细</div>
+    <div class="twr"><table><thead><tr><th>占销售额</th><th>2024</th><th>2025</th><th>2026</th><th>26 vs 24</th></tr></thead><tbody><tr><td style="text-align:left;font-weight:700">材料</td><td>45.77%</td><td>42.10%</td><td>38.19%</td><td class="neg">-7.58pp</td></tr><tr><td style="text-align:left;font-weight:700">佣金</td><td>12.64%</td><td>18.37%</td><td>12.98%</td><td class="pos">+0.34pp</td></tr><tr><td style="text-align:left;font-weight:700">税费</td><td>5.05%</td><td>5.52%</td><td>4.57%</td><td class="neg">-0.48pp</td></tr><tr><td style="text-align:left;font-weight:700">头程</td><td>2.43%</td><td>3.65%</td><td>3.62%</td><td class="pos">+1.19pp</td></tr><tr><td style="text-align:left;font-weight:700">促销</td><td>3.08%</td><td>3.07%</td><td>3.39%</td><td class="pos">+0.31pp</td></tr><tr><td style="text-align:left;font-weight:700">广告</td><td>5.47%</td><td>7.59%</td><td>3.08%</td><td class="neg">-2.39pp</td></tr><tr><td style="text-align:left;font-weight:700">仓储</td><td>7.31%</td><td>2.54%</td><td>2.22%</td><td class="neg">-5.09pp</td></tr><tr><td style="text-align:left;font-weight:700">毛利</td><td>1.70%</td><td>14.46%</td><td>15.63%</td><td class="pos">+13.93pp</td></tr></tbody></table></div></div>
+</div></section>
+
+<section id="s5"><div class="cd">
+  <div class="ct">🌎 大盘 vs 我们（2025-01 ~ 2026-11）</div>
+  <div class="cs">Engine Mounts 节点（15725951）月度大盘与我们全店铺销售额（均折算美元，¥÷7.1）；右轴为我们的量份额。大盘无 2024 数据。</div>
+  <div class="ch4" id="chMarket"></div>
+  <div class="row2" style="margin-top:12px">
+    <div class="twr"><table><thead><tr><th>1-11 月</th><th>大盘销量</th><th>大盘销售额</th><th>我们销量</th><th>我们份额(量)</th></tr></thead><tbody>
+      <tr><td>2025</td><td>763,517</td><td>$ 4,829万</td><td>1,946</td><td>0.25%</td></tr>
+      <tr><td>2026</td><td>739,771</td><td>$ 4,707万</td><td>3,824</td><td><b>0.52%</b></td></tr>
+      <tr style="font-weight:800;background:#f4f8fc"><td>同比</td><td class="neg">-3.1%</td><td class="neg">-2.5%</td>
+      <td class="pos">+96.5%</td><td>+0.26pp</td></tr>
+    </tbody></table></div>
+    <div class="insight warm"><div class="h">🔍 结论</div>
+    行业<b>负增长</b>（额 -2.5%），我们 +96.6% —— 增长 100% 来自挤份额和上新品，
+    份额从 0.25% 翻到 0.52%（量），仍不足 1%，<b>天花板远未到</b>，
+    但每 0.1pp 份额都要靠新品去换。</div>
+  </div>
+</div></section>
+
+<section id="s6"><div class="cd">
+  <div class="ct">🔮 2027 增长预测（三档 + 月度拆分）</div>
+  <div class="cs">基数 = 2026 全年估算 ¥1,857,732 / 4,516 件；月度拆分沿用 2026 各月销售额占比；毛利率沿用 2026 估算 15.3%。</div>
+  <div class="twr"><table><thead><tr><th>情景</th><th>增幅</th><th>销量（件）</th><th>销售额</th><th>毛利润（按毛利率 15.3%）</th><th>月均销售额</th></tr></thead><tbody><tr><td style="font-weight:800">保守</td><td>+15%</td><td>5,193</td><td>¥2,136,392</td><td>¥327,446</td><td>¥178,033</td></tr><tr><td style="font-weight:800">中性</td><td>+25%</td><td>5,645</td><td>¥2,322,165</td><td>¥355,919</td><td>¥193,514</td></tr><tr><td style="font-weight:800">积极</td><td>+35%</td><td>6,096</td><td>¥2,507,938</td><td>¥384,393</td><td>¥208,995</td></tr><tr style="background:#fff8e6;font-weight:800"><td>参考上限</td><td>Q4 月均平推</td><td>8,643</td><td>¥3,528,752</td><td>—</td><td>¥294,063</td></tr></tbody></table></div>
+  <div class="ch4" id="chFc" style="margin-top:14px"></div>
+  <div class="insight warm"><div class="h">⚠ 假设与边界（必须一起看）</div>
+  <ol>
+    <li><b>基数</b>：2026 = 1-11 月实际 + 12 月 1-22 日日均 × 31 = ¥1,857,732；若 12 月下半月掉量，基数会低 2-4%。</li>
+    <li><b>增幅由你拍</b>：三档 +15% / +25% / +35%（±10pp）。历史参照：2025 -14.4%、2026 +124.7%。</li>
+    <li><b>上限参考</b>：Q4 月均 ¥294,063 平推 12 个月 = ¥3,528,752（+90%）——
+      这要求 2027 全年都保持 2026 年 10-12 月的上新与投放水平，属乐观上界。</li>
+    <li><b>月度形状</b>：沿用 2026 占比意味着 Q1 低（1 月仅 2.7%）、Q4 高，
+      这是 2026 的爬坡形状而非稳定季节性 —— 2027 若开年就有新品起量，Q1 会高于此拆分。</li>
+    <li><b>毛利率</b>：按 15.3%（2026 水平）测算毛利额；若继续放量，12 月已降到 8.9%，毛利额会低于表中数。</li>
+    <li><b>最大变量</b>：新品管线（2026 的 80.9% 销售额来自当年新上 ASIN）+ 大盘（行业 -2.5% 无顺风）。</li>
+  </ol></div>
+</div></section>
+
+<section id="s7"><div class="cd">
+  <div class="ct">🧭 归因与结论</div>
+  <div class="insight"><div class="h">📊 数据现状（看什么）</div><ul><li>2026 全年估算 <b>4,516 件 / ¥1,857,732</b>，同比 <b>+124.7%</b>；毛利 <b>¥284,735</b>（毛利率 15.3%）。三年演变：2024 ¥966,126（毛利率 1.7%）→ 2025 ¥826,885（14.5%）→ 2026 ¥1,857,732（15.3%）—— <b>规模翻倍且毛利率站住 15%</b>。</li><li>2025 是"量平价跌"（件 +1.2%、额 -14.4%），2026 是"量价齐升"（件 +124.4%、客单价 +0.1% 持平）。</li><li>月度节奏：2026 上半年月均 ¥79,832 → 7-11 月月均 <b>¥217,916</b>（2.7×）；10 月 ¥296,280、11 月 ¥296,747 为年内高点，12 月 1-22 日已 ¥205,211。</li><li>店铺结构大搬家：US22 占比 48.1%（2024）→ 13.8%（2025）→ <b>76.6%（2026）</b>；VC1 21.9%→78.8%→22.7%。2025 靠 VC1 撑量，2026 回到 3P 主店 US22。</li><li><b>新品是主引擎</b>：2026 有销 385 个 ASIN 中 260 个是 2026 首销，贡献 <b>80.9% 销售额 / 81.8% 销量</b>（¥1,435,724）。</li><li>大盘（Engine Mounts 节点）2026 年 1-11 月额 <b>-2.5%</b>、量 -3.1% —— 行业没涨；我们 +96.6%，份额（额，按 7.1 汇率粗算）0.23% → <b>0.47%</b>，销量份额 0.25% → 0.52%。</li></ul></div>
+  <div class="insight warm"><div class="h">🔍 归因（为什么）</div><ul><li><b>毛利改善来自材料与仓储</b>：材料占比 45.8%→42.1%→<b>38.2%</b>（采购成本/结构优化），仓储 7.3%→<b>2.2%</b>（周转加快，2024 明显压货），广告 5.5%→<b>3.1%</b>；2025 佣金占比异常 18.4%（VC1 渠道占比 79% 所致）2026 回落到 13.0%。</li><li><b>增长不是大盘给的</b>：大盘 2026 额 -2.5%，我们 +96.6% → 全部来自份额抢夺 + 新品铺量；这意味着 <b>2027 增速取决于"再上多少新品"</b>，不是行业顺风。</li><li><b>放量伴随着毛利率下滑</b>：2026 年 4 月毛利率 23.5% → 8 月 22.0% → 9 月 14.8% → 11 月 12.7% → 12 月（1-22 日）<b>8.9%</b>；规模越大促销/降价越多。</li><li><b>广告效率在变差</b>：ACOS 10.5%（2025）→ <b>14.6%</b>（2026），虽然广告占销售额降到 3.1%（2025 为 7.6%），但流量 60k 与 2025 持平、CVR 从 3.35% 提到 7.20% —— 流量效率提升靠转化而非广告。</li><li><b>尾部在亏</b>：2026 有 20 个 ASIN 毛利润为负（前 20 合计 ¥-6,125），集中在首销月新链接（广告+低价起量期）。</li></ul></div>
+  <div class="insight good"><div class="h">✅ 结论与动作（做什么）</div><ol><li><b>2027 目标（供你定档）</b>：基数 2026 估算 ¥1,857,732。保守 +15% → ¥2,136,392；中性 +25% → <b>¥2,322,165</b>；积极 +35% → ¥2,507,938。若 Q4 月均（¥294,063）能平推全年，上限约 ¥3,528,752（+90%）。</li><li><b>先看新品管线</b>：80.9% 销售额来自 260 个 2026 新 ASIN，一旦上新节奏放缓增速会断崖 —— 2027 目标成立的前提是"全年 250-300 个新 ASIN 上架 + 60-80 个进入月销 30 件"（按 2026 的达标率反推）。</li><li><b>守住毛利率 12%+</b>：放量到 12 月毛利率已压到 8.9%，建议给 2027 设"毛利率下限 12%"红线，低于红线的链接只做清库不做加投；材料占比 38.2% 仍是最大杠杆。</li><li><b>广告预算按 ACOS 上限管</b>：ACOS 已从 10.5% 升到 14.6%，广告占额仅 3.1%，空间在"提转化"而非加预算；新品期 ACOS 允许高一档但设退出线（毛利率跌破 12% 即降投）。</li><li><b>尾部清理</b>：20 个负毛利 + 首销 3 个月未起量的新链接，每月清一次，把仓储/广告让给验证过的款（仓储已降到 2.2%，别因为清库不力又反弹）。</li></ol></div>
+</div></section>
+
+<section id="s8"><div class="cd">
+  <div class="ct">🏅 2026 销售额 TOP15 ASIN</div>
+  <div class="cs">"新品" = 2026 年首销；表格为全年（1-12 月 22 日）累计。</div>
+  <div class="twr"><table><thead><tr><th>ASIN</th><th>店铺</th><th>新品</th><th>首销月</th><th>销量</th><th>销售额</th><th>毛利润</th><th>毛利率</th><th>ACOS</th><th>广告费</th></tr></thead><tbody><tr><td style="text-align:left">B0GS5P27YF</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-05</td><td>97</td><td class="">¥55,814</td><td class="">¥8,231</td><td>14.7%</td><td>16.3%</td><td class="">¥614</td></tr><tr><td style="text-align:left">B0GQZPRFM9</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-05</td><td>84</td><td class="">¥37,373</td><td class="">¥4,686</td><td>12.5%</td><td>19.9%</td><td class="">¥734</td></tr><tr><td style="text-align:left">B0GLGT7WHG</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-05</td><td>84</td><td class="">¥36,227</td><td class="">¥2,567</td><td>7.1%</td><td>12.8%</td><td class="">¥708</td></tr><tr><td style="text-align:left">B0GQZBDHZ3</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-04</td><td>93</td><td class="">¥34,365</td><td class="">¥3,271</td><td>9.5%</td><td>20.2%</td><td class="">¥763</td></tr><tr><td style="text-align:left">B0CG99S8QK</td><td>US22</td><td><span class="tag">老</span></td><td>2024-06</td><td>59</td><td class="">¥33,276</td><td class="">¥6,148</td><td>18.5%</td><td>8.8%</td><td class="">¥606</td></tr><tr><td style="text-align:left">B0DTYVTP3K</td><td>VC1</td><td><span class="tag">老</span></td><td>2025-03</td><td>70</td><td class="">¥31,392</td><td class="">¥5,933</td><td>18.9%</td><td>11.1%</td><td class="">¥341</td></tr><tr><td style="text-align:left">B0FVFN7GBC</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-01</td><td>40</td><td class="">¥26,441</td><td class="">¥8,044</td><td>30.4%</td><td>4.1%</td><td class="">¥278</td></tr><tr><td style="text-align:left">B0GLGZMBG7</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-05</td><td>48</td><td class="">¥24,805</td><td class="">¥3,561</td><td>14.4%</td><td>8.9%</td><td class="">¥369</td></tr><tr><td style="text-align:left">B0G4RJJXBP</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-02</td><td>49</td><td class="">¥24,596</td><td class="">¥2,782</td><td>11.3%</td><td>15.6%</td><td class="">¥342</td></tr><tr><td style="text-align:left">B0GR4G3ZVJ</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-04</td><td>50</td><td class="">¥23,999</td><td class="">¥2,392</td><td>10.0%</td><td>13.9%</td><td class="">¥486</td></tr><tr><td style="text-align:left">B0GK62K2BF</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-03</td><td>27</td><td class="">¥23,774</td><td class="">¥6,218</td><td>26.2%</td><td>17.3%</td><td class="">¥569</td></tr><tr><td style="text-align:left">B0GYDVRK7X</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-08</td><td>38</td><td class="">¥23,744</td><td class="">¥3,008</td><td>12.7%</td><td>7.5%</td><td class="">¥294</td></tr><tr><td style="text-align:left">B0GK5DSGVV</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-03</td><td>35</td><td class="">¥23,100</td><td class="">¥9,826</td><td>42.5%</td><td>13.2%</td><td class="">¥419</td></tr><tr><td style="text-align:left">B0GR3FSNW2</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-05</td><td>36</td><td class="">¥22,048</td><td class="">¥2,125</td><td>9.6%</td><td>4.5%</td><td class="">¥209</td></tr><tr><td style="text-align:left">B0FVFC6JLC</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-01</td><td>46</td><td class="">¥21,921</td><td class="">¥3,368</td><td>15.4%</td><td>14.8%</td><td class="">¥377</td></tr></tbody></table></div>
+</div>
+<div class="cd">
+  <div class="ct">🔻 2026 毛利润为负的 ASIN（前 15）</div>
+  <div class="cs">多为首销期的新链接（低价+广告起量）。</div>
+  <div class="twr"><table><thead><tr><th>ASIN</th><th>店铺</th><th>新品</th><th>首销月</th><th>销量</th><th>销售额</th><th>毛利润</th><th>毛利率</th><th>ACOS</th><th>广告费</th></tr></thead><tbody><tr><td style="text-align:left">B0G4RJLRDG</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-02</td><td>20</td><td class="">¥9,832</td><td class="neg">¥-354</td><td>-3.6%</td><td>22.5%</td><td class="">¥485</td></tr><tr><td style="text-align:left">B0GLGJT4TH</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-09</td><td>19</td><td class="">¥8,295</td><td class="neg">¥-516</td><td>-6.2%</td><td>16.3%</td><td class="">¥236</td></tr><tr><td style="text-align:left">B0H2YZJKXQ</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-08</td><td>28</td><td class="">¥5,743</td><td class="neg">¥-18</td><td>-0.3%</td><td>15.5%</td><td class="">¥334</td></tr><tr><td style="text-align:left">B0HB9ZK2ZK</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-10</td><td>12</td><td class="">¥5,287</td><td class="neg">¥-92</td><td>-1.7%</td><td>11.7%</td><td class="">¥281</td></tr><tr><td style="text-align:left">B0HBB919W9</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-10</td><td>10</td><td class="">¥4,648</td><td class="neg">¥-126</td><td>-2.7%</td><td>13.2%</td><td class="">¥204</td></tr><tr><td style="text-align:left">B0FVFNSLSR</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-01</td><td>11</td><td class="">¥4,628</td><td class="neg">¥-792</td><td>-17.1%</td><td>11.1%</td><td class="">¥240</td></tr><tr><td style="text-align:left">B0FVFGM63R</td><td>US22</td><td><span class="tag">老</span></td><td>2025-12</td><td>13</td><td class="">¥4,489</td><td class="neg">¥-1,124</td><td>-25.0%</td><td>19.1%</td><td class="">¥313</td></tr><tr><td style="text-align:left">B0GQZ8R2TS</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-08</td><td>12</td><td class="">¥4,483</td><td class="neg">¥-296</td><td>-6.6%</td><td>21.3%</td><td class="">¥191</td></tr><tr><td style="text-align:left">B0HBB1HWWT</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-10</td><td>9</td><td class="">¥4,317</td><td class="neg">¥-315</td><td>-7.3%</td><td>28.5%</td><td class="">¥152</td></tr><tr><td style="text-align:left">B0FVFDVBR3</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-02</td><td>16</td><td class="">¥4,181</td><td class="neg">¥-2</td><td>-0.0%</td><td>20.1%</td><td class="">¥60</td></tr><tr><td style="text-align:left">B0GK5XVMPH</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-03</td><td>9</td><td class="">¥4,060</td><td class="neg">¥-87</td><td>-2.1%</td><td>21.9%</td><td class="">¥310</td></tr><tr><td style="text-align:left">B0GK6WTTRJ</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-03</td><td>10</td><td class="">¥4,052</td><td class="neg">¥-211</td><td>-5.2%</td><td>6.7%</td><td class="">¥183</td></tr><tr><td style="text-align:left">B0GQZ8MZKY</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-09</td><td>9</td><td class="">¥3,864</td><td class="neg">¥-343</td><td>-8.9%</td><td>44.2%</td><td class="">¥393</td></tr><tr><td style="text-align:left">B0HBB9PSRF</td><td>US22</td><td><span class="tag g">新</span></td><td>2026-10</td><td>8</td><td class="">¥3,801</td><td class="neg">¥-57</td><td>-1.5%</td><td>8.2%</td><td class="">¥237</td></tr><tr><td style="text-align:left">B0FVFFQXYS</td><td>US22</td><td><span class="tag">老</span></td><td>2025-12</td><td>11</td><td class="">¥3,572</td><td class="neg">¥-425</td><td>-11.9%</td><td>38.0%</td><td class="">¥624</td></tr></tbody></table></div>
+</div></section>
+
+<div class="ft">数据源：BI bi-company（发动机支架 全店铺 月度×ASIN×店铺）＋ market-forecast node 15725951 ｜ 生成 2026-12-25 ｜ Hermes Agent<br>
+明细 Excel：发动机支架_2024-2026年度分析_20261225.xlsx</div>
+
+<script>
+const D={"year": {"2024": {"q": 1989.0, "a": 966125.844021, "aov": 485.7344615490196, "gp": 16409.788957999997, "gm": 1.6985146458460034, "ad": 52860.717961, "ad_pct": 5.471411233654051, "acos": 10.470391162243084, "v": 49154.0, "cvr": 4.046466208243479, "asin": 185, "shops": 11}, "2025": {"q": 2012.0, "a": 826885.3040000001, "aov": 410.97679125248516, "gp": 119590.07773299998, "gm": 14.462716552645366, "ad": 62797.703731, "ad_pct": 7.59448782403321, "acos": 10.477108588626471, "v": 60132.0, "cvr": 3.3459721945054213, "asin": 314, "shops": 10}, "2026": {"q": 4515.863636363636, "a": 1857731.955733273, "gp": 284735.37550240906, "gm": 15.327042990441536, "aov": 411.37910825606707, "ad": 54674.67744, "ad_pct": 3.0823787901956603, "acos": 14.572737981387816, "v": 59948.0, "cvr": 7.1979048508707555, "asin": 385}}, "monthly": [{"_m": "2024-01", "q": 20.0, "a": 10006.27, "gp": -1689.36, "ad": 568.14, "ads": 21114.82, "v": 512.0, "gm": -16.88, "acos": 2.69, "cvr": 3.91, "aov": 500.0, "asin": 9}, {"_m": "2024-02", "q": 78.0, "a": 39246.2, "gp": 3150.33, "ad": 2079.1, "ads": 29582.52, "v": 1227.0, "gm": 8.03, "acos": 7.03, "cvr": 6.36, "aov": 503.0, "asin": 19}, {"_m": "2024-03", "q": 157.0, "a": 79665.81, "gp": 7493.68, "ad": 5258.45, "ads": 42297.66, "v": 3603.0, "gm": 9.41, "acos": 12.43, "cvr": 4.36, "aov": 507.0, "asin": 39}, {"_m": "2024-04", "q": 137.0, "a": 77746.85, "gp": 13591.71, "ad": 3177.35, "ads": 44470.98, "v": 3403.0, "gm": 17.48, "acos": 7.14, "cvr": 4.03, "aov": 567.0, "asin": 42}, {"_m": "2024-05", "q": 102.0, "a": 60678.44, "gp": 13612.08, "ad": 2069.19, "ads": 38506.72, "v": 2951.0, "gm": 22.43, "acos": 5.37, "cvr": 3.46, "aov": 595.0, "asin": 34}, {"_m": "2024-06", "q": 121.0, "a": 69659.34, "gp": 7883.13, "ad": 3050.6, "ads": 43128.54, "v": 3542.0, "gm": 11.32, "acos": 7.07, "cvr": 3.42, "aov": 576.0, "asin": 52}, {"_m": "2024-07", "q": 220.0, "a": 103880.47, "gp": -755.11, "ad": 5202.59, "ads": 51403.37, "v": 5086.0, "gm": -0.73, "acos": 10.12, "cvr": 4.33, "aov": 472.0, "asin": 71}, {"_m": "2024-08", "q": 267.0, "a": 129058.36, "gp": 1517.57, "ad": 4754.37, "ads": 55131.24, "v": 5033.0, "gm": 1.18, "acos": 8.62, "cvr": 5.3, "aov": 483.0, "asin": 75}, {"_m": "2024-09", "q": 166.0, "a": 80533.56, "gp": -7673.81, "ad": 7431.37, "ads": 40149.53, "v": 6454.0, "gm": -9.53, "acos": 18.51, "cvr": 2.57, "aov": 485.0, "asin": 69}, {"_m": "2024-10", "q": 183.0, "a": 92274.5, "gp": 8759.1, "ad": 6398.82, "ads": 35234.52, "v": 6550.0, "gm": 9.49, "acos": 18.16, "cvr": 2.79, "aov": 504.0, "asin": 90}, {"_m": "2024-11", "q": 219.0, "a": 97117.19, "gp": -7749.46, "ad": 5890.3, "ads": 49232.11, "v": 5500.0, "gm": -7.98, "acos": 11.96, "cvr": 3.98, "aov": 443.0, "asin": 69}, {"_m": "2024-12", "q": 319.0, "a": 126258.86, "gp": -21730.08, "ad": 6980.45, "ads": 54607.04, "v": 5293.0, "gm": -17.21, "acos": 12.78, "cvr": 6.03, "aov": 396.0, "asin": 79}, {"_m": "2025-01", "q": 145.0, "a": 64069.6, "gp": -2473.09, "ad": 5272.48, "ads": 36894.67, "v": 3796.0, "gm": -3.86, "acos": 14.29, "cvr": 3.82, "aov": 442.0, "asin": 69}, {"_m": "2025-02", "q": 203.0, "a": 86358.44, "gp": 13675.25, "ad": 10213.33, "ads": 54574.7, "v": 5447.0, "gm": 15.84, "acos": 18.71, "cvr": 3.73, "aov": 425.0, "asin": 109}, {"_m": "2025-03", "q": 262.0, "a": 103530.61, "gp": 15404.15, "ad": 7908.15, "ads": 58061.26, "v": 6675.0, "gm": 14.88, "acos": 13.62, "cvr": 3.93, "aov": 395.0, "asin": 121}, {"_m": "2025-04", "q": 216.0, "a": 86339.46, "gp": 18179.14, "ad": 7168.42, "ads": 60487.01, "v": 5664.0, "gm": 21.06, "acos": 11.85, "cvr": 3.81, "aov": 400.0, "asin": 88}, {"_m": "2025-05", "q": 264.0, "a": 104201.02, "gp": 14606.67, "ad": 8167.16, "ads": 57977.38, "v": 6184.0, "gm": 14.02, "acos": 14.09, "cvr": 4.27, "aov": 395.0, "asin": 124}, {"_m": "2025-06", "q": 193.0, "a": 72884.92, "gp": 10418.27, "ad": 3967.78, "ads": 37322.3, "v": 9948.0, "gm": 14.29, "acos": 10.63, "cvr": 1.94, "aov": 378.0, "asin": 96}, {"_m": "2025-07", "q": 245.0, "a": 99269.46, "gp": 12859.99, "ad": 6186.83, "ads": 51192.63, "v": 7301.0, "gm": 12.95, "acos": 12.09, "cvr": 3.36, "aov": 405.0, "asin": 111}, {"_m": "2025-08", "q": 133.0, "a": 53728.7, "gp": 9428.76, "ad": 4007.91, "ads": 46053.17, "v": 3754.0, "gm": 17.55, "acos": 8.7, "cvr": 3.54, "aov": 404.0, "asin": 84}, {"_m": "2025-09", "q": 95.0, "a": 44361.5, "gp": 7802.48, "ad": 3176.82, "ads": 42973.76, "v": 3401.0, "gm": 17.59, "acos": 7.39, "cvr": 2.79, "aov": 467.0, "asin": 59}, {"_m": "2025-10", "q": 89.0, "a": 41669.99, "gp": 8432.14, "ad": 2194.18, "ads": 48926.77, "v": 2819.0, "gm": 20.24, "acos": 4.48, "cvr": 3.16, "aov": 468.0, "asin": 55}, {"_m": "2025-11", "q": 101.0, "a": 41437.84, "gp": 7965.57, "ad": 1732.21, "ads": 64408.32, "v": 2411.0, "gm": 19.22, "acos": 2.69, "cvr": 4.19, "aov": 410.0, "asin": 56}, {"_m": "2025-12", "q": 66.0, "a": 29033.76, "gp": 3290.75, "ad": 2802.44, "ads": 40508.16, "v": 2732.0, "gm": 11.33, "acos": 6.92, "cvr": 2.42, "aov": 440.0, "asin": 48}, {"_m": "2026-01", "q": 119.0, "a": 50852.51, "gp": 10232.63, "ad": 2690.62, "ads": 26020.51, "v": 2999.0, "gm": 20.12, "acos": 10.34, "cvr": 3.97, "aov": 427.0, "asin": 66}, {"_m": "2026-02", "q": 154.0, "a": 66501.08, "gp": 10730.71, "ad": 3288.0, "ads": 18229.56, "v": 3191.0, "gm": 16.14, "acos": 18.04, "cvr": 4.83, "aov": 432.0, "asin": 78}, {"_m": "2026-03", "q": 191.0, "a": 81752.39, "gp": 15571.99, "ad": 2956.78, "ads": 15021.81, "v": 3882.0, "gm": 19.05, "acos": 19.68, "cvr": 4.92, "aov": 428.0, "asin": 84}, {"_m": "2026-04", "q": 165.0, "a": 66186.51, "gp": 15586.89, "ad": 1839.95, "ads": 9688.14, "v": 3564.0, "gm": 23.55, "acos": 18.99, "cvr": 4.63, "aov": 401.0, "asin": 81}, {"_m": "2026-05", "q": 200.0, "a": 83911.25, "gp": 16486.06, "ad": 2935.35, "ads": 15281.58, "v": 3972.0, "gm": 19.65, "acos": 19.21, "cvr": 5.04, "aov": 420.0, "asin": 87}, {"_m": "2026-06", "q": 306.0, "a": 129787.18, "gp": 21074.53, "ad": 4435.03, "ads": 27475.8, "v": 4988.0, "gm": 16.24, "acos": 16.14, "cvr": 6.13, "aov": 424.0, "asin": 88}, {"_m": "2026-07", "q": 289.0, "a": 119816.27, "gp": 22243.17, "ad": 2361.98, "ads": 13245.24, "v": 4465.0, "gm": 18.56, "acos": 17.83, "cvr": 6.47, "aov": 415.0, "asin": 86}, {"_m": "2026-08", "q": 390.0, "a": 160244.38, "gp": 35207.41, "ad": 2356.24, "ads": 25342.63, "v": 5114.0, "gm": 21.97, "acos": 9.3, "cvr": 7.63, "aov": 411.0, "asin": 104}, {"_m": "2026-09", "q": 541.0, "a": 216492.35, "gp": 32086.69, "ad": 4423.54, "ads": 34480.88, "v": 6461.0, "gm": 14.82, "acos": 12.83, "cvr": 8.37, "aov": 400.0, "asin": 141}, {"_m": "2026-10", "q": 733.0, "a": 296280.23, "gp": 42214.44, "ad": 10551.36, "ads": 76546.93, "v": 8326.0, "gm": 14.25, "acos": 13.78, "cvr": 8.8, "aov": 404.0, "asin": 176}, {"_m": "2026-11", "q": 736.0, "a": 296746.55, "gp": 37633.71, "ad": 10537.23, "ads": 72958.37, "v": 8232.0, "gm": 12.68, "acos": 14.44, "cvr": 8.94, "aov": 403.0, "asin": 166}, {"_m": "2026-12", "q": 491.0, "a": 205211.22, "gp": 18215.4, "ad": 6298.58, "ads": 40893.21, "v": 4754.0, "gm": 8.88, "acos": 15.4, "cvr": 10.33, "aov": 418.0, "asin": 160}], "cost_y": {"2024": {"材料": 45.77, "头程": 2.43, "佣金": 12.64, "仓储": 7.31, "税费": 5.05, "促销": 3.08, "广告": 5.47, "毛利": 1.7}, "2025": {"材料": 42.1, "头程": 3.65, "佣金": 18.37, "仓储": 2.54, "税费": 5.52, "促销": 3.07, "广告": 7.59, "毛利": 14.46}, "2026": {"材料": 38.19, "头程": 3.62, "佣金": 12.98, "仓储": 2.22, "税费": 4.57, "促销": 3.39, "广告": 3.08, "毛利": 15.63}}, "market": {"q25": 763516.8786810618, "a25": 48287142.740899384, "q26": 739770.8007407832, "a26": 47071968.131475255, "monthly": [{"m": "202501", "q": 60767.871598863436, "a": 3825823.356469333}, {"m": "202502", "q": 68815.05183515314, "a": 4338486.279023369}, {"m": "202503", "q": 82724.59883560006, "a": 5270922.199560587}, {"m": "202504", "q": 81421.20144917516, "a": 5188310.663580881}, {"m": "202505", "q": 69168.38202997578, "a": 4425774.199416963}, {"m": "202506", "q": 59918.43097361179, "a": 3737435.16662545}, {"m": "202507", "q": 62993.72829045817, "a": 3918973.036375517}, {"m": "202508", "q": 69387.84018170845, "a": 4404373.342968054}, {"m": "202509", "q": 66166.13063218689, "a": 4158026.603013941}, {"m": "202510", "q": 68524.20996680694, "a": 4303991.370178872}, {"m": "202511", "q": 73629.43288752188, "a": 4715026.523686418}, {"m": "202512", "q": 57660.87946027792, "a": 3650398.444934478}, {"m": "202601", "q": 64518.06650320964, "a": 4128553.480916393}, {"m": "202602", "q": 68992.97110484177, "a": 4422089.422241286}, {"m": "202603", "q": 71246.53921224244, "a": 4533935.301686424}, {"m": "202604", "q": 70304.75762164699, "a": 4505244.379248758}, {"m": "202605", "q": 62431.26523303748, "a": 4019453.4325890234}, {"m": "202606", "q": 67300.60482967648, "a": 4327493.656833699}, {"m": "202607", "q": 57701.51586021506, "a": 3662426.2761998945}, {"m": "202608", "q": 66134.48309621602, "a": 4167908.944494259}, {"m": "202609", "q": 68135.80076333505, "a": 4302798.758051455}, {"m": "202610", "q": 71283.83103185928, "a": 4514307.529332093}, {"m": "202611", "q": 71720.96548450293, "a": 4487756.9498819625}], "q_yoy": -3.1100920756720885, "a_yoy": -2.516559358139181, "our_q25": 1946.0, "our_a25": 797851.548, "our_q26": 3824.0, "our_a26": 1568570.6940060002, "our_q_yoy": 96.50565262076054, "our_a_yoy": 96.59931699549705, "share_q25": 0.25487321293559617, "share_q26": 0.5169168607588683, "our_monthly": [{"m": "2026-01", "usd": 7162.325070422536, "q": 119.0}, {"m": "2026-02", "usd": 9366.348732394366, "q": 154.0}, {"m": "2026-03", "usd": 11514.420845070425, "q": 191.0}, {"m": "2026-04", "usd": 9322.043380281691, "q": 165.0}, {"m": "2026-05", "usd": 11818.4861971831, "q": 200.0}, {"m": "2026-06", "usd": 18279.884507042254, "q": 306.0}, {"m": "2026-07", "usd": 16875.531267605635, "q": 289.0}, {"m": "2026-08", "usd": 22569.63098633803, "q": 390.0}, {"m": "2026-09", "usd": 30491.88, "q": 541.0}, {"m": "2026-10", "usd": 41729.61000042254, "q": 733.0}, {"m": "2026-11", "usd": 41795.288873239435, "q": 736.0}, {"m": "2026-12", "usd": 28902.988450704226, "q": 491.0}], "share_a25": 0.23271921071777976, "share_a26": 0.46933548485361815}, "shop": {"cols": ["US22", "VC1", "US6", "US33", "US48", "US47", "其他"], "y": {"2024": [464325.0, 211616.0, 210242.0, 28779.0, 16223.0, 9703.0, 25238.0], "2025": [114294.0, 651415.0, 45202.0, 2039.0, 2834.0, 6289.0, 4812.0], "2026": [1359597.0, 402901.0, 2923.0, 0.0, 476.0, 0.0, 7884.0]}, "m": {"2024-01": [9292.0, 0.0, 0.0, 0.0, 0.0, 0.0, 714.0], "2024-02": [20848.0, 0.0, 18126.0, 0.0, 272.0, 0.0, 0.0], "2024-03": [48605.0, 18609.0, 11443.0, 0.0, 272.0, 0.0, 737.0], "2024-04": [34343.0, 24285.0, 9736.0, 0.0, 1754.0, 0.0, 7629.0], "2024-05": [22012.0, 16603.0, 15869.0, 0.0, 646.0, 646.0, 4902.0], "2024-06": [29435.0, 17270.0, 13884.0, 0.0, 4943.0, 2339.0, 1788.0], "2024-07": [45246.0, 13876.0, 31415.0, 1659.0, 4726.0, 3726.0, 3232.0], "2024-08": [56933.0, 20948.0, 36158.0, 10260.0, 578.0, 1231.0, 2951.0], "2024-09": [32628.0, 14106.0, 18875.0, 8771.0, 3032.0, 558.0, 2563.0], "2024-10": [35857.0, 37161.0, 14531.0, 4079.0, 0.0, 646.0, 0.0], "2024-11": [49255.0, 24975.0, 21609.0, 0.0, 0.0, 558.0, 721.0], "2024-12": [79869.0, 23784.0, 18596.0, 4010.0, 0.0, 0.0, 0.0], "2025-01": [25625.0, 29045.0, 6878.0, 2039.0, 0.0, 0.0, 483.0], "2025-02": [12778.0, 62835.0, 7624.0, 0.0, 0.0, 3121.0, 0.0], "2025-03": [13234.0, 79019.0, 6797.0, 0.0, 0.0, 3168.0, 1312.0], "2025-04": [16983.0, 65361.0, 3996.0, 0.0, 0.0, 0.0, 0.0], "2025-05": [12967.0, 85556.0, 5678.0, 0.0, 0.0, 0.0, 0.0], "2025-06": [6470.0, 64767.0, 1648.0, 0.0, 0.0, 0.0, 0.0], "2025-07": [11191.0, 79084.0, 7375.0, 0.0, 1618.0, 0.0, 0.0], "2025-08": [4872.0, 45049.0, 3808.0, 0.0, 0.0, 0.0, 0.0], "2025-09": [4404.0, 39957.0, 0.0, 0.0, 0.0, 0.0, 0.0], "2025-10": [1720.0, 38046.0, 1074.0, 0.0, 0.0, 0.0, 830.0], "2025-11": [2670.0, 36484.0, 323.0, 0.0, 433.0, 0.0, 1528.0], "2025-12": [1380.0, 26212.0, 0.0, 0.0, 783.0, 0.0, 660.0], "2026-01": [14454.0, 34971.0, 1428.0, 0.0, 0.0, 0.0, 0.0], "2026-02": [22542.0, 42939.0, 1020.0, 0.0, 0.0, 0.0, 0.0], "2026-03": [34783.0, 46494.0, 476.0, 0.0, 0.0, 0.0, 0.0], "2026-04": [27872.0, 36193.0, 0.0, 0.0, 0.0, 0.0, 2121.0], "2026-05": [46996.0, 33436.0, 0.0, 0.0, 0.0, 0.0, 3479.0], "2026-06": [95213.0, 33781.0, 0.0, 0.0, 0.0, 0.0, 793.0], "2026-07": [89778.0, 29358.0, 0.0, 0.0, 0.0, 0.0, 680.0], "2026-08": [129878.0, 30367.0, 0.0, 0.0, 0.0, 0.0, 0.0], "2026-09": [186178.0, 29906.0, 0.0, 0.0, 0.0, 0.0, 408.0], "2026-10": [260402.0, 35476.0, 0.0, 0.0, 0.0, 0.0, 402.0], "2026-11": [267841.0, 28906.0, 0.0, 0.0, 0.0, 0.0, 0.0], "2026-12": [183661.0, 21075.0, 0.0, 0.0, 476.0, 0.0, 0.0]}}, "brand": {"cols": ["PHILTOP", "KAX", "Torchbeam", "ZonCar", "AUTOSITY", "MARSFLUX", "KAC", "SIZZER", "Others"], "y": {"2024": [501451.0, 210548.0, 32290.0, 136107.0, 67787.0, 9703.0, 7527.0, 714.0, 0.0], "2025": [295574.0, 147633.0, 248595.0, 84846.0, 42820.0, 7418.0, 0.0, 0.0, 0.0], "2026": [1472533.0, 97190.0, 173255.0, 23753.0, 7051.0, 0.0, 0.0, 0.0, 0.0]}}, "new_share": {"n_all": 385, "n_new": 260, "q_new": 3529.0, "q_all": 4315.0, "a_new": 1435723.8470059999, "a_all": 1773781.912006, "gp_new": 202969.917618, "q_pct": 81.78447276940904, "a_pct": 80.94139630628635}, "forecast": {"base": {"q": 4515.863636363636, "a": 1857731.955733273, "gp": 284735.37550240906, "gm": 15.327042990441536}, "scen": [{"情景": "保守", "增幅%": 15, "销量": 5193, "销售额": 2136392, "毛利润": 327446}, {"情景": "中性", "增幅%": 25, "销量": 5645, "销售额": 2322165, "毛利润": 355919}, {"情景": "积极", "增幅%": 35, "销量": 6096, "销售额": 2507938, "毛利润": 384393}], "monthly": [{"情景": "保守", "增幅%": 15, "月份": 1, "销售额": 58480.0, "销量": 137.0, "毛利润": 8963.0}, {"情景": "保守", "增幅%": 15, "月份": 2, "销售额": 76476.0, "销量": 177.0, "毛利润": 11722.0}, {"情景": "保守", "增幅%": 15, "月份": 3, "销售额": 94015.0, "销量": 220.0, "毛利润": 14410.0}, {"情景": "保守", "增幅%": 15, "月份": 4, "销售额": 76114.0, "销量": 190.0, "毛利润": 11666.0}, {"情景": "保守", "增幅%": 15, "月份": 5, "销售额": 96498.0, "销量": 230.0, "毛利润": 14790.0}, {"情景": "保守", "增幅%": 15, "月份": 6, "销售额": 149255.0, "销量": 352.0, "毛利润": 22876.0}, {"情景": "保守", "增幅%": 15, "月份": 7, "销售额": 137789.0, "销量": 332.0, "毛利润": 21119.0}, {"情景": "保守", "增幅%": 15, "月份": 8, "销售额": 184281.0, "销量": 448.0, "毛利润": 28245.0}, {"情景": "保守", "增幅%": 15, "月份": 9, "销售额": 248966.0, "销量": 622.0, "毛利润": 38159.0}, {"情景": "保守", "增幅%": 15, "月份": 10, "销售额": 340722.0, "销量": 843.0, "毛利润": 52223.0}, {"情景": "保守", "增幅%": 15, "月份": 11, "销售额": 341259.0, "销量": 846.0, "毛利润": 52305.0}, {"情景": "保守", "增幅%": 15, "月份": 12, "销售额": 332535.0, "销量": 796.0, "毛利润": 50968.0}, {"情景": "中性", "增幅%": 25, "月份": 1, "销售额": 63566.0, "销量": 149.0, "毛利润": 9743.0}, {"情景": "中性", "增幅%": 25, "月份": 2, "销售额": 83126.0, "销量": 192.0, "毛利润": 12741.0}, {"情景": "中性", "增幅%": 25, "月份": 3, "销售额": 102190.0, "销量": 239.0, "毛利润": 15663.0}, {"情景": "中性", "增幅%": 25, "月份": 4, "销售额": 82733.0, "销量": 206.0, "毛利润": 12681.0}, {"情景": "中性", "增幅%": 25, "月份": 5, "销售额": 104889.0, "销量": 250.0, "毛利润": 16076.0}, {"情景": "中性", "增幅%": 25, "月份": 6, "销售额": 162234.0, "销量": 383.0, "毛利润": 24866.0}, {"情景": "中性", "增幅%": 25, "月份": 7, "销售额": 149770.0, "销量": 361.0, "毛利润": 22955.0}, {"情景": "中性", "增幅%": 25, "月份": 8, "销售额": 200305.0, "销量": 488.0, "毛利润": 30701.0}, {"情景": "中性", "增幅%": 25, "月份": 9, "销售额": 270615.0, "销量": 676.0, "毛利润": 41477.0}, {"情景": "中性", "增幅%": 25, "月份": 10, "销售额": 370350.0, "销量": 916.0, "毛利润": 56764.0}, {"情景": "中性", "增幅%": 25, "月份": 11, "销售额": 370933.0, "销量": 920.0, "毛利润": 56853.0}, {"情景": "中性", "增幅%": 25, "月份": 12, "销售额": 361452.0, "销量": 865.0, "毛利润": 55400.0}, {"情景": "积极", "增幅%": 35, "月份": 1, "销售额": 68651.0, "销量": 161.0, "毛利润": 10522.0}, {"情景": "积极", "增幅%": 35, "月份": 2, "销售额": 89776.0, "销量": 208.0, "毛利润": 13760.0}, {"情景": "积极", "增幅%": 35, "月份": 3, "销售额": 110366.0, "销量": 258.0, "毛利润": 16916.0}, {"情景": "积极", "增幅%": 35, "月份": 4, "销售额": 89352.0, "销量": 223.0, "毛利润": 13695.0}, {"情景": "积极", "增幅%": 35, "月份": 5, "销售额": 113280.0, "销量": 270.0, "毛利润": 17363.0}, {"情景": "积极", "增幅%": 35, "月份": 6, "销售额": 175213.0, "销量": 413.0, "毛利润": 26855.0}, {"情景": "积极", "增幅%": 35, "月份": 7, "销售额": 161752.0, "销量": 390.0, "毛利润": 24792.0}, {"情景": "积极", "增幅%": 35, "月份": 8, "销售额": 216330.0, "销量": 526.0, "毛利润": 33157.0}, {"情景": "积极", "增幅%": 35, "月份": 9, "销售额": 292265.0, "销量": 730.0, "毛利润": 44796.0}, {"情景": "积极", "增幅%": 35, "月份": 10, "销售额": 399978.0, "销量": 990.0, "毛利润": 61305.0}, {"情景": "积极", "增幅%": 35, "月份": 11, "销售额": 400608.0, "销量": 994.0, "毛利润": 61401.0}, {"情景": "积极", "增幅%": 35, "月份": 12, "销售额": 390368.0, "销量": 934.0, "毛利润": 59832.0}], "run_rate_a": 3528752.1749210907, "run_rate_q": 8643.454545454544, "month_share": [{"m": 1, "share_a": 2.74}, {"m": 2, "share_a": 3.58}, {"m": 3, "share_a": 4.4}, {"m": 4, "share_a": 3.56}, {"m": 5, "share_a": 4.52}, {"m": 6, "share_a": 6.99}, {"m": 7, "share_a": 6.45}, {"m": 8, "share_a": 8.63}, {"m": 9, "share_a": 11.65}, {"m": 10, "share_a": 15.95}, {"m": 11, "share_a": 15.97}, {"m": 12, "share_a": 15.57}]}, "narr": {"find": ["2026 全年估算 <b>4,516 件 / ¥1,857,732</b>，同比 <b>+124.7%</b>；毛利 <b>¥284,735</b>（毛利率 15.3%）。三年演变：2024 ¥966,126（毛利率 1.7%）→ 2025 ¥826,885（14.5%）→ 2026 ¥1,857,732（15.3%）—— <b>规模翻倍且毛利率站住 15%</b>。", "2025 是\"量平价跌\"（件 +1.2%、额 -14.4%），2026 是\"量价齐升\"（件 +124.4%、客单价 +0.1% 持平）。", "月度节奏：2026 上半年月均 ¥79,832 → 7-11 月月均 <b>¥217,916</b>（2.7×）；10 月 ¥296,280、11 月 ¥296,747 为年内高点，12 月 1-22 日已 ¥205,211。", "店铺结构大搬家：US22 占比 48.1%（2024）→ 13.8%（2025）→ <b>76.6%（2026）</b>；VC1 21.9%→78.8%→22.7%。2025 靠 VC1 撑量，2026 回到 3P 主店 US22。", "<b>新品是主引擎</b>：2026 有销 385 个 ASIN 中 260 个是 2026 首销，贡献 <b>80.9% 销售额 / 81.8% 销量</b>（¥1,435,724）。", "大盘（Engine Mounts 节点）2026 年 1-11 月额 <b>-2.5%</b>、量 -3.1% —— 行业没涨；我们 +96.6%，份额（额，按 7.1 汇率粗算）0.23% → <b>0.47%</b>，销量份额 0.25% → 0.52%。"], "cause": ["<b>毛利改善来自材料与仓储</b>：材料占比 45.8%→42.1%→<b>38.2%</b>（采购成本/结构优化），仓储 7.3%→<b>2.2%</b>（周转加快，2024 明显压货），广告 5.5%→<b>3.1%</b>；2025 佣金占比异常 18.4%（VC1 渠道占比 79% 所致）2026 回落到 13.0%。", "<b>增长不是大盘给的</b>：大盘 2026 额 -2.5%，我们 +96.6% → 全部来自份额抢夺 + 新品铺量；这意味着 <b>2027 增速取决于\"再上多少新品\"</b>，不是行业顺风。", "<b>放量伴随着毛利率下滑</b>：2026 年 4 月毛利率 23.5% → 8 月 22.0% → 9 月 14.8% → 11 月 12.7% → 12 月（1-22 日）<b>8.9%</b>；规模越大促销/降价越多。", "<b>广告效率在变差</b>：ACOS 10.5%（2025）→ <b>14.6%</b>（2026），虽然广告占销售额降到 3.1%（2025 为 7.6%），但流量 60k 与 2025 持平、CVR 从 3.35% 提到 7.20% —— 流量效率提升靠转化而非广告。", "<b>尾部在亏</b>：2026 有 20 个 ASIN 毛利润为负（前 20 合计 ¥-6,125），集中在首销月新链接（广告+低价起量期）。"], "act": ["<b>2027 目标（供你定档）</b>：基数 2026 估算 ¥1,857,732。保守 +15% → ¥2,136,392；中性 +25% → <b>¥2,322,165</b>；积极 +35% → ¥2,507,938。若 Q4 月均（¥294,063）能平推全年，上限约 ¥3,528,752（+90%）。", "<b>先看新品管线</b>：80.9% 销售额来自 260 个 2026 新 ASIN，一旦上新节奏放缓增速会断崖 —— 2027 目标成立的前提是\"全年 250-300 个新 ASIN 上架 + 60-80 个进入月销 30 件\"（按 2026 的达标率反推）。", "<b>守住毛利率 12%+</b>：放量到 12 月毛利率已压到 8.9%，建议给 2027 设\"毛利率下限 12%\"红线，低于红线的链接只做清库不做加投；材料占比 38.2% 仍是最大杠杆。", "<b>广告预算按 ACOS 上限管</b>：ACOS 已从 10.5% 升到 14.6%，广告占额仅 3.1%，空间在\"提转化\"而非加预算；新品期 ACOS 允许高一档但设退出线（毛利率跌破 12% 即降投）。", "<b>尾部清理</b>：20 个负毛利 + 首销 3 个月未起量的新链接，每月清一次，把仓储/广告让给验证过的款（仓储已降到 2.2%，别因为清库不力又反弹）。"]}};
+const charts={};
+function C(id){ if(!charts[id]) charts[id]=echarts.init(document.getElementById(id)); return charts[id]; }
+const fmtY=v=>'¥'+(v/10000).toFixed(0)+'万';
+
+// 1) 年度
+(function(){
+  const y=D.year; const ks=['2024','2025','2026'];
+  C('chYear').setOption({
+    grid:{left:70,right:60,top:44,bottom:34},
+    tooltip:{trigger:'axis'},
+    legend:{top:0,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:ks},
+    yAxis:[{type:'value',name:'销售额 ¥',axisLabel:{formatter:v=>(v/10000).toFixed(0)+'万'}},
+           {type:'value',name:'毛利率 % / ASIN数',axisLabel:{formatter:'{value}'}}],
+    series:[
+      {name:'销售额',type:'bar',data:ks.map(k=>k==='2026'?y[k].a:y[k].a),barWidth:'42%',
+        itemStyle:{color:p=>p.dataIndex===2?'#16a34a':'#2E86AB',borderRadius:[5,5,0,0]},
+        label:{show:true,position:'top',formatter:p=>fmtY(p.value)}},
+      {name:'毛利率%',type:'line',yAxisIndex:1,data:ks.map(k=>k==='2026'?y[k].gm:y[k].gm),symbolSize:9,
+        lineStyle:{width:3,color:'#C9A227'},itemStyle:{color:'#C9A227'},label:{show:true,formatter:p=>p.value.toFixed(1)+'%'}},
+      {name:'有销ASIN',type:'line',yAxisIndex:1,data:ks.map(k=>k==='2026'?y[k].asin:y[k].asin),symbolSize:7,
+        lineStyle:{width:2,type:'dashed',color:'#7FB3D5'},itemStyle:{color:'#7FB3D5'}}
+    ]
+  });
+})();
+
+// 2) 月度
+(function(){
+  const m=D.monthly;
+  C('chMonth').setOption({
+    grid:{left:70,right:60,top:44,bottom:60},
+    tooltip:{trigger:'axis',formatter:p=>{const i=p[0].dataIndex,d=m[i];
+      return d._m+'<br>销售额 ¥'+Math.round(d.a).toLocaleString()+'<br>销量 '+Math.round(d.q)+' 件<br>毛利率 '+d.gm+'%<br>有销ASIN '+d.asin+'<br>广告费 ¥'+Math.round(d.ad).toLocaleString();}},
+    legend:{top:0,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:m.map(x=>x._m),axisLabel:{rotate:60,fontSize:10,interval:1}},
+    yAxis:[{type:'value',name:'销售额 ¥',axisLabel:{formatter:v=>(v/10000).toFixed(0)+'万'}},
+           {type:'value',name:'毛利率% / ASIN数'}],
+    series:[
+      {name:'销售额',type:'bar',data:m.map(x=>x.a),barWidth:'58%',
+        itemStyle:{color:p=>p.dataIndex>=24?'#16a34a':'#2E86AB'}},
+      {name:'毛利率%',type:'line',yAxisIndex:1,data:m.map(x=>x.gm),symbolSize:4,
+        lineStyle:{width:2.4,color:'#C9A227'},itemStyle:{color:'#C9A227'}},
+      {name:'有销ASIN',type:'line',yAxisIndex:1,data:m.map(x=>x.asin),symbolSize:3,
+        lineStyle:{width:1.8,type:'dashed',color:'#7FB3D5'},itemStyle:{color:'#7FB3D5'}}
+    ]
+  });
+})();
+
+// 3) 店铺结构
+(function(){
+  const cols=D.shop.cols, ys=['2024','2025','2026'];
+  const palette=['#0F4C75','#2E86AB','#7FB3D5','#C9A227','#16a34a','#94a3b8','#cbd5e1'];
+  C('chShop').setOption({
+    grid:{left:70,right:20,top:40,bottom:30},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    legend:{top:0,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:ys},
+    yAxis:{type:'value',axisLabel:{formatter:v=>(v/10000).toFixed(0)+'万'}},
+    series:cols.map((c,i)=>({name:c,type:'bar',stack:'a',barWidth:'46%',
+      data:ys.map(y=>D.shop.y[y][i]),itemStyle:{color:palette[i%palette.length]}}))
+  });
+})();
+
+// 4) 品牌结构
+(function(){
+  const cols=D.brand.cols.slice(0,6), ys=['2024','2025','2026'];
+  const palette=['#0F4C75','#2E86AB','#C9A227','#7FB3D5','#16a34a','#94a3b8'];
+  C('chBrand').setOption({
+    grid:{left:70,right:20,top:40,bottom:30},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    legend:{top:0,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:ys},
+    yAxis:{type:'value',axisLabel:{formatter:v=>(v/10000).toFixed(0)+'万'}},
+    series:cols.map((c,i)=>({name:c,type:'bar',stack:'a',barWidth:'46%',
+      data:ys.map(y=>D.brand.y[y][i]),itemStyle:{color:palette[i%palette.length]}}))
+  });
+})();
+
+// 5) 新品贡献
+(function(){
+  const n=D.new_share;
+  C('chNew').setOption({
+    tooltip:{trigger:'item',formatter:p=>p.name+'<br>¥'+Math.round(p.value).toLocaleString()+'（'+p.percent.toFixed(1)+'%）'},
+    legend:{bottom:0,textStyle:{fontSize:11}},
+    series:[{type:'pie',radius:['42%','68%'],center:['50%','45%'],
+      label:{formatter:'{b}\n{d}%',fontSize:11},
+      data:[{value:n.a_new,name:'2026 新上 '+n.n_new+' 个',itemStyle:{color:'#16a34a'}},
+            {value:n.a_all-n.a_new,name:'老链接 '+(n.n_all-n.n_new)+' 个',itemStyle:{color:'#7FB3D5'}}]
+    }]
+  });
+})();
+
+// 6) 成本结构
+(function(){
+  const cy=D.cost_y, items=['材料','佣金','税费','头程','促销','广告','仓储','毛利'];
+  C('chCost').setOption({
+    grid:{left:46,right:20,top:40,bottom:44},
+    tooltip:{trigger:'axis'},
+    legend:{top:0,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:items,axisLabel:{fontSize:11}},
+    yAxis:{type:'value',name:'占销售额 %'},
+    series:[
+      {name:'2024',type:'bar',data:items.map(k=>cy['2024'][k]),itemStyle:{color:'#cbd5e1'},barWidth:'26%'},
+      {name:'2025',type:'bar',data:items.map(k=>cy['2025'][k]),itemStyle:{color:'#7FB3D5'},barWidth:'26%'},
+      {name:'2026',type:'bar',data:items.map(k=>cy['2026'][k]),itemStyle:{color:'#0F4C75'},barWidth:'26%'}
+    ]
+  });
+})();
+
+// 7) 市场与份额
+(function(){
+  const mk=D.market.monthly.map(x=>x.m);
+  const ourMap={}; D.market.our_monthly.forEach(x=>{ourMap[x.m.replace('-','')]=(x.usd/10000).toFixed(1);});
+  const ours=mk.map(m=>ourMap[m]?Number(ourMap[m]):null);
+  const share=mk.map(m=>{const o=ourMap[m]; if(!o) return null;
+    const row=D.market.monthly.find(x=>x.m===m); return +(Number(o)/(row.a/10000)*100).toFixed(3);});
+  C('chMarket').setOption({
+    grid:{left:70,right:70,top:44,bottom:50},
+    tooltip:{trigger:'axis'},
+    legend:{top:0,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:mk,axisLabel:{rotate:45,fontSize:10}},
+    yAxis:[{type:'value',name:'大盘 $万',axisLabel:{formatter:v=>v+'万'}},
+           {type:'value',name:'份额 %',axisLabel:{formatter:'{value}%'},splitLine:{show:false}}],
+    series:[
+      {name:'大盘销售额($万)',type:'bar',data:D.market.monthly.map(x=>+(x.a/10000).toFixed(0)),
+        itemStyle:{color:'#cbd5e1'},barWidth:'55%'},
+      {name:'我们销售额($万)',type:'line',data:ours,symbolSize:6,connectNulls:true,
+        lineStyle:{width:2.6,color:'#16a34a'},itemStyle:{color:'#16a34a'}},
+      {name:'份额(额,%)',type:'line',yAxisIndex:1,data:share,symbolSize:6,connectNulls:true,
+        lineStyle:{width:2.6,color:'#C9A227'},itemStyle:{color:'#C9A227'}}
+    ]
+  });
+})();
+
+// 8) 预测
+(function(){
+  const fc=D.forecast.monthly;
+  const ms=[...new Set(fc.map(x=>x.月份))].sort((a,b)=>a-b);
+  const scen=[...new Set(fc.map(x=>x.情景))];
+  const colors={'保守':'#7FB3D5','中性':'#0F4C75','积极':'#16a34a'};
+  const series=scen.map(s=>({
+    name:s+' (+'+(fc.find(x=>x.情景===s)['增幅%'])+'%)',
+    type:'bar',data:ms.map(m=>{const r=fc.find(x=>x.情景===s&&x.月份===m);return r?r.销售额:0;}),
+    itemStyle:{color:colors[s]},barWidth:'24%',
+    label:{show:s==='中性',position:'top',fontSize:9,formatter:p=>Math.round(p.value/1000)+'k'}
+  }));
+  series.push({name:'2026 实际(参考)',type:'line',data:ms.map(m=>{
+      const r=D.monthly.find(x=>x._m==='2026-'+String(m).padStart(2,'0'));
+      return r?Math.round(r.a):0;}),symbolSize:5,
+      lineStyle:{width:2.4,type:'dashed',color:'#E67E22'},itemStyle:{color:'#E67E22'}});
+  C('chFc').setOption({
+    grid:{left:70,right:20,top:50,bottom:40},
+    tooltip:{trigger:'axis',formatter:p=>{let s=p[0].name+'月<br>';p.forEach(x=>{s+=x.marker+x.seriesName+': ¥'+Math.round(x.value).toLocaleString()+'<br>';});return s;}},
+    legend:{top:0,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:ms.map(m=>m+'月'),axisLabel:{fontSize:11}},
+    yAxis:{type:'value',name:'销售额 ¥',axisLabel:{formatter:v=>(v/10000).toFixed(0)+'万'}},
+    series:series
+  });
+})();
+
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c&&c.resize()));
+</script>
+</body>
+</html>
